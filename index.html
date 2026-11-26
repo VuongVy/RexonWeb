@@ -1,320 +1,1041 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<title>REXON – Trang chủ</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>REXON – Digital Twin cho Sales Gallery Bất động sản</title>
+  <meta name="description" content="Bản sao số 3D kết nối màn hình, sa bàn IoT và giỏ hàng thời gian thực cho Sales Gallery bất động sản.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <style>
+/* Layout: dark showroom canvas, full-bleed bands with a 1200px inner column; one light band per page for proof/process. */
+:root{
+  --bg:#0A0E14; --band:#0E1420; --surface:#121826; --surface-2:#1C2537;
+  --line:#243049; --line-2:#2A3650; --fg:#F2F5FA; --soft:#C9D2E1; --muted:#9AA6BC;
+  --accent:#4D8DFF; --accent-ink:#06101F; --accent-light:#1F5FE0;
+  --paper:#F3F5F9; --paper-line:#D5DCE7; --ink:#0A0E14; --ink-muted:#4A5568;
+  --hold:#FFB547; --sold:#3A4458; --ok:#2FD3B8;
+  --font:'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --r-lg:24px; --r-md:16px; --r-sm:12px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+main [id]{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-0.015em}
+p{margin:0}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
+.wrap{max-width:1248px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:640px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+.sec{padding-block:clamp(64px,9vw,112px)}
+.band{background:var(--band);border-block:1px solid var(--surface-2)}
+.light{background:var(--paper);color:var(--ink)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.light .eyebrow{color:var(--accent-light)}
+.h1{font-size:clamp(40px,6.4vw,76px);line-height:1.04;font-weight:800;letter-spacing:-0.025em}
+.h2{font-size:clamp(28px,3.6vw,44px);line-height:1.15;font-weight:700}
+.h3{font-size:20px;font-weight:700;line-height:1.3}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:60ch}
+.light .lead{color:var(--ink-muted)}
+.muted{color:var(--muted)}
+.hl{color:var(--accent)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:40px}
+.sec-head .lead{max-width:40ch}
+.stack{display:flex;flex-direction:column;gap:16px}
 
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#6FA3FF}
+.btn-ghost{border-color:#3A4866;color:var(--fg);background:transparent;font-weight:600}
+.btn-ghost:hover{border-color:var(--accent)}
+.light .btn-dark{background:var(--ink);color:var(--fg)}
+.btn-sm{min-height:44px;padding:0 20px;font-size:15px}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;text-decoration:none;min-height:44px}
+.link-arrow svg{transition:transform .15s}.link-arrow:hover svg{transform:translateX(3px)}
 
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--soft);text-transform:uppercase}
+.tag-accent{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface-2);font-size:14px;font-weight:600;color:var(--soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card p{color:var(--muted);font-size:15px}
+.icon{width:32px;height:32px;color:var(--accent);flex:0 0 auto}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.media{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.media img{width:100%;height:100%;object-fit:cover}
+.media .cap{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-direction:column;gap:4px}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,20,.9) 0%,rgba(10,14,20,0) 55%);pointer-events:none}
+.media .cap{z-index:1}
+.note{font-size:12px;color:var(--muted)}
+
+/* HEADER */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,14,20,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--surface-2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{height:22px;width:auto}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.nav-links > li{position:relative}
+.nav-links a,.nav-links button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;background:none;border:0;cursor:pointer}
+.nav-links a:hover,.nav-links button:hover,.nav-links [aria-current="page"]{color:var(--fg)}
+.nav-links [aria-current="page"]{font-weight:700}
+.dropdown{position:absolute;top:calc(100% + 8px);left:-8px;width:380px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.dd-item{display:flex!important;gap:12px;align-items:flex-start!important;padding:12px!important;border-radius:12px!important;min-height:auto!important}
+.dd-item:hover{background:var(--surface-2)}
+.dd-mark{flex:0 0 36px;height:36px;border-radius:10px;background:var(--surface-2);color:var(--accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dd-t{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:700;font-size:15px}
+.dd-d{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+.dd-sep{height:1px;background:var(--line);margin:6px 8px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--fg);align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:960px){.nav-links,.nav .nav-cta{display:none}.burger{display:inline-flex}}
+
+.drawer{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;min-height:72px;border-bottom:1px solid var(--surface-2)}
+.drawer nav{flex:1;overflow-y:auto}
+.acc{border-bottom:1px solid var(--surface-2)}
+.acc > button{width:100%;min-height:64px;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--fg);font-size:21px;font-weight:700;cursor:pointer;padding:0;text-align:left}
+.acc > button[aria-expanded="true"]{color:var(--accent)}
+.acc > button svg{transition:transform .2s;color:var(--muted)}
+.acc > button[aria-expanded="true"] svg{transform:rotate(180deg)}
+.acc-body{display:flex;flex-direction:column;gap:6px;padding-bottom:16px}
+.acc-body a{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 12px;border-radius:12px;background:var(--surface);text-decoration:none}
+.drawer-foot{padding-block:16px 20px;border-top:1px solid var(--surface-2);display:flex;flex-direction:column;gap:10px}
+
+/* HERO */
+.hero{position:relative;min-height:min(720px,88vh);display:flex;align-items:flex-end;overflow:hidden}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,20,.96) 0%,rgba(10,14,20,.82) 40%,rgba(10,14,20,.2) 100%),linear-gradient(0deg,rgba(10,14,20,1) 0%,rgba(10,14,20,0) 40%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:120px 64px}
+.hero-inner{max-width:760px;display:flex;flex-direction:column;gap:22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hero-chips .chip{background:rgba(28,37,55,.85)}
+@media (max-width:640px){.hero::after{background:linear-gradient(0deg,rgba(10,14,20,1) 25%,rgba(10,14,20,.55) 70%,rgba(10,14,20,.7) 100%)}.hero .wrap{padding-top:220px}}
+
+.page-hero{padding-block:clamp(56px,8vw,96px) clamp(40px,5vw,64px)}
+.page-hero .stack{max-width:820px;gap:20px}
+
+/* LAYER CARDS */
+.layer{display:flex;flex-direction:column;gap:16px;min-width:0}
+.layer .media{aspect-ratio:4/3}
+.layer .media::after{display:none}
+.layer-n{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+
+/* STEPS */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.steps li{border-top:3px solid var(--accent);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+.light .steps li{border-top-color:var(--accent-light)}
+.steps .n{font-size:14px;font-weight:800;color:var(--accent)}
+.light .steps .n{color:var(--accent-light)}
+.steps .t{font-size:19px;font-weight:700}
+.steps .d{font-size:15px;color:var(--muted)}
+.light .steps .d{color:var(--ink-muted)}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:16px}
+.bento .big{grid-column:span 2;grid-row:span 2}
+.bento .wide{grid-column:span 2}
+.bento .media .h3{font-size:19px}
+.text-tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.time-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:60px}
+.time-strip span{border-radius:10px;display:flex;align-items:flex-end;padding:6px 8px;font-size:12px;font-weight:600;color:var(--ink)}
+@media (max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.bento .big{grid-row:span 1}}
+@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.bento .big,.bento .wide{grid-column:auto}}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.type{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);font-weight:700}
+.type svg{width:28px;height:28px;color:var(--accent)}
+
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.why div{background:#FFFFFF;border:1px solid var(--paper-line);border-radius:var(--r-md);padding:24px;display:flex;flex-direction:column;gap:8px}
+.why b{font-size:18px}
+.why span{color:var(--ink-muted);font-size:15px}
+
+.future{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.future div{position:relative;aspect-ratio:16/10;border-radius:20px;border:1px dashed #3A4866;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:linear-gradient(160deg,#121A2A,#0E1420)}
+.future b{font-size:22px}
+
+/* FORMS */
+.form{display:flex;flex-direction:column;gap:16px;padding:clamp(20px,3vw,36px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--soft)}
+.field input,.field select,.field textarea{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg);color:var(--fg);font-size:16px}
+.field textarea{padding:12px 14px;min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.field.invalid input,.field.invalid select{border-color:#FF7A7A}
+.field .err{font-size:13px;color:#FF9A9A}
+.form-note{font-size:13px;color:var(--muted)}
+.success{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:clamp(24px,3vw,36px);background:var(--surface);border:1px solid var(--accent);border-radius:var(--r-lg)}
+.success .check{width:48px;height:48px;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
+
+/* SOLUTION: hotspots */
+.showroom{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/8;background:var(--surface)}
+.showroom img{width:100%;height:100%;object-fit:cover}
+.showroom::after{content:"";position:absolute;inset:0;background:rgba(10,14,20,.25);pointer-events:none}
+.spot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:999px;border:2px solid #fff;background:var(--accent);color:var(--accent-ink);font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(77,141,255,.6);animation:pulse 2.4s infinite}
+.spot[aria-pressed="true"]{background:#fff;color:var(--ink);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(77,141,255,0)}100%{box-shadow:0 0 0 0 rgba(77,141,255,0)}}
+.spot-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.spot-panel button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.spot-panel button[aria-pressed="true"]{border-color:var(--accent);background:#14203A}
+.spot-panel b{font-size:16px}.spot-panel span{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.showroom{aspect-ratio:4/3}.spot{width:36px;height:36px;margin:-18px 0 0 -18px;font-size:14px}}
+
+/* SOLUTION: sync simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+@media (max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel-h b{font-size:15px}
+.pn{display:inline-flex;width:26px;height:26px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:800;align-items:center;justify-content:center;margin-right:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.lg-free{border:2px solid var(--accent)}.lg-hold{background:var(--hold)}.lg-sold{background:var(--sold)}
+.units{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));gap:6px;align-items:center}
+.units .fl{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.u{min-height:40px;border-radius:9px;border:2px solid var(--accent);background:transparent;color:var(--fg);font-size:12px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
+.u.hold{background:var(--hold);border-color:var(--hold);color:var(--ink)}
+.u.sold{background:var(--sold);border-color:var(--sold);color:#7B879C;cursor:not-allowed}
+.u.sel{outline:3px solid #fff;outline-offset:2px}
+.outs{display:grid;gap:14px}
+.model{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:14px;border-radius:14px;background:#0B111C;border:1px solid var(--line)}
+.model span{height:14px;border-radius:3px;background:#1C2537;transition:background .3s,box-shadow .3s}
+.model span.on{background:#FFE9A8;box-shadow:0 0 14px 4px rgba(255,214,102,.8)}
+.led{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/7;background:#000}
+.led img{width:100%;height:100%;object-fit:cover;opacity:.35;transition:opacity .4s}
+.led.on img{opacity:1}
+.led .lbl{position:absolute;left:12px;bottom:10px;right:12px;font-size:13px;font-weight:600;background:rgba(10,14,20,.8);padding:6px 10px;border-radius:8px;width:max-content;max-width:calc(100% - 24px)}
+.cart-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#0B111C;border:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.status{font-weight:700;padding:4px 10px;border-radius:999px;font-size:13px}
+.st-free{border:1px solid var(--accent);color:var(--accent)}.st-hold{background:var(--hold);color:var(--ink)}
+.sim-log{font-size:13px;color:var(--muted);min-height:20px}
+
+.layers3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.layer-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.layer-list li{display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:1px solid var(--line)}
+.layer-list b{font-size:16px}.layer-list span{font-size:14px;color:var(--muted)}
+
+.devices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.device{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r-md);border:1px solid var(--line)}
+.device svg{width:28px;height:28px;color:var(--accent)}
+
+.cta-band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+
+/* FEATURES */
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);text-decoration:none;color:var(--soft);font-weight:600}
+.tabs a:hover{border-color:var(--accent);color:var(--fg)}
+.feat-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.feat-sec{grid-template-columns:minmax(0,1fr)}}
+.feat-sec .media{aspect-ratio:4/3}
+.feat-sec .media::after{display:none}
+.feat-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.feat-items div{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.feat-items svg{width:26px;height:26px;color:var(--accent);flex:0 0 auto}
+.feat-items b{display:block;font-size:16px}.feat-items span{font-size:14px;color:var(--muted)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.vs > div{border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:14px}
+.vs ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.vs li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.vs svg{flex:0 0 20px;margin-top:3px}
+
+/* TEAM / ABOUT */
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.timeline li{display:flex;gap:18px;padding-bottom:26px;position:relative}
+.timeline li::before{content:"";position:absolute;left:6px;top:20px;bottom:0;width:2px;background:var(--line)}
+.timeline li:last-child::before{display:none}
+.timeline .dot{flex:0 0 14px;height:14px;margin-top:5px;border-radius:999px;background:var(--accent);position:relative;z-index:1}
+.timeline .dot.plan{background:var(--bg);border:2px solid var(--accent)}
+.person{display:flex;flex-direction:column;gap:10px}
+.avatar{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,#1C2A47,#121826);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.contact-list{display:flex;flex-direction:column;gap:14px;font-size:17px}
+.contact-list span{display:flex;gap:12px;align-items:center}
+
+/* WEB360 */
+.pano{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/7;background:#000;cursor:grab;touch-action:pan-y;user-select:none}
+.pano.drag{cursor:grabbing}
+.pano img{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;pointer-events:none}
+.pano .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(10,14,20,.7);padding:14px 18px;border-radius:14px;font-weight:600;font-size:14px;transition:opacity .3s}
+.pano.used .hint{opacity:0}
+.pano-tabs{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+.pano-tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(10,14,20,.82);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.pano-tabs button[aria-pressed="true"]{color:var(--fg);background:rgba(28,37,55,.95)}
+.mini{position:absolute;right:16px;top:16px;width:120px;aspect-ratio:4/3;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,20,.7);overflow:hidden}
+.mini img{position:static;width:100%;height:100%;object-fit:cover;opacity:.7}
+.mini i{position:absolute;width:12px;height:12px;border-radius:99px;background:var(--accent);box-shadow:0 0 0 4px rgba(77,141,255,.35);transition:left .3s,top .3s}
+@media (max-width:640px){.pano{aspect-ratio:4/3}.mini{width:84px}}
+.featured{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:28px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--accent)}
+@media (max-width:860px){.featured{grid-template-columns:minmax(0,1fr)}}
+.featured .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.featured .media{aspect-ratio:4/3}
+
+/* FOOTER */
+.site-footer{border-top:1px solid var(--surface-2);padding-block:48px 32px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
+.foot-cols{display:flex;flex-wrap:wrap;gap:48px;font-size:15px}
+.foot-cols div{display:flex;flex-direction:column;gap:10px}
+.foot-cols a{color:var(--soft);text-decoration:none}
+.foot-cols a:hover{color:var(--fg)}
+.foot-label{color:var(--muted);font-size:12px;letter-spacing:.08em;font-weight:700}
+.copy{margin-top:32px;color:#7B879C;font-size:13px}
+
+.demo-ribbon{background:var(--surface-2);color:var(--soft);font-size:13px;text-align:center;padding:8px 16px}
+.page{animation:fade .35s ease}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 </head>
 <body>
 
-
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#0A0E14}
-a{color:#8DB4FF}a:hover{color:#B9D0FF}
-.wrap{max-width:1280px;margin:0 auto;padding-left:64px;padding-right:64px;box-sizing:border-box}
-.ph{background-color:#121A2A;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px}
-.phl{background-color:#E2E7F0;background-image:linear-gradient(rgba(10,14,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,14,20,.06) 1px,transparent 1px);background-size:32px 32px}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:16px}
-.b-big{grid-column:span 2;grid-row:span 2}
-.b-wide{grid-column:span 2}
-input,select{font-family:inherit}
-@media (max-width:760px){
-.wrap{padding-left:20px;padding-right:20px}
-.h1{font-size:44px !important;line-height:1.08 !important}
-.h2{font-size:30px !important}
-.bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:220px}
-.b-big,.b-wide{grid-column:auto;grid-row:auto}
-.hide-sm{display:none !important}
-.sec{padding-top:72px !important;padding-bottom:72px !important}
-}
-</style>
-
-<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #F2F5FA; background: #0A0E14; min-height: 100vh">
-
-<!-- NAV -->
-<header style="border-bottom: 1px solid #1C2537">
-<nav class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px" aria-label="Điều hướng chính">
-<a href="index.html" style="display: inline-flex; align-items: center; text-decoration: none"><img src="logo.png" alt="REXON" style="height: 36px; width: auto; object-fit: contain"></a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
-<a href="solutions.html" style="color: #C9D2E1; text-decoration: none">Giải pháp</a>
-<a href="features.html" style="color: #C9D2E1; text-decoration: none">Tính năng</a>
-<a href="#du-an" style="color: #C9D2E1; text-decoration: none">Loại hình dự án</a>
-<a href="partners.html" style="color: #C9D2E1; text-decoration: none">Đối tác</a>
-<a href="about.html" style="color: #C9D2E1; text-decoration: none">Về REXON</a>
-</div>
-<div style="display: flex; align-items: center; gap: 16px">
-<a href="#en" style="color: #9AA6BC; text-decoration: none; font-size: 14px">VI / EN</a>
-<a href="#demo" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #4D8DFF; color: #06101F; font-weight: 700; font-size: 15px; text-decoration: none">Đặt lịch demo</a>
-</div>
-</nav>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="#trang-chu" aria-label="REXON – Trang chủ"><img src="img/rexon-white.png" alt="REXON"></a>
+    <ul class="nav-links">
+      <li>
+        <button type="button" id="dd-btn" aria-expanded="false" aria-controls="dd-menu" data-nav="giai-phap web-360">Giải pháp
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <div class="dropdown" id="dd-menu" hidden="">
+          <a class="dd-item" href="#giai-phap"><span class="dd-mark">3D</span><span><span class="dd-t">REXON Experience Gallery <span class="tag tag-accent">Chủ lực</span></span><span class="dd-d">Sales Gallery 3D động tương tác cho dự án.</span></span></a>
+          <a class="dd-item" href="#dong-bo"><span class="dd-mark">IoT</span><span><span class="dd-t">IoT Interactive</span><span class="dd-d">Kết nối sa bàn, đèn, thiết bị với 3D.</span></span></a>
+          <a class="dd-item" href="#web-360"><span class="dd-mark">360</span><span><span class="dd-t">Web 360</span><span class="dd-d">Bổ trợ: tham quan dự án 360° trên trình duyệt.</span></span></a>
+          <div class="dd-sep"></div>
+          <a class="dd-item" href="#dinh-huong"><span class="dd-mark">SC</span><span><span class="dd-t">Smart Building · Campus · City <span class="tag">Định hướng</span></span><span class="dd-d">Cùng lõi Digital Twin cho hạ tầng thông minh.</span></span></a>
+        </div>
+      </li>
+      <li><a href="#tinh-nang" data-nav="tinh-nang">Tính năng</a></li>
+      <li><a href="#doi-tac" data-nav="doi-tac">Đối tác</a></li>
+      <li><a href="#ve-rexon" data-nav="ve-rexon">Về REXON</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm nav-cta" href="#demo">Đặt lịch demo</a>
+    <button class="burger" type="button" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="drawer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </div>
 </header>
 
-<!-- HERO -->
-<section id="top" class="ph" style="position: relative; min-height: 760px; display: flex; align-items: center; overflow: hidden">
-<img src="images/hero_bg.png" alt="Rexon Digital Twin 3D" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; z-index: 0">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,14,20,0.92) 0%, rgba(10,14,20,0.55) 55%, rgba(10,14,20,0.1) 100%)"></div>
-<div style="position: absolute; right: 32px; bottom: 28px; display: flex; align-items: center; gap: 8px; color: #7B879C; font-size: 12px; letter-spacing: 0.06em">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="M22 8l-6 4 6 4z"></path></svg>
-<span>VIDEO NỀN · Bay qua dự án 3D thật của REXON · 15 giây, lặp, không tiếng</span>
+<div class="drawer" id="drawer" hidden="" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="wrap drawer-top">
+    <a class="logo" href="#trang-chu"><img src="img/rexon-white.png" alt="REXON"></a>
+    <button class="burger" type="button" id="drawer-close" aria-label="Đóng menu" style="display:inline-flex">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <nav class="wrap" aria-label="Menu chính" id="acc"></nav>
+  <div class="wrap drawer-foot">
+    <a class="btn btn-primary" href="#demo">Đặt lịch demo</a>
+  </div>
 </div>
-<div class="wrap" style="position: relative; width: 100%">
-<div style="max-width: 640px; display: flex; flex-direction: column; gap: 28px">
-<span style="align-self: flex-start; padding: 8px 14px; border: 1px solid #2A3650; border-radius: 999px; font-size: 13px; color: #C9D2E1; letter-spacing: 0.04em">Digital Twin cho Sales Gallery bất động sản</span>
-<h1 class="h1" style="margin: 0; font-size: 76px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em">Xem trước.<br>Chạm thử.<br><span style="color: #4D8DFF">Chốt nhanh hơn.</span></h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #C9D2E1; max-width: 520px">Bản sao số 3D kết nối màn hình, sa bàn và giỏ hàng trong một trải nghiệm.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#demo" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #4D8DFF; color: #06101F; font-weight: 700; font-size: 16px; text-decoration: none">Đặt lịch demo</a>
-<a href="#video" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid #3A4866; color: #F2F5FA; font-weight: 600; font-size: 16px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>Xem video 60 giây</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; font-size: 13px; color: #9AA6BC">
-<span style="padding: 6px 12px; background: rgba(255,255,255,0.06); border-radius: 8px">Màn hình cảm ứng</span>
-<span style="padding: 6px 12px; background: rgba(255,255,255,0.06); border-radius: 8px">LED Wall</span>
-<span style="padding: 6px 12px; background: rgba(255,255,255,0.06); border-radius: 8px">Sa bàn IoT</span>
-<span style="padding: 6px 12px; background: rgba(255,255,255,0.06); border-radius: 8px">Web &amp; online</span>
-</div>
-</div>
-</div>
-</section>
 
-<!-- 3 LỚP GIÁ TRỊ -->
-<section class="wrap sec" style="padding-top: 120px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<h2 class="h2" style="margin: 0; font-size: 44px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">Một nền tảng.<br>Ba lớp giá trị.</h2>
-<p style="margin: 0; max-width: 360px; color: #9AA6BC; font-size: 17px; line-height: 1.55">Không thay thế hạ tầng sẵn có – kết nối <br>tất cả lại với nhau.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<article style="display: flex; flex-direction: column; gap: 18px">
-<div class="ph" style="position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden">
-<img src="images/canva_img_1.png" alt="View ban công 3D" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.6) 0%, rgba(10,14,20,0.2) 50%, rgba(10,14,20,0.85) 100%)"></div><span style="position: absolute; left: 18px; top: 16px; font-size: 13px; font-weight: 700; color: #4D8DFF; z-index: 10">01 · SPACE</span>
-<span style="position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: #7B879C; letter-spacing: 0.04em">ẢNH · View từ ban công căn hộ trong 3D</span>
-</div>
-<h3 style="margin: 0; font-size: 24px; font-weight: 700">Không gian</h3>
-<p style="margin: 0; color: #9AA6BC; font-size: 16px; line-height: 1.5">Khám phá từng căn, tầm nhìn, hướng nắng.</p>
-</article>
-<article style="display: flex; flex-direction: column; gap: 18px">
-<div class="ph" style="position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden">
-<img src="images/canva_img_4.jpg" alt="Tương tác sa bàn" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.6) 0%, rgba(10,14,20,0.2) 50%, rgba(10,14,20,0.85) 100%)"></div><span style="position: absolute; left: 18px; top: 16px; font-size: 13px; font-weight: 700; color: #4D8DFF; z-index: 10">02 · INTERACTION</span>
-<span style="position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: #7B879C; letter-spacing: 0.04em">ẢNH · Tay chạm màn hình, sa bàn sáng đèn</span>
-</div>
-<h3 style="margin: 0; font-size: 24px; font-weight: 700">Tương tác</h3>
-<p style="margin: 0; color: #9AA6BC; font-size: 16px; line-height: 1.5">Chạm một lần – sa bàn, màn hình cùng <br>phản hồi.</p>
-</article>
-<article style="display: flex; flex-direction: column; gap: 18px">
-<div class="ph" style="position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden">
-<img src="images/canva_img_2.png" alt="Giỏ hàng và bản đồ quan tâm" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.6) 0%, rgba(10,14,20,0.2) 50%, rgba(10,14,20,0.85) 100%)"></div><span style="position: absolute; left: 18px; top: 16px; font-size: 13px; font-weight: 700; color: #4D8DFF; z-index: 10">03 · DATA</span>
-<span style="position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: #7B879C; letter-spacing: 0.04em">ẢNH · Giỏ hàng + bản đồ quan tâm theo căn</span>
-</div>
-<h3 style="margin: 0; font-size: 24px; font-weight: 700">Dữ liệu</h3>
-<p style="margin: 0; color: #9AA6BC; font-size: 16px; line-height: 1.5">Giỏ hàng đồng bộ, biết khách quan tâm <br>căn nào.</p>
-</article>
-</div>
-</section>
+<main id="main">
 
-<!-- STORYBOARD ĐỒNG BỘ -->
-<section style="background: #0E1420; border-top: 1px solid #1C2537; border-bottom: 1px solid #1C2537">
-<div class="wrap sec" style="padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center">
-<h2 class="h2" style="margin: 0; font-size: 44px; line-height: 1.15; font-weight: 700">Một chạm. Mọi điểm chạm cùng phản hồi.</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; color: #C9D2E1; font-size: 15px; padding-top: 8px">
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>Tablet sales</span>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"></path><path d="M12 22V12"></path><path d="M21 7l-9 5-9-5"></path></svg>Sa bàn IoT</span>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>LED Wall</span>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Giỏ hàng / CRM</span>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-<div class="ph" style="position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden">
-<span style="position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 999px; background: #4D8DFF; color: #06101F; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span>
-<span style="position: absolute; left: 14px; bottom: 12px; right: 14px; font-size: 12px; color: #7B879C">ẢNH · Sales chọn căn trên tablet</span><img src="images/canva_img_6.png" alt="Sales chọn căn" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.5) 0%, transparent 40%, rgba(10,14,20,0.9) 100%)"></div>
-</div>
-<figcaption style="font-size: 16px; color: #C9D2E1">Chọn căn 12A-08</figcaption>
-</figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-<div class="ph" style="position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden">
-<span style="position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 999px; background: #4D8DFF; color: #06101F; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>
-<span style="position: absolute; left: 14px; bottom: 12px; right: 14px; font-size: 12px; color: #7B879C">ẢNH · Sa bàn sáng đúng vị trí căn</span><img src="images/canva_img_4.jpg" alt="Sa bàn sáng căn" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.5) 0%, transparent 40%, rgba(10,14,20,0.9) 100%)"></div>
-</div>
-<figcaption style="font-size: 16px; color: #C9D2E1">Sa bàn sáng đúng căn</figcaption>
-</figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-<div class="ph" style="position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden">
-<span style="position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 999px; background: #4D8DFF; color: #06101F; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>
-<span style="position: absolute; left: 14px; bottom: 12px; right: 14px; font-size: 12px; color: #7B879C">ẢNH · LED Wall hiện view thật của căn</span><img src="images/canva_img_1.png" alt="LED Wall view căn" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.5) 0%, transparent 40%, rgba(10,14,20,0.9) 100%)"></div>
-</div>
-<figcaption style="font-size: 16px; color: #C9D2E1">LED Wall mở view căn</figcaption>
-</figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-<div class="ph" style="position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden">
-<span style="position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 999px; background: #4D8DFF; color: #06101F; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span>
-<span style="position: absolute; left: 14px; bottom: 12px; right: 14px; font-size: 12px; color: #7B879C">ẢNH · Giỏ hàng chuyển trạng thái "Đang giữ chỗ"</span><img src="images/canva_img_2.png" alt="Giỏ hàng cập nhật" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.5) 0%, transparent 40%, rgba(10,14,20,0.9) 100%)"></div>
-</div>
-<figcaption style="font-size: 16px; color: #C9D2E1">Giỏ hàng cập nhật tức thì</figcaption>
-</figure>
-</div>
-</div>
-</section>
+<!-- ===================== TRANG CHỦ ===================== -->
+<div class="page" data-page="trang-chu">
+  <section class="hero">
+    <img src="img/app-block.jpg" alt="Ứng dụng REXON: chọn block và tầng trên mô hình 3D dự án">
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">Digital Twin cho Sales Gallery bất động sản</span>
+        <h1 class="h1">Xem trước. Chạm thử.<br><span class="hl">Chốt nhanh hơn.</span></h1>
+        <p class="lead" style="color:var(--soft)">Bản sao số 3D kết nối màn hình, sa bàn và giỏ hàng trong một trải nghiệm.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Đặt lịch demo</a>
+          <a class="btn btn-ghost" href="#dong-bo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>Thử mô phỏng tương tác</a>
+        </div>
+        <div class="hero-chips"><span class="chip">Màn hình cảm ứng</span><span class="chip">LED Wall</span><span class="chip">Sa bàn IoT</span><span class="chip">Web &amp; online</span></div>
+      </div>
+    </div>
+  </section>
 
-<!-- TÍNH NĂNG (BENTO) -->
-<section id="tinh-nang" class="wrap sec" style="padding-top: 120px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 40px">
-<h2 class="h2" style="margin: 0; font-size: 44px; line-height: 1.15; font-weight: 700">Khách hàng thấy gì?</h2>
-<div class="bento">
-<div class="ph b-big" style="position: relative; border-radius: 20px; overflow: hidden">
-<span style="position: absolute; right: 18px; top: 16px; font-size: 12px; color: #7B879C">VIDEO · xoay 360° tầm nhìn</span><img src="images/canva_img_1.png" alt="Tầm nhìn từng căn 360" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(10,14,20,0.95) 100%)"></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; background: linear-gradient(0deg, rgba(10,14,20,0.9), rgba(10,14,20,0))"><h3 style="margin: 0; font-size: 26px; font-weight: 700">Tầm nhìn từng căn</h3></div>
-</div>
-<div class="ph" style="position: relative; border-radius: 20px; overflow: hidden">
-<span style="position: absolute; right: 16px; top: 14px; font-size: 12px; color: #7B879C">ẢNH · sáng / chiều / tối</span>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; background: linear-gradient(0deg, rgba(10,14,20,0.9), rgba(10,14,20,0))"><h3 style="margin: 0; font-size: 20px; font-weight: 700">Ánh sáng theo giờ</h3></div>
-</div>
-<div class="ph" style="position: relative; border-radius: 20px; overflow: hidden">
-<span style="position: absolute; right: 16px; top: 14px; font-size: 12px; color: #7B879C">ẢNH · 2 phương án nội thất</span>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; background: linear-gradient(0deg, rgba(10,14,20,0.9), rgba(10,14,20,0))"><h3 style="margin: 0; font-size: 20px; font-weight: 700">Đổi nội thất</h3></div>
-</div>
-<div class="ph b-wide" style="position: relative; border-radius: 20px; overflow: hidden">
-<span style="position: absolute; right: 16px; top: 14px; font-size: 12px; color: #7B879C">ẢNH · toàn cảnh phân khu, tiện ích</span><img src="images/smartcity.png" alt="Quy hoạch tiện ích" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(10,14,20,0.95) 100%)"></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; background: linear-gradient(0deg, rgba(10,14,20,0.9), rgba(10,14,20,0))"><h3 style="margin: 0; font-size: 20px; font-weight: 700">Quy hoạch &amp; tiện ích</h3></div>
-</div>
-<div class="ph b-wide" style="position: relative; border-radius: 20px; overflow: hidden">
-<span style="position: absolute; right: 16px; top: 14px; font-size: 12px; color: #7B879C">ẢNH · lưới căn còn / giữ chỗ / đã bán</span><img src="images/canva_img_2.png" alt="Giỏ hàng thời gian thực" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(10,14,20,0.95) 100%)"></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; background: linear-gradient(0deg, rgba(10,14,20,0.9), rgba(10,14,20,0))"><h3 style="margin: 0; font-size: 20px; font-weight: 700">Giỏ hàng thời gian thực</h3></div>
-</div>
-<div class="ph b-wide" style="position: relative; border-radius: 20px; overflow: hidden">
-<span style="position: absolute; right: 16px; top: 14px; font-size: 12px; color: #7B879C">ẢNH · heatmap trên mặt bằng</span><img src="images/canva_img_3.jpg" alt="Heatmap quan tâm" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(10,14,20,0.95) 100%)"></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; background: linear-gradient(0deg, rgba(10,14,20,0.9), rgba(10,14,20,0)); display: flex; align-items: center; gap: 10px"><h3 style="margin: 0; font-size: 20px; font-weight: 700">Heatmap quan tâm</h3><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid #4D8DFF; color: #4D8DFF">BETA</span></div>
-</div>
-</div>
-</section>
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 class="h2">Một nền tảng.<br>Ba lớp giá trị.</h2>
+      <p class="lead">Không thay thế hạ tầng sẵn có – kết nối tất cả lại với nhau.</p>
+    </div>
+    <div class="grid g3">
+      <a class="layer" href="#f-khong-gian" style="text-decoration:none">
+        <div class="media"><img src="img/app-walk.jpg" alt="Tham quan 3D dự án ở góc nhìn mặt đất" loading="lazy"></div>
+        <span class="layer-n">01 · KHÔNG GIAN</span><h3 class="h3">Thấy như đang đứng trong căn</h3><p class="muted">Khám phá từng căn, tầm nhìn, hướng nắng.</p>
+      </a>
+      <a class="layer" href="#f-tuong-tac" style="text-decoration:none">
+        <div class="media"><img src="img/showroom-led.jpg" alt="LED Wall và sa bàn tại Sales Gallery" loading="lazy"></div>
+        <span class="layer-n">02 · TƯƠNG TÁC</span><h3 class="h3">Chạm một lần, cả showroom phản hồi</h3><p class="muted">Sa bàn, màn hình, LED Wall cùng phản hồi.</p>
+      </a>
+      <a class="layer" href="#f-du-lieu" style="text-decoration:none">
+        <div class="media"><img src="img/app-heatmap.jpg" alt="Heatmap mức quan tâm theo khu" loading="lazy"></div>
+        <span class="layer-n">03 · DỮ LIỆU</span><h3 class="h3">Mỗi lượt xem thành dữ liệu</h3><p class="muted">Giỏ hàng đồng bộ, báo cáo heatmap theo căn.</p>
+      </a>
+    </div>
+  </section>
 
-<!-- LOẠI HÌNH DỰ ÁN -->
-<section id="du-an" class="wrap sec" style="padding-top: 0; padding-bottom: 120px; display: flex; flex-direction: column; gap: 32px">
-<h2 class="h2" style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Cho mọi loại hình dự án</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 12px"><div class="ph" style="aspect-ratio: 1 / 1; border-radius: 16px"></div><span style="font-size: 17px; font-weight: 600">Căn hộ cao cấp</span></div>
-<div style="display: flex; flex-direction: column; gap: 12px"><div class="ph" style="aspect-ratio: 1 / 1; border-radius: 16px"></div><span style="font-size: 17px; font-weight: 600">Bất động sản hàng hiệu</span></div>
-<div style="display: flex; flex-direction: column; gap: 12px"><div class="ph" style="aspect-ratio: 1 / 1; border-radius: 16px"></div><span style="font-size: 17px; font-weight: 600">Khu đô thị</span></div>
-<div style="display: flex; flex-direction: column; gap: 12px"><div class="ph" style="aspect-ratio: 1 / 1; border-radius: 16px"></div><span style="font-size: 17px; font-weight: 600">Nghỉ dưỡng &amp; khách sạn</span></div>
-</div>
-</section>
+  <section class="band">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <h2 class="h2">Một chạm. Mọi điểm chạm cùng phản hồi.</h2>
+        <a class="link-arrow" href="#dong-bo">Thử mô phỏng<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1 · TABLET SALES</span><span class="t">Chọn căn 12A-08</span><span class="d">Sales dẫn dắt theo kịch bản tư vấn.</span></li>
+        <li><span class="n">2 · SA BÀN IOT</span><span class="t">Sa bàn sáng đúng căn</span><span class="d">Khách thấy ngay vị trí trên mô hình.</span></li>
+        <li><span class="n">3 · LED WALL</span><span class="t">Mở view của căn</span><span class="d">Tầm nhìn thật từ ban công.</span></li>
+        <li><span class="n">4 · GIỎ HÀNG / CRM</span><span class="t">Cập nhật tức thì</span><span class="d">Mọi sàn cùng thấy trạng thái mới.</span></li>
+      </ol>
+    </div>
+  </section>
 
-<!-- LIGHT BAND: VÌ SAO + QUY TRÌNH -->
-<section style="background: #F3F5F9; color: #0A0E14">
-<div class="wrap sec" style="padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 96px">
-<div style="display: flex; flex-direction: column; gap: 40px">
-<h2 class="h2" style="margin: 0; font-size: 44px; line-height: 1.15; font-weight: 700">Vì sao chủ đầu tư chọn REXON</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10"></path><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1-3 2.5 1.3 2 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"></path></svg>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Tiết kiệm chi phí</h3>
-<p style="margin: 0; color: #4A5568; font-size: 15px; line-height: 1.5">Cập nhật tức thì, không làm lại sa bàn, in lại tài liệu.</p>
-</div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Minh bạch từng căn</h3>
-<p style="margin: 0; color: #4A5568; font-size: 15px; line-height: 1.5; width: 242px">Một nguồn thông tin duy nhất, thống nhất giữa các sàn.</p>
-</div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z"></path><path d="M2 12l10 5 10-5"></path><path d="M2 17l10 5 10-5"></path></svg>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Tài sản số lâu dài</h3>
-<p style="margin: 0; color: #4A5568; font-size: 15px; line-height: 1.5">Dùng lại qua nhiều đợt mở bán và bàn giao.</p>
-</div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Bán bằng dữ liệu</h3>
-<p style="margin: 0; color: #4A5568; font-size: 15px; line-height: 1.5">Biết khách quan tâm căn, tầng, khu nào.</p>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 40px">
-<h2 class="h2" style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Triển khai trong 4 bước</h2>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
-<li style="display: flex; flex-direction: column; gap: 10px; border-top: 3px solid #1F5FE0; padding-top: 18px"><span style="font-size: 14px; font-weight: 700; color: #1F5FE0">01</span><span style="font-size: 19px; font-weight: 700">Khởi động</span><span style="color: #4A5568; font-size: 15px">Thống nhất mục tiêu, dữ liệu, lộ trình.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px; border-top: 3px solid #1F5FE0; padding-top: 18px"><span style="font-size: 14px; font-weight: 700; color: #1F5FE0">02</span><span style="font-size: 19px; font-weight: 700">Lên ý tưởng</span><span style="color: #4A5568; font-size: 15px">Định hướng hình ảnh, giao diện, kịch bản tư vấn.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px; border-top: 3px solid #1F5FE0; padding-top: 18px"><span style="font-size: 14px; font-weight: 700; color: #1F5FE0">03</span><span style="font-size: 19px; font-weight: 700">Dựng 3D &amp; tích hợp</span><span style="color: #4A5568; font-size: 15px">Mô hình, sa bàn, giỏ hàng.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px; border-top: 3px solid #1F5FE0; padding-top: 18px"><span style="font-size: 14px; font-weight: 700; color: rgb(31, 95, 224)">04</span><span style="font-size: 19px; font-weight: 700">Chạy thử &amp; bàn giao</span><span style="color: rgb(74, 85, 104); font-size: 15px">Kiểm thử thực tế, hướng dẫn đội <br>kinh doanh.</span></li>
-</ol>
-</div>
-</div>
-</section>
+  <section class="wrap sec">
+    <div class="sec-head"><h2 class="h2">Khách hàng thấy gì?</h2><a class="link-arrow" href="#tinh-nang">Xem tất cả tính năng<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+    <div class="bento">
+      <div class="media big"><img src="img/app-walk.jpg" alt="Tham quan 3D thời gian thực" loading="lazy"><div class="cap"><h3 class="h3">Tham quan 3D thời gian thực</h3><span class="note">Tự đi trong dự án, tự động hoặc điều khiển.</span></div></div>
+      <div class="media"><img src="img/app-overview.jpg" alt="Tổng quan dự án và quy hoạch" loading="lazy"><div class="cap"><h3 class="h3">Quy hoạch &amp; tiện ích</h3></div></div>
+      <div class="text-tile">
+        <h3 class="h3">Ánh sáng theo giờ</h3>
+        <div class="time-strip" aria-hidden="true"><span style="background:#FFE3A3">Sáng</span><span style="background:#F7A66B">Chiều</span><span style="background:#33406B;color:#F2F5FA">Tối</span></div>
+        <span class="note">Thấy nắng vào căn lúc nào.</span>
+      </div>
+      <div class="media"><img src="img/app-heatmap.jpg" alt="Heatmap quan tâm" loading="lazy"><div class="cap"><h3 class="h3">Heatmap &amp; báo cáo</h3></div></div>
+      <div class="media"><img src="img/showroom-kiosk.jpg" alt="Màn hình cảm ứng tại Sales Gallery" loading="lazy"><div class="cap"><h3 class="h3">Màn hình cảm ứng</h3></div></div>
+      <div class="media wide"><img src="img/app-block.jpg" alt="Chọn block, tầng, căn trên mô hình 3D" loading="lazy"><div class="cap"><h3 class="h3">Giỏ hàng thời gian thực</h3><span class="note">Chọn block, tầng, căn – trạng thái cập nhật tức thì.</span></div></div>
+      <div class="text-tile">
+        <h3 class="h3">Đổi nội thất</h3>
+        <span class="note">So sánh phong cách, vật liệu bàn giao ngay trong căn.</span>
+        <div style="display:flex;gap:6px"><span class="chip" style="font-size:12px;padding:6px 10px">Hiện đại</span><span class="chip" style="font-size:12px;padding:6px 10px">Indochine</span></div>
+      </div>
+    </div>
+  </section>
 
-<!-- GHI NHẬN + ĐỐI TÁC -->
-<section id="doi-tac" class="wrap sec" style="padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<div style="flex: 1 1 360px; display: flex; gap: 20px; align-items: center; padding: 28px; border: 1px solid #243049; border-radius: 20px">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"></path></svg>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 700">Giải Ba – Bảng Doanh nghiệp</span><span style="color: #9AA6BC; font-size: 15px">HUIT Startup lần VII · 2026</span></div>
-</div>
-<div style="flex: 2 1 520px; display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1px solid #243049; border-radius: 20px">
-<span style="font-size: 13px; letter-spacing: 0.08em; color: #9AA6BC">ĐỐI TÁC TRIỂN KHAI</span>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
-<div class="ph" style="height: 64px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #9AA6BC">Logo Phương Nam Model</div>
-<div class="ph" style="height: 64px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #9AA6BC">Logo Dezoor</div>
-<div class="ph" style="height: 64px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #9AA6BC">Logo đối tác</div>
-</div>
-</div>
-</div>
-</section>
+  <section class="wrap" style="padding-bottom:clamp(64px,9vw,112px)">
+    <h2 class="h2" style="font-size:clamp(24px,2.6vw,32px);margin-bottom:24px">Cho mọi loại hình dự án</h2>
+    <div class="types">
+      <div class="type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="1"></rect><path d="M9 6h2M13 6h2M9 10h2M13 10h2M9 14h2M13 14h2M10 22v-4h4v4"></path></svg>Căn hộ cao cấp</div>
+      <div class="type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"></path></svg>Bất động sản hàng hiệu</div>
+      <div class="type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l4-3v14M13 21V5l6 3v13"></path></svg>Khu đô thị</div>
+      <div class="type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c3 0 3-2 6-2s3 2 6 2 3-2 6-2M12 3v9M12 3c3 0 5 2 6 4M12 3c-3 0-5 2-6 4"></path></svg>Nghỉ dưỡng &amp; khách sạn</div>
+    </div>
+  </section>
 
-<!-- MỞ RỘNG -->
-<section id="ve-rexon" style="background: #0E1420; border-top: 1px solid #1C2537">
-<div class="wrap sec" style="padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<h2 class="h2" style="margin: 0; font-size: 44px; line-height: 1.15; font-weight: 700">Bất động sản là điểm khởi đầu.</h2>
-<p style="margin: 0; max-width: 360px; color: #9AA6BC; font-size: 17px; line-height: 1.55">Cùng lõi Digital Twin, hướng tới tòa nhà, khuôn viên và đô thị.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div class="ph" style="position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden"><div style="position: absolute; left: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; color: #9AA6BC; letter-spacing: 0.08em">ĐỊNH HƯỚNG</span><span style="font-size: 22px; font-weight: 700; z-index: 10">Smart Building</span></div><img src="images/presales.png" alt="Smart Building" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.4) 0%, rgba(10,14,20,0.9) 100%)"></div></div>
-<div class="ph" style="position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden"><div style="position: absolute; left: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; color: #9AA6BC; letter-spacing: 0.08em">ĐỊNH HƯỚNG</span><span style="font-size: 22px; font-weight: 700; z-index: 10">Smart Campus</span></div><img src="images/operations.png" alt="Smart Campus" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.4) 0%, rgba(10,14,20,0.9) 100%)"></div></div>
-<div class="ph" style="position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden"><div style="position: absolute; left: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; color: #9AA6BC; letter-spacing: 0.08em">ĐỊNH HƯỚNG</span><span style="font-size: 22px; font-weight: 700; z-index: 10">Smart City</span></div><img src="images/smartcity.png" alt="Smart City" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.4) 0%, rgba(10,14,20,0.9) 100%)"></div></div>
-</div>
-</div>
-</section>
+  <section class="light">
+    <div class="wrap sec" style="display:flex;flex-direction:column;gap:clamp(56px,7vw,88px)">
+      <div>
+        <h2 class="h2" style="margin-bottom:28px">Vì sao chủ đầu tư chọn REXON</h2>
+        <div class="why">
+          <div><b>Tiết kiệm chi phí</b><span>Cập nhật tức thì, không làm lại sa bàn, in lại tài liệu.</span></div>
+          <div><b>Minh bạch từng căn</b><span>Một nguồn thông tin duy nhất, thống nhất giữa các sàn.</span></div>
+          <div><b>Tài sản số lâu dài</b><span>Dùng lại qua nhiều đợt mở bán và bàn giao.</span></div>
+          <div><b>Bán bằng dữ liệu</b><span>Biết khách quan tâm căn, tầng, khu nào.</span></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="h2" style="font-size:clamp(24px,2.6vw,32px);margin-bottom:28px">Triển khai trong 4 bước</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><span class="t">Khởi động</span><span class="d">Thống nhất mục tiêu, dữ liệu, lộ trình.</span></li>
+          <li><span class="n">02</span><span class="t">Lên ý tưởng</span><span class="d">Định hướng hình ảnh, giao diện, kịch bản tư vấn.</span></li>
+          <li><span class="n">03</span><span class="t">Dựng 3D &amp; tích hợp</span><span class="d">Mô hình, sa bàn, giỏ hàng.</span></li>
+          <li><span class="n">04</span><span class="t">Chạy thử &amp; bàn giao</span><span class="d">Kiểm thử thực tế, hướng dẫn đội kinh doanh.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-<!-- DEMO FORM -->
-<section id="demo" class="wrap sec" style="padding-top: 120px; padding-bottom: 120px">
-<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
-<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px">
-<h2 class="h2" style="margin: 0; font-size: 44px; line-height: 1.15; font-weight: 700">Xem REXON chạy trên dự án của bạn.</h2>
-<p style="margin: 0; color: #9AA6BC; font-size: 17px; line-height: 1.55">Demo 30 phút – trực tiếp tại showroom hoặc online.</p>
-<div class="ph" style="flex: 1; min-height: 280px; border-radius: 20px; position: relative"><span style="position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: #7B879C">ẢNH · Buổi demo thực tế tại Sales Gallery</span><img src="images/mockup.png" alt="Demo Sales Gallery" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0.2) 0%, rgba(10,14,20,0.85) 100%)"></div></div>
-</div>
-<form style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 18px; padding: 36px; background: #121826; border: 1px solid #243049; border-radius: 24px" aria-label="Đăng ký demo">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D2E1">Họ và tên<input type="text" name="name" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #2A3650; background: #0A0E14; color: #F2F5FA; font-size: 15px"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D2E1">Công ty / Dự án<input type="text" name="company" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #2A3650; background: #0A0E14; color: #F2F5FA; font-size: 15px"></label>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D2E1">Số điện thoại<input type="tel" name="phone" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #2A3650; background: #0A0E14; color: #F2F5FA; font-size: 15px"></label>
-<label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D2E1">Email<input type="email" name="email" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #2A3650; background: #0A0E14; color: #F2F5FA; font-size: 15px"></label>
-</div>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D2E1">Loại hình dự án<select name="type" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #2A3650; background: #0A0E14; color: #F2F5FA; font-size: 15px"><option>Căn hộ cao cấp</option><option>Bất động sản hàng hiệu</option><option>Khu đô thị</option><option>Nghỉ dưỡng &amp; khách sạn</option><option>Khác</option></select></label>
-<button type="button" style="min-height: 52px; margin-top: 6px; border: 0; border-radius: 999px; background: #4D8DFF; color: #06101F; font-family: inherit; font-weight: 700; font-size: 16px; cursor: pointer">Đặt lịch demo</button>
-<span style="font-size: 13px; color: #9AA6BC">Phản hồi trong 1 ngày làm việc.</span>
-</form>
-</div>
-</section>
+  <section class="wrap sec" style="display:flex;flex-wrap:wrap;gap:20px">
+    <div class="card" style="flex:1 1 340px;flex-direction:row;align-items:center;gap:20px">
+      <svg class="icon" style="width:48px;height:48px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>
+      <div><span class="eyebrow">Ghi nhận</span><h3 class="h3" style="margin-top:4px">Giải Ba – Bảng Doanh nghiệp</h3><p>HUIT Startup lần VII · 2026</p></div>
+    </div>
+    <div class="card" style="flex:2 1 480px">
+      <span class="eyebrow" style="color:var(--muted)">Đối tác triển khai</span>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <span class="chip" style="font-size:16px;padding:12px 18px;color:var(--fg)">Phương Nam Model <span class="muted" style="font-weight:500">· sa bàn</span></span>
+        <span class="chip" style="font-size:16px;padding:12px 18px;color:var(--fg)">Dezoor Visualization <span class="muted" style="font-weight:500">· diễn họa 3D</span></span>
+        <a class="chip" href="#doi-tac" style="font-size:16px;padding:12px 18px;color:var(--accent);text-decoration:none;border:1px dashed #3A4866;background:transparent">+ Trở thành đối tác</a>
+      </div>
+    </div>
+  </section>
 
-<!-- FOOTER -->
-<footer style="border-top: 1px solid #1C2537">
-<div class="wrap" style="padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-weight: 800; font-size: 20px; letter-spacing: 0.14em">REXON</span>
-<span style="color: #9AA6BC; font-size: 15px">Nhìn thấy trước khi xây – Bán hàng bằng dữ liệu.</span>
+  <section class="band" id="dinh-huong">
+    <div class="wrap sec">
+      <div class="sec-head"><h2 class="h2">Bất động sản là điểm khởi đầu.</h2><p class="lead">Cùng lõi Digital Twin, hướng tới tòa nhà, khuôn viên và đô thị.</p></div>
+      <div class="future">
+        <div><span class="tag">Định hướng</span><b>Smart Building</b><span class="note">Bản sao số cho tòa nhà.</span></div>
+        <div><span class="tag">Định hướng</span><b>Smart Campus</b><span class="note">Bản sao số cho khuôn viên giáo dục.</span></div>
+        <div><span class="tag">Định hướng</span><b>Smart City</b><span class="note">Bản sao số cho khu đô thị, quy hoạch.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="demo">
+    <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:stretch">
+      <div style="flex:1 1 400px;display:flex;flex-direction:column;gap:20px;min-width:0">
+        <h2 class="h2">Xem REXON chạy trên dự án của bạn.</h2>
+        <p class="lead">Demo 30 phút – trực tiếp tại showroom hoặc online.</p>
+        <div class="media" style="flex:1;min-height:260px"><img src="img/showroom-kiosk.jpg" alt="Màn hình REXON tại Sales Gallery" loading="lazy" style="object-position:center 30%"></div>
+      </div>
+      <div style="flex:1 1 420px;min-width:0" data-form-wrap="">
+        <form class="form" novalidate="" data-form="demo" aria-label="Đăng ký demo">
+          <div class="field"><label for="d-name">Họ và tên</label><input id="d-name" name="name" autocomplete="name" required="" value="Nguyễn Minh Anh"><span class="err" hidden="">Vui lòng nhập họ tên.</span></div>
+          <div class="field"><label for="d-company">Công ty / Dự án</label><input id="d-company" name="company" required="" placeholder="Ví dụ: Dự án The River Park"><span class="err" hidden="">Vui lòng nhập tên công ty hoặc dự án.</span></div>
+          <div class="row">
+            <div class="field"><label for="d-phone">Số điện thoại</label><input id="d-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required="" placeholder="09xx xxx xxx"><span class="err" hidden="">Số điện thoại cần 10 chữ số.</span></div>
+            <div class="field"><label for="d-email">Email</label><input id="d-email" name="email" type="email" autocomplete="email" placeholder="ten@congty.vn"><span class="err" hidden="">Email chưa đúng định dạng.</span></div>
+          </div>
+          <div class="field"><label for="d-type">Loại hình dự án</label><select id="d-type" name="type"><option>Căn hộ cao cấp</option><option>Bất động sản hàng hiệu</option><option>Khu đô thị</option><option>Nghỉ dưỡng &amp; khách sạn</option><option>Khác</option></select></div>
+          <div class="field"><label for="d-sol">Quan tâm</label><select id="d-sol" name="solution"><option>REXON Experience Gallery</option><option>IoT Interactive (sa bàn)</option><option>Web 360</option><option>Chưa rõ, cần tư vấn</option></select></div>
+          <button class="btn btn-primary" type="submit">Đặt lịch demo</button>
+          <span class="form-note">Phản hồi trong 1 ngày làm việc.</span>
+        </form>
+      </div>
+    </div>
+  </section>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 48px; font-size: 15px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #9AA6BC; font-size: 13px; letter-spacing: 0.08em">GIẢI PHÁP</span><a href="solutions.html" style="color: #C9D2E1; text-decoration: none">Experience Gallery</a><a href="#iot" style="color: #C9D2E1; text-decoration: none">IoT Interactive</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #9AA6BC; font-size: 13px; letter-spacing: 0.08em">LIÊN HỆ</span><span style="color: #C9D2E1">[Email công ty]</span><span style="color: #C9D2E1">[Hotline]</span><span style="color: #C9D2E1">TP. Hồ Chí Minh</span></div>
+
+<!-- ===================== GIẢI PHÁP ===================== -->
+<div class="page" data-page="giai-phap" hidden="">
+  <section class="wrap page-hero">
+    <div class="stack">
+      <span class="eyebrow" style="display:flex;gap:10px;align-items:center">REXON Experience Gallery <span class="tag tag-accent">Chủ lực</span></span>
+      <h1 class="h1" style="font-size:clamp(36px,5.4vw,64px)">Cả Sales Gallery vận hành như một hệ thống.</h1>
+      <p class="lead">Bấm vào từng điểm trên ảnh để xem REXON làm gì ở mỗi vị trí.</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+    <div class="showroom" id="showroom">
+      <img src="img/showroom-led.jpg" alt="Sales Gallery với LED Wall và sa bàn">
+    </div>
+    <div class="spot-panel" id="spot-panel"></div>
+    <p class="note" style="margin-top:10px">Ảnh minh họa Sales Gallery.</p>
+  </section>
+
+  <section class="band" id="dong-bo">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <div class="stack" style="gap:10px"><span class="eyebrow">IoT Interactive · Mô phỏng</span><h2 class="h2">Một thao tác, ba phản hồi.</h2></div>
+        <p class="lead">Chọn một căn còn trống trên tablet. Sa bàn, LED Wall và giỏ hàng phản hồi cùng lúc.</p>
+      </div>
+      <div class="sim">
+        <div class="panel">
+          <div class="panel-h"><b><span class="pn">1</span>Tablet sales · Tòa A</b>
+            <div class="legend"><span><i class="lg-free"></i>Còn</span><span><i class="lg-hold"></i>Giữ chỗ</span><span><i class="lg-sold"></i>Đã bán</span></div></div>
+          <div class="units" id="units" role="group" aria-label="Chọn căn"></div>
+          <p class="sim-log" id="sim-log" aria-live="polite">Chọn một căn viền xanh để bắt đầu.</p>
+          <button class="btn btn-ghost btn-sm" type="button" id="sim-reset" style="align-self:flex-start">Đặt lại</button>
+        </div>
+        <div class="outs">
+          <div class="panel"><div class="panel-h"><b><span class="pn">2</span>Sa bàn IoT</b><span class="note" id="model-lbl">Đèn tắt</span></div><div class="model" id="model" aria-hidden="true"></div></div>
+          <div class="panel"><div class="panel-h"><b><span class="pn">3</span>LED Wall</b></div><div class="led" id="led"><img src="img/app-overview.jpg" alt=""><span class="lbl" id="led-lbl">Chờ lệnh từ tablet</span></div></div>
+          <div class="panel"><div class="panel-h"><b><span class="pn">4</span>Giỏ hàng · CRM</b><span class="note">Đồng bộ mọi sàn</span></div><div class="cart-line" id="cart"><span>Chưa có căn được chọn</span></div></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">Số liệu và trạng thái căn là minh họa. Hệ thống thật chạy cục bộ tại showroom, đồng bộ khi có mạng.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <h2 class="h2" style="margin-bottom:36px">Tính năng theo từng lớp</h2>
+    <div class="layers3">
+      <div class="card"><span class="layer-n">01 · KHÔNG GIAN</span><ul class="layer-list">
+        <li><b>Tầm nhìn từng căn</b><span>View thật từ ban công, cửa sổ.</span></li>
+        <li><b>Ánh sáng theo giờ</b><span>Sáng, chiều, tối trong một chạm.</span></li>
+        <li><b>Đổi nội thất</b><span>So sánh phong cách, vật liệu bàn giao.</span></li>
+        <li><b>Quy hoạch &amp; tiện ích</b><span>Phân khu, tiện ích nội – ngoại khu, giao thông.</span></li></ul></div>
+      <div class="card"><span class="layer-n">02 · TƯƠNG TÁC</span><ul class="layer-list">
+        <li><b>Chạm để kích hoạt</b><span>Mỗi thao tác mở đúng nội dung.</span></li>
+        <li><b>Sa bàn sáng theo căn</b><span>Đèn, mô hình, thiết bị cùng phản hồi.</span></li>
+        <li><b>Kịch bản trình diễn</b><span>Luồng tư vấn chuẩn cho mọi sales.</span></li>
+        <li><b>Chạy cả khi mạng yếu</b><span>Vận hành cục bộ, đồng bộ khi có mạng.</span></li></ul></div>
+      <div class="card"><span class="layer-n">03 · DỮ LIỆU</span><ul class="layer-list">
+        <li><b>Giỏ hàng thời gian thực</b><span>Còn / giữ chỗ / đã bán, cập nhật tức thì.</span></li>
+        <li><b>Đồng bộ CRM</b><span>Kết nối hệ thống sẵn có qua API.</span></li>
+        <li><b>Một nguồn thông tin</b><span>Giá, trạng thái thống nhất giữa các sàn.</span></li>
+        <li><b>Phân tích dữ liệu, xuất báo cáo heatmap</b><span>Biết khu, căn nào được xem nhiều.</span></li></ul></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap sec">
+      <div class="sec-head"><h2 class="h2">Phần cứng tại showroom · lõi 3D · dữ liệu</h2><p class="lead">Lõi Unreal Engine 5 và lớp IoT chạy cục bộ; dữ liệu đồng bộ CRM và phân tích.</p></div>
+      <div style="overflow-x:auto;border-radius:var(--r-lg)"><img src="img/architecture.jpg" alt="Kiến trúc nền tảng REXON: kiosk, LED Wall, sa bàn nối với lõi Unreal Engine 5 và IoT, dữ liệu đồng bộ CRM và phân tích" loading="lazy" style="width:100%;min-width:720px;border-radius:var(--r-lg)"></div>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <h2 class="h2" style="font-size:clamp(24px,2.6vw,32px);margin-bottom:24px">Chạy trên thiết bị bạn đang có</h2>
+    <div class="devices">
+      <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"></rect><path d="M9 21h6M12 17v4"></path></svg><b>Màn hình cảm ứng</b></div>
+      <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1"></rect><path d="M8 21h8M12 17v4"></path></svg><b>LED Wall</b></div>
+      <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><b>Tablet cho sales</b></div>
+      <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"></path></svg><b>Web &amp; tư vấn online</b></div>
+    </div>
+    <div class="cta-band card" style="margin-top:48px;flex-direction:row">
+      <h2 class="h2" style="font-size:clamp(24px,2.8vw,34px);max-width:22ch">Muốn thấy dự án của bạn trong REXON?</h2>
+      <a class="btn btn-primary" href="#demo">Đặt lịch demo</a>
+    </div>
+  </section>
 </div>
+
+<!-- ===================== TÍNH NĂNG ===================== -->
+<div class="page" data-page="tinh-nang" hidden="">
+  <section class="wrap page-hero">
+    <div class="stack">
+      <span class="eyebrow">Tính năng</span>
+      <h1 class="h1" style="font-size:clamp(36px,5.4vw,64px)">Mọi thứ khách cần thấy – trước khi dự án hoàn thiện.</h1>
+      <nav class="tabs" aria-label="Các lớp tính năng"><a href="#f-khong-gian">01 Không gian</a><a href="#f-tuong-tac">02 Tương tác</a><a href="#f-du-lieu">03 Dữ liệu</a></nav>
+    </div>
+  </section>
+
+  <section class="wrap" id="f-khong-gian" style="padding-bottom:clamp(64px,9vw,112px);scroll-margin-top:90px">
+    <div class="feat-sec">
+      <div class="stack"><span class="layer-n">01 · KHÔNG GIAN</span><h2 class="h2">Thấy như đang đứng trong căn hộ.</h2><div class="media"><img src="img/app-walk.jpg" alt="Tham quan 3D" loading="lazy"></div></div>
+      <div class="feat-items">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span><b>Tầm nhìn từng căn</b><span>View thật theo tầng, theo hướng.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span><b>Ánh sáng theo giờ</b><span>Thấy nắng vào căn lúc nào.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"></path></svg><span><b>Tham quan 3D</b><span>Tự đi từng phòng, tự động hoặc điều khiển.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="18" rx="1"></rect><rect x="13" y="3" width="8" height="18" rx="1"></rect></svg><span><b>Đổi nội thất</b><span>So sánh phong cách, vật liệu bàn giao.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg><span><b>Quy hoạch tổng thể</b><span>Phân khu, điểm nhấn, quy hoạch tương lai.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span><b>Tiện ích &amp; giao thông</b><span>Trường, công viên, thời gian di chuyển.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="f-tuong-tac" style="scroll-margin-top:72px">
+    <div class="wrap sec feat-sec">
+      <div class="stack"><span class="layer-n">02 · TƯƠNG TÁC</span><h2 class="h2">Chạm một lần, cả showroom phản hồi.</h2><div class="media"><img src="img/showroom-led.jpg" alt="LED Wall và sa bàn" loading="lazy"></div><a class="link-arrow" href="#dong-bo">Thử mô phỏng đồng bộ<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+      <div class="feat-items">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.5 15a2 2 0 0 1 3.4-2l1.1 1.5"></path></svg><span><b>Chạm để kích hoạt</b><span>Mỗi thao tác mở đúng nội dung.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg><span><b>Sa bàn IoT</b><span>Đèn, mô hình sáng theo căn, tiện ích.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1"></rect><path d="M8 21h8M12 17v4"></path></svg><span><b>LED Wall &amp; màn hình cảm ứng</b><span>Đồng bộ cùng một nội dung.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"></path><path d="M8 8h8M8 12h5"></path></svg><span><b>Kịch bản trình diễn</b><span>Luồng tư vấn chuẩn cho mọi sales.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19.5" r="1"></circle></svg><span><b>Chạy cả khi mạng yếu</b><span>Vận hành cục bộ, đồng bộ khi có mạng.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="f-du-lieu" style="scroll-margin-top:72px">
+    <div class="feat-sec">
+      <div class="stack"><span class="layer-n">03 · DỮ LIỆU</span><h2 class="h2">Mỗi lượt xem thành dữ liệu bán hàng.</h2><div class="media"><img src="img/app-heatmap.jpg" alt="Heatmap quan tâm" loading="lazy"></div></div>
+      <div class="feat-items">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span><b>Giỏ hàng thời gian thực</b><span>Trạng thái căn cập nhật tức thì.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10M7 7l3-3M7 7l3 3M17 17H7M17 17l-3-3M17 17l-3 3"></path></svg><span><b>Đồng bộ CRM</b><span>Một nguồn thông tin cho mọi sàn.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg><span><b>Xuất file tư vấn</b><span>Gửi khách thông tin căn đã xem.</span></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg><span><b>Phân tích dữ liệu, xuất báo cáo heatmap</b><span>Khu, căn nào được xem nhiều.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:28px">Khác biệt ở điểm bán</h2>
+      <div class="vs">
+        <div style="background:#FFFFFF;border:1px solid var(--paper-line)"><span class="eyebrow" style="color:var(--ink-muted)">Cách cũ</span><ul style="color:var(--ink-muted)">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg>Bản vẽ, phối cảnh tĩnh</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg>Sa bàn chỉ để nhìn</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg>Bảng giá cập nhật tay</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg>Không biết khách quan tâm gì</li></ul></div>
+        <div style="background:var(--ink);color:var(--fg)"><span class="eyebrow" style="color:var(--accent)">Với REXON</span><ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Khách tự khám phá 3D động tương tác</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Sa bàn phản hồi theo chạm</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Giỏ hàng đồng bộ tức thì</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Dữ liệu quan tâm theo căn</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <h2 class="h2" style="font-size:clamp(24px,2.6vw,32px);margin-bottom:24px">Tùy biến theo từng dự án</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <span class="chip" style="font-size:16px;padding:12px 18px">Giao diện theo thương hiệu</span><span class="chip" style="font-size:16px;padding:12px 18px">Vật liệu bàn giao</span><span class="chip" style="font-size:16px;padding:12px 18px">Kịch bản thuyết trình</span><span class="chip" style="font-size:16px;padding:12px 18px">Tiếng Việt / English</span><span class="chip" style="font-size:16px;padding:12px 18px">Chọn module theo nhu cầu</span>
+    </div>
+    <div class="cta-band card" style="margin-top:48px;flex-direction:row">
+      <h2 class="h2" style="font-size:clamp(24px,2.8vw,34px);max-width:24ch">Xem các tính năng chạy trên dự án của bạn.</h2>
+      <a class="btn btn-primary" href="#demo">Đặt lịch demo</a>
+    </div>
+  </section>
 </div>
-<div class="wrap" style="padding-bottom: 32px; color: #7B879C; font-size: 13px">© 2026 Công ty TNHH Công nghệ Rexon</div>
+
+<!-- ===================== WEB 360 ===================== -->
+<div class="page" data-page="web-360" hidden="">
+  <section class="wrap page-hero" style="padding-bottom:32px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div class="stack" style="flex:1 1 520px">
+        <span class="eyebrow" style="display:flex;gap:10px;align-items:center">Web 360 <span class="tag">Giải pháp bổ trợ</span></span>
+        <h1 class="h1" style="font-size:clamp(36px,5.4vw,60px)">Tham quan dự án 360° ngay trên trình duyệt.</h1>
+        <p class="lead">Gửi một đường link – khách xem dự án mọi lúc, trên mọi thiết bị.</p>
+      </div>
+      <a class="btn btn-primary" href="#demo">Nhận tư vấn</a>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+    <div class="pano" id="pano" aria-label="Tour 360 minh họa, kéo ngang để xoay">
+      <img id="pano-img" src="img/app-overview.jpg" alt="">
+      <div class="hint"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"></ellipse><path d="M17 17l2 2-2 2M19 19c-2 .7-4.4 1-7 1"></path></svg>Kéo để xoay</div>
+      <div class="mini" aria-hidden="true"><img src="img/aerial.jpg" alt=""><i id="mini-dot" style="left:30%;top:40%"></i></div>
+      <div class="pano-tabs" role="group" aria-label="Chọn khu vực">
+        <button type="button" aria-pressed="true" data-pano="img/app-overview.jpg" data-x="30" data-y="40">Toàn cảnh</button>
+        <button type="button" aria-pressed="false" data-pano="img/app-walk.jpg" data-x="62" data-y="58">Nội khu</button>
+        <button type="button" aria-pressed="false" data-pano="img/app-block.jpg" data-x="48" data-y="30">Tòa căn hộ</button>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">Minh họa cách xoay và chuyển cảnh bằng ảnh dự án mẫu; tour thật dùng ảnh 360° của dự án.</p>
+  </section>
+
+  <section class="band">
+    <div class="wrap sec" style="display:flex;flex-direction:column;gap:32px">
+      <h2 class="h2">Tính năng chung</h2>
+      <div class="featured">
+        <div class="stack" style="justify-content:center">
+          <span class="eyebrow">Nổi bật</span>
+          <h3 class="h2" style="font-size:clamp(24px,2.4vw,30px)">Vị trí &amp; nhà mẫu</h3>
+          <p class="lead" style="color:var(--soft)">Bản đồ vị trí chiến lược kết hợp bộ sưu tập nhà mẫu 360 – khách xem chi tiết nội thất mọi lúc, mọi nơi.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="chip">Liên kết vùng</span><span class="chip">Tham quan nội thất</span></div>
+        </div>
+        <div class="pics">
+          <div class="media"><img src="img/aerial.jpg" alt="Bản đồ vị trí dự án" loading="lazy"><div class="cap"><b>Liên kết vùng</b></div></div>
+          <div class="media"><img src="img/app-walk.jpg" alt="Nhà mẫu 360" loading="lazy"><div class="cap"><b>Nhà mẫu 360</b></div></div>
+        </div>
+      </div>
+      <div class="grid g3">
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"></path></svg><h3 class="h3">Ảnh 360° toàn cảnh</h3><p>Phối cảnh, căn mẫu, tiện ích, toàn cảnh từ trên cao.</p></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.5 15a2 2 0 0 1 3.4-2l1.1 1.5"></path></svg><h3 class="h3">Hotspot tương tác đa điểm chạm</h3><p>Chạm vào điểm nóng để xem mô tả, hình ảnh, video.</p></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M12 16s4-3.3 4-6.5a4 4 0 0 0-8 0c0 3.2 4 6.5 4 6.5z"></path></svg><h3 class="h3">Minimap định vị trực quan</h3><p>Biết mình đang đứng đâu, chuyển nhanh giữa các khu.</p></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="1.5"></rect><path d="M6 19h6"></path><rect x="17" y="8" width="5" height="11" rx="1"></rect></svg><h3 class="h3">Mọi thiết bị</h3><p>Điện thoại, máy tính bảng, máy tính. Không cần cài ứng dụng.</p></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg><h3 class="h3">Chia sẻ &amp; nhúng</h3><p>Gửi link qua Zalo, nhúng vào website, landing page.</p></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg><h3 class="h3">Nhận diện dự án</h3><p>Logo, màu sắc, nhạc nền theo thương hiệu dự án.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <h2 class="h2" style="margin-bottom:32px">Dùng ở đâu trong hành trình bán hàng</h2>
+    <ol class="steps">
+      <li><span class="n">TRƯỚC</span><span class="t">Khách xem trước ở nhà</span><span class="d">Hiểu dự án trước khi đến showroom.</span></li>
+      <li><span class="n">TRONG</span><span class="t">Marketing online</span><span class="d">Gắn vào website, quảng cáo, fanpage.</span></li>
+      <li><span class="n">SAU</span><span class="t">Gửi lại sau buổi tư vấn</span><span class="d">Khách xem lại cùng gia đình.</span></li>
+    </ol>
+  </section>
+
+  <section class="band">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:32px">Vì sao làm Web 360 cùng REXON</h2>
+      <div class="grid g3">
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg><h3 class="h3">Cùng đội ngũ với Experience Gallery</h3><p>Nội dung 360 và mô hình 3D dự án do cùng một đội thực hiện, dễ nâng cấp khi cần.</p></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h12M10 8l4 4-4 4M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path></svg><h3 class="h3">Dẫn khách từ online về showroom</h3><p>Tour 360 gợi mở, showroom trải nghiệm 3D động tương tác đầy đủ.</p></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg><h3 class="h3">Một đầu mối, một nhận diện</h3><p>Một đơn vị lo cả online lẫn điểm bán, hình ảnh dự án thống nhất.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:28px">Web 360 hay Experience Gallery?</h2>
+      <div class="vs">
+        <div style="background:#FFFFFF;border:1px solid var(--paper-line)"><span class="eyebrow" style="color:var(--ink-muted)">Web 360 · Bổ trợ</span><b style="font-size:24px">Xem online, từ xa</b><ul style="color:var(--ink-muted)"><li>Ảnh 360° trên trình duyệt</li><li>Chia sẻ bằng một đường link</li><li>Hợp cho marketing và khách ở xa</li></ul></div>
+        <div style="background:var(--ink);color:var(--fg)"><span class="eyebrow" style="color:var(--accent)">Experience Gallery · Chủ lực</span><b style="font-size:24px">Trải nghiệm đầy đủ tại showroom</b><ul style="color:var(--soft)"><li>3D động tương tác thời gian thực</li><li>Sa bàn IoT, LED Wall đồng bộ</li><li>Giỏ hàng, CRM, báo cáo heatmap</li></ul>
+          <a class="link-arrow" href="#giai-phap">Tìm hiểu Experience Gallery<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+      </div>
+      <p style="margin-top:20px;color:var(--ink-muted)">Có thể dùng riêng Web 360, hoặc kết hợp cùng Experience Gallery để khách xem trước online rồi trải nghiệm đầy đủ tại showroom.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="cta-band card" style="flex-direction:row"><h2 class="h2" style="font-size:clamp(24px,2.8vw,34px);max-width:22ch">Muốn có tour 360 cho dự án của bạn?</h2><a class="btn btn-primary" href="#demo">Nhận tư vấn</a></div>
+  </section>
+</div>
+
+<!-- ===================== ĐỐI TÁC ===================== -->
+<div class="page" data-page="doi-tac" hidden="">
+  <section class="wrap page-hero">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center">
+      <div class="stack">
+        <span class="eyebrow">Đối tác</span>
+        <h1 class="h1" style="font-size:clamp(36px,5.2vw,60px)">Cùng xây trải nghiệm bán hàng mới.</h1>
+        <p class="lead">Bạn mạnh phần của bạn – REXON nối tất cả thành một hệ thống.</p>
+        <a class="btn btn-primary" href="#hop-tac" style="align-self:flex-start">Trở thành đối tác</a>
+      </div>
+      <div class="media" style="aspect-ratio:4/3"><img src="img/showroom-led.jpg" alt="Sales Gallery với sa bàn và LED Wall"></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:32px">Ba nhóm đối tác</h2>
+      <div class="grid g3">
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg><h3 class="h3">Công nghệ</h3><p>Màn hình, LED, thiết bị IoT, nền tảng dữ liệu.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag">Tích hợp thiết bị</span><span class="tag">Dự án chung</span></div></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg><h3 class="h3">Kinh doanh</h3><p>Chủ đầu tư, sàn phân phối F1, đơn vị tư vấn.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag">Đồng phân phối</span><span class="tag">Hoa hồng</span></div></div>
+        <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6"></path><circle cx="11" cy="11" r="2"></circle></svg><h3 class="h3">Sáng tạo &amp; triển khai</h3><p>Xưởng sa bàn, studio diễn họa 3D, nội dung.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag">Bán kèm dịch vụ</span><span class="tag">Cùng triển khai</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap sec">
+    <h2 class="h2" style="font-size:clamp(24px,2.8vw,36px);margin-bottom:28px">Đang đồng hành cùng REXON</h2>
+    <div class="grid g3">
+      <div class="card" style="flex-direction:row;align-items:center;gap:18px"><span class="dd-mark" style="flex:0 0 56px;height:56px;font-size:16px">PN</span><div><h3 class="h3">Phương Nam Model</h3><p>Sản xuất sa bàn</p></div></div>
+      <div class="card" style="flex-direction:row;align-items:center;gap:18px"><span class="dd-mark" style="flex:0 0 56px;height:56px;font-size:16px">DZ</span><div><h3 class="h3">Dezoor Visualization</h3><p>Diễn họa 3D</p></div></div>
+      <a class="card" href="#hop-tac" style="flex-direction:row;align-items:center;gap:18px;border-style:dashed;text-decoration:none"><span class="dd-mark" style="flex:0 0 56px;height:56px;font-size:24px;background:transparent;border:1px dashed #3A4866">+</span><div><h3 class="h3">Doanh nghiệp của bạn</h3><p style="color:var(--accent);font-weight:600">Đăng ký hợp tác</p></div></a>
+    </div>
+  </section>
+  <section class="light">
+    <div class="wrap sec">
+      <h2 class="h2" style="font-size:clamp(24px,2.8vw,36px);margin-bottom:28px">Hợp tác trong 3 bước</h2>
+      <ol class="steps">
+        <li><span class="n">01</span><span class="t">Kết nối</span><span class="d">Trao đổi thế mạnh và khách hàng chung.</span></li>
+        <li><span class="n">02</span><span class="t">Chạy thử chung</span><span class="d">Cùng làm một dự án thí điểm.</span></li>
+        <li><span class="n">03</span><span class="t">Cùng triển khai</span><span class="d">Gói giải pháp chung cho chủ đầu tư.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="wrap sec" id="hop-tac">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px;align-items:start">
+      <div class="stack"><h2 class="h2">Trở thành đối tác REXON</h2><p class="lead">Để lại thông tin, REXON liên hệ trong 2 ngày làm việc.</p></div>
+      <div data-form-wrap="">
+        <form class="form" novalidate="" data-form="partner" aria-label="Đăng ký hợp tác">
+          <div class="row">
+            <div class="field"><label for="p-name">Họ và tên</label><input id="p-name" name="name" autocomplete="name" required=""><span class="err" hidden="">Vui lòng nhập họ tên.</span></div>
+            <div class="field"><label for="p-company">Công ty</label><input id="p-company" name="company" required=""><span class="err" hidden="">Vui lòng nhập tên công ty.</span></div>
+          </div>
+          <div class="field"><label for="p-type">Nhóm đối tác</label><select id="p-type" name="type"><option>Công nghệ</option><option>Kinh doanh</option><option>Sáng tạo &amp; triển khai</option></select></div>
+          <div class="row">
+            <div class="field"><label for="p-phone">Số điện thoại</label><input id="p-phone" name="phone" type="tel" inputmode="tel" required=""><span class="err" hidden="">Số điện thoại cần 10 chữ số.</span></div>
+            <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email"><span class="err" hidden="">Email chưa đúng định dạng.</span></div>
+          </div>
+          <div class="field"><label for="p-msg">Bạn muốn hợp tác thế nào?</label><textarea id="p-msg" name="message" rows="3"></textarea></div>
+          <button class="btn btn-primary" type="submit">Gửi đăng ký</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== VỀ REXON ===================== -->
+<div class="page" data-page="ve-rexon" hidden="">
+  <section class="hero" style="min-height:min(520px,70vh)">
+    <img src="img/app-overview.jpg" alt="Toàn cảnh dự án trong ứng dụng REXON">
+    <div class="wrap">
+      <div class="hero-inner"><span class="eyebrow">Về REXON</span><h1 class="h1" style="font-size:clamp(36px,5.6vw,64px)">Giúp người mua nhìn thấy trước khi xây.</h1></div>
+    </div>
+  </section>
+  <section class="wrap sec">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px">
+      <div class="stack">
+        <h2 class="h2">Vì sao có REXON</h2>
+        <p style="font-size:18px;color:var(--soft)">Brochure, phối cảnh giúp khách biết dự án. Nhưng để quyết định mua, khách cần thấy rõ từng căn – và sales cần một công cụ dẫn dắt.</p>
+        <p style="font-size:18px;color:var(--soft)">REXON xây lõi Digital Twin để biến dự án thành trải nghiệm 3D động tương tác. Bắt đầu từ bất động sản, hướng tới hạ tầng thông minh.</p>
+      </div>
+      <ol class="timeline">
+        <li><span class="dot"></span><span><span class="eyebrow">09/2025</span><br><b style="font-size:18px">Thành lập Công ty TNHH Công nghệ Rexon</b></span></li>
+        <li><span class="dot"></span><span><span class="eyebrow">2026</span><br><b style="font-size:18px">Hoàn thiện MVP: 3D + sa bàn IoT + giỏ hàng</b></span></li>
+        <li><span class="dot"></span><span><span class="eyebrow">2026</span><br><b style="font-size:18px">Giải Ba – Bảng Doanh nghiệp, HUIT Startup lần VII</b></span></li>
+        <li><span class="dot plan"></span><span><span class="eyebrow" style="color:var(--muted)">Quý IV/2026 · Kế hoạch</span><br><b style="font-size:18px">Thí điểm cùng chủ đầu tư đầu tiên</b></span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap sec grid g3">
+      <div class="card"><span class="eyebrow">Sứ mệnh</span><b style="font-size:21px;line-height:1.35">Minh bạch hóa trải nghiệm mua nhà bằng bản sao số.</b></div>
+      <div class="card"><span class="eyebrow">Tầm nhìn</span><b style="font-size:21px;line-height:1.35">Nền tảng Digital Twin “Made in Vietnam” cho bất động sản và hạ tầng.</b></div>
+      <div class="card"><span class="eyebrow">Giá trị</span><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Minh bạch</span><span class="chip">Trực quan</span><span class="chip">Đồng hành</span></div></div>
+    </div>
+  </section>
+  <section class="wrap sec" id="doi-ngu">
+    <h2 class="h2" style="margin-bottom:32px">Đội ngũ</h2>
+    <div class="grid g4">
+      <div class="person"><div class="avatar" aria-hidden="true">XM</div><b style="font-size:18px">Nguyễn Kim Xuân Mi</b><span style="color:var(--accent);font-weight:600;font-size:14px">Founder &amp; CEO</span><span class="muted" style="font-size:14px">Thương hiệu, B2B, thương mại hóa.</span></div>
+      <div class="person"><div class="avatar" aria-hidden="true">QV</div><b style="font-size:18px">Vương Quốc Vỹ</b><span style="color:var(--accent);font-weight:600;font-size:14px">Co-founder &amp; CTO</span><span class="muted" style="font-size:14px">5 năm Unreal Engine, Digital Twin.</span></div>
+      <div class="person"><div class="avatar" aria-hidden="true">GL</div><b style="font-size:18px">Trương Gia Luật</b><span style="color:var(--accent);font-weight:600;font-size:14px">Kỹ sư hệ thống</span><span class="muted" style="font-size:14px">3D tương tác, tích hợp IoT.</span></div>
+      <div class="person"><div class="avatar" aria-hidden="true">NK</div><b style="font-size:18px">Nguyễn Ngọc Khánh</b><span style="color:var(--accent);font-weight:600;font-size:14px">Phát triển kinh doanh</span><span class="muted" style="font-size:14px">Đối tác, quan hệ B2B.</span></div>
+    </div>
+    <div class="card" style="margin-top:20px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px"><span class="eyebrow" style="color:var(--muted)">Cố vấn học thuật</span><b>ThS. NCS Nguyễn Văn Tùng</b><span class="muted">Khoa Công nghệ Thông tin, Trường Đại học Công Thương TP.HCM</span></div>
+  </section>
+  <section class="light" id="lien-he">
+    <div class="wrap sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px;align-items:center">
+      <div class="stack" style="gap:20px">
+        <h2 class="h2">Liên hệ</h2>
+        <div class="contact-list">
+          <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>rexondigitaltwin.tech@gmail.com</span>
+          <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>0934 697 600</span>
+          <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>TP. Hồ Chí Minh</span>
+        </div>
+        <a class="btn btn-dark" href="#demo" style="align-self:flex-start">Đặt lịch demo</a>
+      </div>
+      <div class="media" style="aspect-ratio:16/10"><img src="img/aerial.jpg" alt="Ảnh minh họa khu đô thị" loading="lazy"></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div style="display:flex;flex-direction:column;gap:12px"><img src="img/rexon-white.png" alt="REXON" style="height:20px;width:auto;align-self:flex-start"><span class="muted" style="font-size:15px">Nhìn thấy trước khi xây – Bán hàng bằng dữ liệu.</span></div>
+      <div class="foot-cols">
+        <div><span class="foot-label">GIẢI PHÁP</span><a href="#giai-phap">Experience Gallery</a><a href="#dong-bo">IoT Interactive</a><a href="#web-360">Web 360</a></div>
+        <div><span class="foot-label">CÔNG TY</span><a href="#tinh-nang">Tính năng</a><a href="#doi-tac">Đối tác</a><a href="#ve-rexon">Về REXON</a></div>
+        <div><span class="foot-label">LIÊN HỆ</span><span style="color:var(--soft)">rexondigitaltwin.tech@gmail.com</span><span style="color:var(--soft)">0934 697 600</span><span style="color:var(--soft)">TP. Hồ Chí Minh</span></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 Công ty TNHH Công nghệ Rexon</p>
+  </div>
 </footer>
 
-</div>
+<script>
+(function(){
+  const PAGES=['trang-chu','giai-phap','tinh-nang','web-360','doi-tac','ve-rexon'];
+  const pages=[...document.querySelectorAll('[data-page]')];
+  const ddBtn=document.getElementById('dd-btn'), dd=document.getElementById('dd-menu');
+  const drawer=document.getElementById('drawer'), burger=document.getElementById('burger');
 
+  function show(name, target){
+    pages.forEach(p=>{p.hidden=p.dataset.page!==name});
+    document.querySelectorAll('[data-nav]').forEach(a=>{
+      if(a.dataset.nav.split(' ').includes(name)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    closeMenus();
+    requestAnimationFrame(()=>{
+      if(target){target.scrollIntoView({block:'start'});}
+      else window.scrollTo(0,0);
+    });
+  }
+  function route(){
+    const h=decodeURIComponent(location.hash.slice(1));
+    if(!h||PAGES.includes(h)){show(h||'trang-chu');return;}
+    const el=document.getElementById(h);
+    const pg=el&&el.closest('[data-page]');
+    if(pg) show(pg.dataset.page, el); else show('trang-chu');
+  }
+  window.addEventListener('hashchange',route);
+  // same-hash clicks should still scroll
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    if(a.getAttribute('href')===location.hash){e.preventDefault();route();}
+  });
 
+  // desktop dropdown
+  function closeMenus(){dd.hidden=true;ddBtn.setAttribute('aria-expanded','false');drawer.hidden=true;burger.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+  ddBtn.addEventListener('click',e=>{e.stopPropagation();const open=dd.hidden;dd.hidden=!open;ddBtn.setAttribute('aria-expanded',String(open));});
+  document.addEventListener('click',e=>{if(!dd.hidden&&!e.target.closest('#dd-menu')&&e.target!==ddBtn){dd.hidden=true;ddBtn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();});
+
+  // mobile drawer + accordion
+  const groups=[
+    {label:'Giải pháp',items:[['3D','REXON Experience Gallery','Sales Gallery 3D động tương tác.','#giai-phap','Chủ lực'],['IoT','IoT Interactive','Kết nối sa bàn, đèn, thiết bị với 3D.','#dong-bo'],['360','Web 360','Bổ trợ: tham quan 360° trên trình duyệt.','#web-360'],['SC','Smart Building · Campus · City','Cùng lõi Digital Twin.','#dinh-huong','Định hướng']]},
+    {label:'Tính năng',items:[['01','Không gian','Tầm nhìn, ánh sáng, nội thất, quy hoạch.','#f-khong-gian'],['02','Tương tác','Sa bàn, LED Wall, kịch bản trình diễn.','#f-tuong-tac'],['03','Dữ liệu','Giỏ hàng, CRM, báo cáo heatmap.','#f-du-lieu']]},
+    {label:'Đối tác',items:[['ĐT','Ba nhóm đối tác','Công nghệ, kinh doanh, sáng tạo.','#doi-tac'],['+','Trở thành đối tác','Đăng ký hợp tác.','#hop-tac']]},
+    {label:'Về REXON',items:[['R','Câu chuyện & tầm nhìn','Vì sao REXON ra đời.','#ve-rexon'],['ĐN','Đội ngũ','Những người xây REXON.','#doi-ngu'],['LH','Liên hệ','Email, hotline, địa chỉ.','#lien-he']]}
+  ];
+  const acc=document.getElementById('acc');
+  acc.innerHTML=groups.map((g,i)=>`<div class="acc"><button type="button" aria-expanded="${i===0}" aria-controls="acc-${i}">${g.label}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acc-body" id="acc-${i}" ${i===0?'':'hidden'}>${g.items.map(it=>`<a href="${it[3]}"><span class="dd-mark">${it[0]}</span><span><span class="dd-t">${it[1]}${it[4]?` <span class="tag ${it[4]==='Chủ lực'?'tag-accent':''}">${it[4]}</span>`:''}</span><span class="dd-d">${it[2]}</span></span></a>`).join('')}</div></div>`).join('');
+  acc.addEventListener('click',e=>{
+    const b=e.target.closest('.acc > button'); if(!b) return;
+    const open=b.getAttribute('aria-expanded')!=='true';
+    acc.querySelectorAll('.acc > button').forEach(x=>{x.setAttribute('aria-expanded','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true;});
+    if(open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false;}
+  });
+  burger.addEventListener('click',()=>{drawer.hidden=false;burger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';document.getElementById('drawer-close').focus();});
+  document.getElementById('drawer-close').addEventListener('click',()=>{closeMenus();burger.focus();});
+
+  // hotspots
+  const spots=[
+    {x:28,y:44,t:'LED Wall',d:'Mở view thật của căn khách đang xem.'},
+    {x:74,y:70,t:'Sa bàn IoT',d:'Đèn sáng đúng căn, tiện ích theo thao tác.'},
+    {x:52,y:28,t:'Màn hình cảm ứng',d:'Khách tự khám phá tầm nhìn, ánh sáng, nội thất.'},
+    {x:88,y:34,t:'Tablet sales',d:'Sales dẫn dắt theo kịch bản tư vấn chuẩn.'}
+  ];
+  const sr=document.getElementById('showroom'), sp=document.getElementById('spot-panel');
+  spots.forEach((s,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='spot';b.style.left=s.x+'%';b.style.top=s.y+'%';b.textContent=i+1;b.setAttribute('aria-label',s.t);b.dataset.i=i;sr.appendChild(b);
+    const c=document.createElement('button');c.type='button';c.dataset.i=i;c.innerHTML=`<b>${i+1}. ${s.t}</b><span>${s.d}</span>`;sp.appendChild(c);
+  });
+  function pick(i){document.querySelectorAll('.spot,#spot-panel button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.i==String(i))));}
+  sr.addEventListener('click',e=>{const b=e.target.closest('.spot');if(b)pick(b.dataset.i)});
+  sp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.i)});
+  pick(0);
+
+  // sync simulator
+  const floors=[12,11,10,9], cols=6;
+  const init={'12-1':'sold','12-4':'sold','11-2':'sold','11-3':'hold','10-1':'sold','10-6':'sold','9-3':'sold','9-5':'hold','12-2':'hold'};
+  const views=['hướng sông','hướng công viên','hướng nội khu','hướng thành phố'];
+  let state={}, sel=null;
+  const unitsEl=document.getElementById('units'), model=document.getElementById('model'), led=document.getElementById('led'), ledLbl=document.getElementById('led-lbl'), cart=document.getElementById('cart'), log=document.getElementById('sim-log'), mLbl=document.getElementById('model-lbl');
+  function code(f,c){return `${f}A-${String(c).padStart(2,'0')}`}
+  function render(){
+    unitsEl.innerHTML='';model.innerHTML='';
+    floors.forEach(f=>{
+      const fl=document.createElement('span');fl.className='fl';fl.textContent='T'+f;unitsEl.appendChild(fl);
+      for(let c=1;c<=cols;c++){
+        const k=f+'-'+c, st=state[k]||'free';
+        const b=document.createElement('button');b.type='button';b.className='u '+(st==='free'?'':st)+(sel===k?' sel':'');
+        b.textContent=String(c).padStart(2,'0');b.dataset.k=k;
+        b.setAttribute('aria-label',`Căn ${code(f,c)}: ${st==='free'?'còn':st==='hold'?'giữ chỗ':'đã bán'}`);
+        if(st==='sold')b.disabled=true;
+        unitsEl.appendChild(b);
+        const m=document.createElement('span');if(sel===k)m.className='on';model.appendChild(m);
+      }
+    });
+  }
+  function reset(){state={...init};sel=null;led.classList.remove('on');ledLbl.textContent='Chờ lệnh từ tablet';cart.innerHTML='<span>Chưa có căn được chọn</span>';log.textContent='Chọn một căn viền xanh để bắt đầu.';mLbl.textContent='Đèn tắt';render();}
+  unitsEl.addEventListener('click',e=>{
+    const b=e.target.closest('.u');if(!b||b.disabled)return;
+    const k=b.dataset.k,[f,c]=k.split('-').map(Number),id=code(f,c);
+    if(state[k]==='hold'&&sel!==k){log.textContent=`Căn ${id} đang được sàn khác giữ chỗ.`;return;}
+    sel=k;render();
+    mLbl.textContent=`Đèn căn ${id} sáng`;
+    led.classList.add('on');ledLbl.textContent=`View từ ${id} · ${views[(c-1)%4]} (minh họa)`;
+    cart.innerHTML=`<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-free">Còn</span>`;
+    log.textContent=`Đã chọn ${id}. Sa bàn và LED Wall phản hồi; đang giữ chỗ…`;
+    setTimeout(()=>{if(sel!==k)return;state[k]='hold';render();cart.innerHTML=`<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`;log.textContent=`Căn ${id} chuyển sang Giữ chỗ – mọi sàn cùng thấy.`;},900);
+  });
+  document.getElementById('sim-reset').addEventListener('click',reset);
+  reset();
+
+  // pano drag
+  const pano=document.getElementById('pano'), pimg=document.getElementById('pano-img'), dot=document.getElementById('mini-dot');
+  let off=0, startX=0, startOff=0, dragging=false;
+  function clamp(){const max=Math.max(0,pimg.offsetWidth-pano.clientWidth);off=Math.min(0,Math.max(-max,off));pimg.style.transform=`translateX(${off}px)`;}
+  function center(){off=-(pimg.offsetWidth-pano.clientWidth)/2;clamp();}
+  pimg.addEventListener('load',center);window.addEventListener('resize',clamp);
+  pano.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragging=true;startX=e.clientX;startOff=off;pano.classList.add('drag','used');pano.setPointerCapture(e.pointerId);});
+  pano.addEventListener('pointermove',e=>{if(!dragging)return;off=startOff+(e.clientX-startX);clamp();});
+  ['pointerup','pointercancel'].forEach(t=>pano.addEventListener(t,()=>{dragging=false;pano.classList.remove('drag');}));
+  pano.querySelectorAll('.pano-tabs button').forEach(b=>b.addEventListener('click',()=>{
+    pano.querySelectorAll('.pano-tabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    pimg.src=b.dataset.pano;dot.style.left=b.dataset.x+'%';dot.style.top=b.dataset.y+'%';pano.classList.add('used');
+  }));
+  // make pano image wider than frame for a panning feel
+  function sizePano(){pimg.style.height='100%';pimg.style.width='auto';if(pimg.offsetWidth<pano.clientWidth*1.6){pimg.style.width=(pano.clientWidth*1.6)+'px';pimg.style.height='100%';pimg.style.objectFit='cover';}center();}
+  pimg.addEventListener('load',sizePano);new ResizeObserver(sizePano).observe(pano);
+
+  // forms
+  document.querySelectorAll('form[data-form]').forEach(form=>{
+    form.addEventListener('submit',e=>{
+      e.preventDefault();let ok=true,first=null;
+      form.querySelectorAll('.field').forEach(f=>{
+        const inp=f.querySelector('input,select,textarea'),err=f.querySelector('.err');if(!inp||!err)return;
+        let bad=false;const v=inp.value.trim();
+        if(inp.required&&!v)bad=true;
+        if(!bad&&inp.type==='tel'&&v&&v.replace(/\D/g,'').length!==10)bad=true;
+        if(!bad&&inp.type==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))bad=true;
+        f.classList.toggle('invalid',bad);err.hidden=!bad;inp.setAttribute('aria-invalid',String(bad));
+        if(bad){ok=false;first=first||inp;}
+      });
+      if(!ok){first.focus();return;}
+      const name=(form.querySelector('[name=name]').value.trim().split(/\s+/).pop())||'bạn';
+      const wrap=form.closest('[data-form-wrap]');
+      const isDemo=form.dataset.form==='demo';
+      wrap.innerHTML=`<div class="success" role="status"><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h3 class="h3">Đã ghi nhận, ${name}.</h3><p class="muted">${isDemo?'REXON sẽ liên hệ trong 1 ngày làm việc để chốt lịch demo.':'REXON sẽ liên hệ trong 2 ngày làm việc.'}</p></div>`;
+    });
+  });
+
+  route();
+})();
+</script>
 </body>
 </html>
