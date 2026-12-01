@@ -29,6 +29,8 @@ app.get('/', (req, res) => {
 
 // Serve public directory and root files like anatomy.html
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/media', express.static(path.join(__dirname, 'media'), { maxAge: '7d' }));
+app.use('/img', express.static(path.join(__dirname, 'img'), { maxAge: '7d' }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static(__dirname)); // This allows hitting /anatomy.html
 

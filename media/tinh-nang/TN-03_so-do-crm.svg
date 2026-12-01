@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0E14"/>
+      <stop offset="100%" stop-color="#0E1420"/>
+    </linearGradient>
+    <linearGradient id="flowBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4D8DFF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <marker id="arrowR" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowL" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#4D8DFF"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <rect x="610" y="76" width="380" height="44" rx="22" fill="rgba(77,141,255,0.16)" stroke="rgba(77,141,255,0.48)" stroke-width="1.5"/>
+    <text x="800" y="105" fill="#8DB4FF" font-size="18" font-weight="700" letter-spacing="2">ĐỒNG BỘ DỮ LIỆU BÁN HÀNG</text>
+    <text x="800" y="182" fill="#F2F5FA" font-size="48" font-weight="800">REXON ↔ CRM Chủ đầu tư</text>
+    <text x="800" y="226" fill="#9AA6BC" font-size="23">Đồng bộ hai chiều qua API chuẩn hóa · Cập nhật tức thì theo thời gian thực</text>
+  </g>
+
+  <!-- Left Block: REXON -->
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <rect x="86" y="300" width="510" height="720" rx="28" fill="#121A2A" stroke="#4D8DFF" stroke-width="2.5"/>
+    <rect x="122" y="338" width="160" height="36" rx="18" fill="rgba(56,189,248,0.16)"/>
+    <text x="202" y="362" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700">NỀN TẢNG 3D</text>
+    <text x="122" y="424" fill="#FFFFFF" font-size="42" font-weight="800">REXON</text>
+    <text x="122" y="460" fill="#8DB4FF" font-size="21">Digital Twin &amp; Sales Gallery</text>
+
+    <g transform="translate(122, 504)">
+      <rect width="438" height="132" rx="18" fill="#0E1420" stroke="rgba(141,180,255,0.22)" stroke-width="1.5"/>
+      <text x="24" y="48" fill="#FFFFFF" font-size="24" font-weight="700">Giỏ hàng 3D trực quan</text>
+      <text x="24" y="88" fill="#C9D2E1" font-size="19">Xem trạng thái Còn / Giữ chỗ / Đã bán trên sa bàn</text>
+    </g>
+
+    <g transform="translate(122, 660)">
+      <rect width="438" height="132" rx="18" fill="#0E1420" stroke="rgba(141,180,255,0.22)" stroke-width="1.5"/>
+      <text x="24" y="48" fill="#FFFFFF" font-size="24" font-weight="700">Heatmap mức quan tâm</text>
+      <text x="24" y="88" fill="#C9D2E1" font-size="19">Đo lường lượt chạm từng căn, tầng và hướng view</text>
+    </g>
+
+    <g transform="translate(122, 816)">
+      <rect width="438" height="132" rx="18" fill="#0E1420" stroke="rgba(141,180,255,0.22)" stroke-width="1.5"/>
+      <text x="24" y="48" fill="#FFFFFF" font-size="24" font-weight="700">Lịch sử tương tác tư vấn</text>
+      <text x="24" y="88" fill="#C9D2E1" font-size="19">Tự động lưu căn đã xem và xuất phiếu tư vấn</text>
+    </g>
+  </g>
+
+  <!-- Center Bidirectional Arrows -->
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <!-- Top Arrow: REXON -> CRM -->
+    <line x1="612" y1="530" x2="984" y2="530" stroke="url(#flowBlue)" stroke-width="4" marker-end="url(#arrowR)"/>
+    <rect x="676" y="468" width="248" height="44" rx="22" fill="#121A2A" stroke="#38BDF8" stroke-width="2"/>
+    <text x="800" y="497" text-anchor="middle" fill="#F2F5FA" font-size="19" font-weight="700">Trạng thái căn</text>
+
+    <!-- Center API Badge -->
+    <rect x="690" y="622" width="220" height="72" rx="36" fill="rgba(77,141,255,0.2)" stroke="#4D8DFF" stroke-width="2.5"/>
+    <text x="800" y="655" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800">API</text>
+    <text x="800" y="680" text-anchor="middle" fill="#8DB4FF" font-size="16" font-weight="600">Đồng bộ 2 chiều</text>
+
+    <!-- Bottom Arrow: CRM -> REXON -->
+    <line x1="988" y1="786" x2="616" y2="786" stroke="#4D8DFF" stroke-width="4" marker-end="url(#arrowL)"/>
+    <rect x="676" y="806" width="248" height="44" rx="22" fill="#121A2A" stroke="#4D8DFF" stroke-width="2"/>
+    <text x="800" y="835" text-anchor="middle" fill="#F2F5FA" font-size="19" font-weight="700">Thông tin khách</text>
+  </g>
+
+  <!-- Right Block: CRM Chủ đầu tư -->
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <rect x="1004" y="300" width="510" height="720" rx="28" fill="#121A2A" stroke="#38BDF8" stroke-width="2.5"/>
+    <rect x="1040" y="338" width="180" height="36" rx="18" fill="rgba(77,141,255,0.18)"/>
+    <text x="1130" y="362" text-anchor="middle" fill="#8DB4FF" font-size="16" font-weight="700">HỆ THỐNG QUẢN TRỊ</text>
+    <text x="1040" y="424" fill="#FFFFFF" font-size="38" font-weight="800">CRM Chủ đầu tư</text>
+    <text x="1040" y="460" fill="#38BDF8" font-size="21">Quản lý rổ hàng &amp; giao dịch</text>
+
+    <g transform="translate(1040, 504)">
+      <rect width="438" height="132" rx="18" fill="#0E1420" stroke="rgba(141,180,255,0.22)" stroke-width="1.5"/>
+      <text x="24" y="48" fill="#FFFFFF" font-size="24" font-weight="700">Bảng hàng &amp; giữ chỗ</text>
+      <text x="24" y="88" fill="#C9D2E1" font-size="19">Cập nhật rổ hàng tức thì không cần nhập tay</text>
+    </g>
+
+    <g transform="translate(1040, 660)">
+      <rect width="438" height="132" rx="18" fill="#0E1420" stroke="rgba(141,180,255,0.22)" stroke-width="1.5"/>
+      <text x="24" y="48" fill="#FFFFFF" font-size="24" font-weight="700">Hồ sơ khách hàng</text>
+      <text x="24" y="88" fill="#C9D2E1" font-size="19">Lưu nhu cầu căn hộ &amp; ghi chú từ buổi tư vấn</text>
+    </g>
+
+    <g transform="translate(1040, 816)">
+      <rect width="438" height="132" rx="18" fill="#0E1420" stroke="rgba(141,180,255,0.22)" stroke-width="1.5"/>
+      <text x="24" y="48" fill="#FFFFFF" font-size="24" font-weight="700">Báo cáo giao dịch</text>
+      <text x="24" y="88" fill="#C9D2E1" font-size="19">Đối soát nhanh với sa bàn &amp; toàn bộ sàn bán</text>
+    </g>
+  </g>
+</svg>
+

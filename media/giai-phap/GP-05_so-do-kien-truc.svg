@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0E14"/>
+      <stop offset="100%" stop-color="#0E1420"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4D8DFF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="cardCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17243D"/>
+      <stop offset="100%" stop-color="#101829"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(141,180,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowBlue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#4D8DFF"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bgGrad)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+
+  <!-- Ambient radial glow -->
+  <circle cx="960" cy="560" r="460" fill="rgba(77,141,255,0.08)"/>
+
+  <!-- Header -->
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <rect x="88" y="64" width="320" height="44" rx="22" fill="rgba(77,141,255,0.14)" stroke="rgba(77,141,255,0.45)" stroke-width="1.5"/>
+    <circle cx="116" cy="86" r="6" fill="#38BDF8"/>
+    <text x="136" y="93" fill="#8DB4FF" font-size="18" font-weight="700" letter-spacing="2">KIẾN TRÚC HỆ THỐNG</text>
+
+    <text x="88" y="166" fill="#F2F5FA" font-size="44" font-weight="800">Kiến trúc kết nối REXON Digital Twin tại Sales Gallery</text>
+    <text x="88" y="208" fill="#9AA6BC" font-size="22" font-weight="500">Xử lý cục bộ độ trễ thấp · Đồng bộ thiết bị phần cứng · Kết nối dữ liệu theo thời gian thực</text>
+  </g>
+
+  <!-- Column Headers & Containers -->
+  <!-- Column 1: Hardware -->
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <rect x="88" y="264" width="490" height="710" rx="24" fill="#121A2A" stroke="rgba(141,180,255,0.22)" stroke-width="2"/>
+    <text x="124" y="316" fill="#38BDF8" font-size="18" font-weight="700" letter-spacing="1.5">01 · PHẦN CỨNG SALES GALLERY</text>
+    <text x="124" y="352" fill="#F2F5FA" font-size="28" font-weight="800">Thiết bị tương tác tại sảnh</text>
+
+    <!-- Device Cards -->
+    <g transform="translate(124, 388)">
+      <rect width="418" height="120" rx="16" fill="#0E1420" stroke="rgba(77,141,255,0.35)" stroke-width="1.5"/>
+      <rect x="20" y="28" width="64" height="64" rx="14" fill="rgba(77,141,255,0.16)" stroke="#4D8DFF" stroke-width="1.5"/>
+      <rect x="36" y="42" width="32" height="24" rx="4" fill="none" stroke="#8DB4FF" stroke-width="2.5"/>
+      <line x1="46" y1="74" x2="58" y2="74" stroke="#8DB4FF" stroke-width="2.5"/>
+      <text x="104" y="56" fill="#F2F5FA" font-size="23" font-weight="700">Kiosk cảm ứng</text>
+      <text x="104" y="88" fill="#9AA6BC" font-size="18">Chạm chọn tòa, tầng &amp; căn hộ 3D</text>
+    </g>
+
+    <g transform="translate(124, 528)">
+      <rect width="418" height="120" rx="16" fill="#0E1420" stroke="rgba(77,141,255,0.35)" stroke-width="1.5"/>
+      <rect x="20" y="28" width="64" height="64" rx="14" fill="rgba(77,141,255,0.16)" stroke="#4D8DFF" stroke-width="1.5"/>
+      <rect x="32" y="43" width="40" height="26" rx="3" fill="none" stroke="#8DB4FF" stroke-width="2.5"/>
+      <line x1="42" y1="76" x2="62" y2="76" stroke="#8DB4FF" stroke-width="2.5"/>
+      <text x="104" y="56" fill="#F2F5FA" font-size="23" font-weight="700">Màn hình LED Wall</text>
+      <text x="104" y="88" fill="#9AA6BC" font-size="18">Hiển thị phối cảnh &amp; view căn khổ lớn</text>
+    </g>
+
+    <g transform="translate(124, 668)">
+      <rect width="418" height="120" rx="16" fill="#0E1420" stroke="rgba(77,141,255,0.35)" stroke-width="1.5"/>
+      <rect x="20" y="28" width="64" height="64" rx="14" fill="rgba(77,141,255,0.16)" stroke="#4D8DFF" stroke-width="1.5"/>
+      <polygon points="52,40 70,50 70,70 52,80 34,70 34,50" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+      <circle cx="52" cy="60" r="5" fill="#FBBF24"/>
+      <text x="104" y="56" fill="#F2F5FA" font-size="23" font-weight="700">Sa bàn vật lý IoT</text>
+      <text x="104" y="88" fill="#9AA6BC" font-size="18">Đèn LED sáng đúng vị trí từng căn</text>
+    </g>
+
+    <g transform="translate(124, 808)">
+      <rect width="418" height="120" rx="16" fill="#0E1420" stroke="rgba(77,141,255,0.35)" stroke-width="1.5"/>
+      <rect x="20" y="28" width="64" height="64" rx="14" fill="rgba(77,141,255,0.16)" stroke="#4D8DFF" stroke-width="1.5"/>
+      <rect x="38" y="39" width="28" height="42" rx="4" fill="none" stroke="#8DB4FF" stroke-width="2.5"/>
+      <circle cx="52" cy="74" r="2.5" fill="#8DB4FF"/>
+      <text x="104" y="56" fill="#F2F5FA" font-size="23" font-weight="700">Tablet tư vấn</text>
+      <text x="104" y="88" fill="#9AA6BC" font-size="18">Điều khiển đồng bộ cùng khách hàng</text>
+    </g>
+  </g>
+
+  <!-- Connectors Col 1 -> Col 2 -->
+  <g stroke="url(#accentGrad)" stroke-width="3" fill="none" filter="url(#glow)">
+    <path d="M 542 448 C 625 448, 630 500, 710 500" marker-end="url(#arrowCyan)"/>
+    <path d="M 542 588 C 625 588, 630 560, 710 560" marker-end="url(#arrowCyan)"/>
+    <path d="M 542 728 C 625 728, 630 700, 710 700" marker-end="url(#arrowCyan)"/>
+    <path d="M 542 868 C 625 868, 630 770, 710 770" marker-end="url(#arrowCyan)"/>
+  </g>
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <rect x="582" y="585" width="124" height="34" rx="17" fill="#121A2A" stroke="#4D8DFF" stroke-width="1.5"/>
+    <text x="644" y="608" text-anchor="middle" fill="#8DB4FF" font-size="15" font-weight="700">Mạng nội bộ</text>
+  </g>
+
+  <!-- Column 2: Core Engine -->
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <rect x="716" y="264" width="490" height="710" rx="24" fill="url(#cardCore)" stroke="#4D8DFF" stroke-width="2.5"/>
+    <text x="752" y="316" fill="#38BDF8" font-size="18" font-weight="700" letter-spacing="1.5">02 · LÕI XỬ LÝ CỤC BỘ</text>
+    <text x="752" y="352" fill="#FFFFFF" font-size="28" font-weight="800">Máy chủ REXON Engine</text>
+
+    <!-- UE5 Block -->
+    <g transform="translate(752, 396)">
+      <rect width="418" height="236" rx="18" fill="#0B111C" stroke="#4D8DFF" stroke-width="2"/>
+      <rect x="24" y="24" width="170" height="32" rx="16" fill="rgba(77,141,255,0.2)"/>
+      <text x="40" y="46" fill="#8DB4FF" font-size="16" font-weight="700">ĐỒ HỌA THỜI GIAN THỰC</text>
+      <text x="24" y="96" fill="#FFFFFF" font-size="30" font-weight="800">Unreal Engine 5</text>
+      <text x="24" y="130" fill="#38BDF8" font-size="22" font-weight="700">Digital Twin Core</text>
+      <text x="24" y="172" fill="#C9D2E1" font-size="19">• Mô hình 3D tỷ lệ thật, cắt tầng tức thì</text>
+      <text x="24" y="204" fill="#C9D2E1" font-size="19">• Chuyển ánh sáng Ngày / Đêm mượt mà</text>
+    </g>
+
+    <!-- Bidirectional internal link -->
+    <line x1="961" y1="636" x2="961" y2="684" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 5"/>
+
+    <!-- IoT Controller Block -->
+    <g transform="translate(752, 688)">
+      <rect width="418" height="190" rx="18" fill="#0B111C" stroke="#38BDF8" stroke-width="2"/>
+      <rect x="24" y="22" width="160" height="32" rx="16" fill="rgba(56,189,248,0.16)"/>
+      <text x="40" y="44" fill="#38BDF8" font-size="16" font-weight="700">ĐỒNG BỘ PHẦN CỨNG</text>
+      <text x="24" y="90" fill="#FFFFFF" font-size="27" font-weight="800">Bộ điều khiển IoT cục bộ</text>
+      <text x="24" y="128" fill="#C9D2E1" font-size="19">• Tín hiệu LED sa bàn phản hồi theo căn</text>
+      <text x="24" y="160" fill="#C9D2E1" font-size="19">• Đồng bộ Kiosk – Tablet – LED Wall</text>
+    </g>
+
+    <!-- Footer pill -->
+    <rect x="752" y="898" width="418" height="46" rx="23" fill="rgba(34,197,94,0.12)" stroke="rgba(34,197,94,0.45)" stroke-width="1.5"/>
+    <circle cx="784" cy="921" r="6" fill="#22C55E"/>
+    <text x="804" y="928" fill="#DCFCE7" font-size="18" font-weight="700">Chạy cục bộ tại showroom · Độ trễ &lt; 50 ms</text>
+  </g>
+
+  <!-- Connectors Col 2 -> Col 3 -->
+  <g stroke="url(#accentGrad)" stroke-width="3" fill="none" filter="url(#glow)">
+    <path d="M 1206 490 C 1270 490, 1275 462, 1336 462" marker-end="url(#arrowBlue)"/>
+    <path d="M 1206 618 C 1270 618, 1275 636, 1336 636" marker-end="url(#arrowBlue)"/>
+    <path d="M 1206 760 C 1270 760, 1275 810, 1336 810" marker-end="url(#arrowBlue)"/>
+  </g>
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <rect x="1220" y="544" width="104" height="34" rx="17" fill="#121A2A" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="1272" y="567" text-anchor="middle" fill="#38BDF8" font-size="15" font-weight="700">API Bảo mật</text>
+  </g>
+
+  <!-- Column 3: Data & Analytics -->
+  <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif">
+    <rect x="1342" y="264" width="490" height="710" rx="24" fill="#121A2A" stroke="rgba(141,180,255,0.22)" stroke-width="2"/>
+    <text x="1378" y="316" fill="#38BDF8" font-size="18" font-weight="700" letter-spacing="1.5">03 · DỮ LIỆU &amp; PHÂN TÍCH</text>
+    <text x="1378" y="352" fill="#F2F5FA" font-size="28" font-weight="800">Vận hành &amp; quản trị bán hàng</text>
+
+    <g transform="translate(1378, 392)">
+      <rect width="418" height="154" rx="16" fill="#0E1420" stroke="rgba(77,141,255,0.35)" stroke-width="1.5"/>
+      <text x="24" y="46" fill="#FFFFFF" font-size="24" font-weight="700">Giỏ hàng &amp; trạng thái căn</text>
+      <text x="24" y="84" fill="#C9D2E1" font-size="18">Cập nhật tức thì Còn / Giữ chỗ / Đã bán</text>
+      <text x="24" y="114" fill="#8DB4FF" font-size="18">Đồng bộ mọi sàn phân phối cùng lúc</text>
+    </g>
+
+    <g transform="translate(1378, 566)">
+      <rect width="418" height="154" rx="16" fill="#0E1420" stroke="rgba(77,141,255,0.35)" stroke-width="1.5"/>
+      <text x="24" y="46" fill="#FFFFFF" font-size="24" font-weight="700">Heatmap mức quan tâm</text>
+      <text x="24" y="84" fill="#C9D2E1" font-size="18">Ghi nhận lượt chạm theo tòa, tầng, loại căn</text>
+      <text x="24" y="114" fill="#8DB4FF" font-size="18">Trực quan nhu cầu thật trên mặt bằng</text>
+    </g>
+
+    <g transform="translate(1378, 740)">
+      <rect width="418" height="188" rx="16" fill="#0E1420" stroke="rgba(77,141,255,0.35)" stroke-width="1.5"/>
+      <text x="24" y="46" fill="#FFFFFF" font-size="24" font-weight="700">Kết nối CRM &amp; Báo cáo</text>
+      <text x="24" y="84" fill="#C9D2E1" font-size="18">Đồng bộ 2 chiều qua API với hệ thống CĐT</text>
+      <text x="24" y="116" fill="#C9D2E1" font-size="18">Xuất phiếu tư vấn gửi khách qua Zalo / Email</text>
+      <text x="24" y="152" fill="#38BDF8" font-size="17" font-weight="700">Lưu trữ lịch sử · Xuất báo cáo quản trị</text>
+    </g>
+  </g>
+</svg>
+
