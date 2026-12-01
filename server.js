@@ -2,9 +2,122 @@ const express = require('express');
 const path = require('path');
 const multer = require('multer');
 const fs = require('fs');
-const app = express();
+const zlib = require('zlib');
+const seo = require('./seo');
 
+const app = express();
 const PORT = process.env.PORT || 5173;
+
+app.disable('x-powered-by');
+
+// Zero-dependency Brotli / Gzip compression for text-based responses
+const COMPRESSIBLE_RE = /^(text\/|application\/(?:javascript|json|xml|manifest\+json)|image\/svg\+xml)/i;
+
+function compressionMiddleware(req, res, next) {
+  if (req.method === 'HEAD' || req.headers.range) return next();
+
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  const encoding = /\bbr\b/i.test(acceptEncoding)
+    ? 'br'
+    : /\bgzip\b/i.test(acceptEncoding)
+      ? 'gzip'
+      : null;
+
+  if (!encoding) return next();
+
+  res.vary('Accept-Encoding');
+
+  let compressor = null;
+  let decided = false;
+
+  const origWrite = res.write.bind(res);
+  const origEnd = res.end.bind(res);
+  const origWriteHead = res.writeHead.bind(res);
+
+  function decide() {
+    if (decided) return;
+    decided = true;
+
+    const status = res.statusCode;
+    const ct = String(res.getHeader('Content-Type') || '');
+    const alreadyEncoded = res.getHeader('Content-Encoding');
+    if (
+      alreadyEncoded ||
+      status === 204 ||
+      status === 304 ||
+      status === 206 ||
+      !COMPRESSIBLE_RE.test(ct)
+    ) {
+      return;
+    }
+
+    res.removeHeader('Content-Length');
+    res.setHeader('Content-Encoding', encoding);
+
+    compressor = encoding === 'br'
+      ? zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } })
+      : zlib.createGzip({ level: 6 });
+
+    compressor.on('data', (chunk) => origWrite(chunk));
+    compressor.on('end', () => origEnd());
+    compressor.on('error', () => origEnd());
+  }
+
+  res.writeHead = function (statusCode, statusMessage, headers) {
+    if (typeof statusMessage === 'object' && statusMessage !== null) {
+      headers = statusMessage;
+      statusMessage = undefined;
+    }
+    if (headers) {
+      for (const [k, v] of Object.entries(headers)) {
+        res.setHeader(k, v);
+      }
+    }
+    res.statusCode = statusCode;
+    decide();
+    return origWriteHead(statusCode, statusMessage);
+  };
+
+  res.write = function (chunk, enc, cb) {
+    decide();
+    if (compressor) {
+      const ok = compressor.write(chunk, enc, cb);
+      if (!ok) compressor.once('drain', () => res.emit('drain'));
+      return ok;
+    }
+    return origWrite(chunk, enc, cb);
+  };
+
+  res.end = function (chunk, enc, cb) {
+    decide();
+    if (compressor) {
+      if (typeof chunk === 'function') {
+        cb = chunk;
+        chunk = undefined;
+      } else if (typeof enc === 'function') {
+        cb = enc;
+        enc = undefined;
+      }
+      if (chunk !== undefined) compressor.write(chunk, enc);
+      if (cb) compressor.once('end', cb);
+      compressor.end();
+      return res;
+    }
+    return origEnd(chunk, enc, cb);
+  };
+
+  next();
+}
+
+app.use(compressionMiddleware);
+
+// Security & SEO baseline headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  next();
+});
 
 // Middleware
 app.use(express.json());
@@ -22,17 +135,109 @@ if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir);
 }
 
-// Serve root index.html explicitly
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+// 301 Canonical & Legacy Redirects
+const REDIRECTS_301 = {
+  '/index.html': '/',
+  '/trang-chu': '/',
+  '/trang-chu/': '/',
+  '/giai-phap/': '/giai-phap',
+  '/tinh-nang/': '/tinh-nang',
+  '/web-360/': '/web-360',
+  '/doi-tac/': '/doi-tac',
+  '/ve-rexon/': '/ve-rexon',
+  '/about.html': '/ve-rexon',
+  '/features.html': '/tinh-nang',
+  '/solutions.html': '/giai-phap',
+  '/partners.html': '/doi-tac',
+  '/contact.html': '/ve-rexon#lien-he'
+};
+
+app.use((req, res, next) => {
+  const target = REDIRECTS_301[req.path];
+  if (target) {
+    return res.redirect(301, target);
+  }
+  next();
 });
 
-// Serve public directory and root files like anatomy.html
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/media', express.static(path.join(__dirname, 'media'), { maxAge: '7d' }));
-app.use('/img', express.static(path.join(__dirname, 'img'), { maxAge: '7d' }));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-app.use(express.static(__dirname)); // This allows hitting /anatomy.html
+// Technical SEO Endpoints
+app.get('/robots.txt', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.type('text/plain; charset=utf-8').send(seo.renderRobotsTxt());
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.type('application/xml; charset=utf-8').send(seo.renderSitemapXml());
+});
+
+// SSR Public Pages
+const PAGE_ROUTES = [
+  ['/', 'trang-chu'],
+  ['/giai-phap', 'giai-phap'],
+  ['/tinh-nang', 'tinh-nang'],
+  ['/web-360', 'web-360'],
+  ['/doi-tac', 'doi-tac'],
+  ['/ve-rexon', 've-rexon']
+];
+
+for (const [routePath, slug] of PAGE_ROUTES) {
+  app.get(routePath, (req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.type('text/html; charset=utf-8').send(seo.renderPage(slug));
+  });
+}
+
+// Safe Public Static Assets (never expose __dirname)
+app.use('/assets', express.static(path.join(__dirname, 'public', 'assets'), { maxAge: '7d' }));
+app.use('/media', express.static(path.join(__dirname, 'media'), { maxAge: '30d' }));
+app.use('/img', express.static(path.join(__dirname, 'img'), { maxAge: '30d' }));
+app.use('/uploads', (req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  next();
+}, express.static(path.join(__dirname, 'uploads')));
+
+app.get('/favicon.svg', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'favicon.svg'), { maxAge: '7d' });
+});
+
+app.get('/manifest.webmanifest', (req, res) => {
+  res.type('application/manifest+json; charset=utf-8');
+  res.sendFile(path.join(__dirname, 'public', 'manifest.webmanifest'), { maxAge: '7d' });
+});
+
+// Internal / Demo HTML routes (noindex)
+app.get('/anatomy.html', (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(__dirname, 'anatomy.html'));
+});
+app.get('/anatomy.css', (req, res) => {
+  res.sendFile(path.join(__dirname, 'anatomy.css'));
+});
+app.get('/anatomy.js', (req, res) => {
+  res.sendFile(path.join(__dirname, 'anatomy.js'));
+});
+
+app.get('/admin', (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
+app.get('/login', (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(__dirname, 'public', 'login.html'));
+});
+
+app.get('/expenses', (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Mark all /api routes as noindex
+app.use('/api', (req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
 
 // Multer storage
 const storage = multer.diskStorage({
@@ -50,7 +255,6 @@ const upload = multer({ storage: storage });
 app.get('/api/expenses', (req, res) => {
   try {
     const data = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
-    // sort by newest first
     data.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
     res.json(data);
   } catch (e) {
@@ -92,7 +296,6 @@ app.put('/api/expenses/:id', upload.single('billImage'), (req, res) => {
     }
 
     const expense = data[index];
-    // employee can only update if pending or rejected
     if (expense.status === 'approved') {
       return res.status(400).json({ error: 'Cannot update approved expense' });
     }
@@ -100,14 +303,12 @@ app.put('/api/expenses/:id', upload.single('billImage'), (req, res) => {
     expense.amount = parseFloat(req.body.amount || expense.amount);
     expense.note = req.body.note || expense.note;
     if (req.file) {
-      // update image
       expense.imagePath = `/uploads/${req.file.filename}`;
     }
 
-    // Reset status to pending when updated
     expense.status = 'pending';
     expense.rejectReason = '';
-    expense.timestamp = new Date().toISOString(); // optional: update timestamp
+    expense.timestamp = new Date().toISOString();
 
     fs.writeFileSync(dataFile, JSON.stringify(data, null, 2));
     res.json(expense);
@@ -120,7 +321,6 @@ app.put('/api/expenses/:id', upload.single('billImage'), (req, res) => {
 // API: Admin update status (Approve / Reject)
 app.put('/api/expenses/:id/status', (req, res) => {
   try {
-    // Simple admin token check
     if (req.headers.authorization !== 'Bearer vy_admin_token') {
       return res.status(401).json({ error: 'Unauthorized' });
     }
@@ -164,13 +364,15 @@ app.post('/api/login', (req, res) => {
   }
 });
 
-// Fallback to index.html for undefined routes if SPA, but we'll use separate files.
-app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
-});
-
-app.get('/login', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'login.html'));
+// 404 fallback
+app.use((req, res) => {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ error: 'Not found' });
+  }
+  res.status(404)
+    .setHeader('X-Robots-Tag', 'noindex, follow')
+    .type('text/html; charset=utf-8')
+    .send(seo.renderPage('404'));
 });
 
 const server = app.listen(PORT, '0.0.0.0', () => {

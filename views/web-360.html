@@ -1,0 +1,185 @@
+<section class="wrap page-hero" style="padding-bottom:32px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+    <div class="stack" style="flex:1 1 520px">
+      <span class="eyebrow" style="display:flex;gap:10px;align-items:center">Web 360 <span class="tag">Giải pháp
+          bổ trợ</span></span>
+      <h1 class="h1" style="font-size:clamp(36px,5.4vw,60px)">Tham quan dự án 360° ngay trên trình duyệt.</h1>
+      <p class="lead">Gửi một đường link – khách xem dự án mọi lúc, trên mọi thiết bị.</p>
+    </div>
+    <a class="btn btn-primary" href="/#demo">Nhận tư vấn</a>
+  </div>
+</section>
+<section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+  <div class="pano" id="pano" aria-label="REXON Web 360 tương tác trực tiếp">
+    <div class="pano-loading" id="pano-loading">Đang tải trải nghiệm REXON Web 360…</div>
+    <iframe id="web360-frame" title="REXON Web 360 – TTC Plaza Đà Nẵng"
+      data-src="https://rexon-web360.vercel.app/"
+      allow="fullscreen; accelerometer; gyroscope; autoplay" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="pano-foot">
+    <p class="note">Trải nghiệm trực tiếp ứng dụng Web 360 của REXON (dự án mẫu TTC Plaza Đà Nẵng): xoay 360°, liên kết vùng, nhà mẫu, mặt đứng và mặt bằng tầng ngay trên trình duyệt.</p>
+    <a class="pano-open" id="pano-open" href="https://rexon-web360.vercel.app/" target="_blank" rel="noopener noreferrer">Mở tab mới ↗</a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap sec" style="display:flex;flex-direction:column;gap:32px">
+    <h2 class="h2">Tính năng chung</h2>
+    <div class="featured">
+      <div class="stack" style="justify-content:center">
+        <span class="eyebrow">Nổi bật</span>
+        <h3 class="h2" style="font-size:clamp(24px,2.4vw,30px)">Vị trí &amp; nhà mẫu</h3>
+        <p class="lead" style="color:var(--soft)">Bản đồ vị trí chiến lược kết hợp bộ sưu tập nhà mẫu 360 – khách
+          xem chi tiết nội thất mọi lúc, mọi nơi.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="chip">Liên kết vùng</span><span
+            class="chip">Tham quan nội thất</span></div>
+      </div>
+      <div class="pics">
+        <div class="media" data-web360-jump="https://rexon-web360.vercel.app/map" role="button" tabindex="0"><img src="/media/web-360/W3-02_lien-ket-vung_4x3.jpg" alt="Bản đồ liên kết vùng TTC Plaza Đà Nẵng" width="3360" height="1980" loading="lazy" decoding="async">
+          <div class="cap"><b>Liên kết vùng · Xem trực tiếp ↗</b></div>
+        </div>
+        <div class="media" data-web360-jump="https://rexon-web360.vercel.app/model" role="button" tabindex="0"><img src="/media/web-360/W3-02_nha-mau-360.webp" alt="Nhà mẫu 360° TTC Plaza Đà Nẵng" width="2560" height="1280" loading="lazy" decoding="async">
+          <div class="cap"><b>Nhà mẫu 360 · Xem trực tiếp ↗</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"></path>
+        </svg>
+        <h3 class="h3">Ảnh 360° toàn cảnh</h3>
+        <p>Phối cảnh, căn mẫu, tiện ích, toàn cảnh từ trên cao.</p>
+      </div>
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M9 11V5a2 2 0 0 1 4 0v5M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.5 15a2 2 0 0 1 3.4-2l1.1 1.5">
+          </path>
+        </svg>
+        <h3 class="h3">Hotspot tương tác đa điểm chạm</h3>
+        <p>Chạm vào điểm nóng để xem mô tả, hình ảnh, video.</p>
+      </div>
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <path d="M12 16s4-3.3 4-6.5a4 4 0 0 0-8 0c0 3.2 4 6.5 4 6.5z"></path>
+        </svg>
+        <h3 class="h3">Minimap định vị trực quan</h3>
+        <p>Biết mình đang đứng đâu, chuyển nhanh giữa các khu.</p>
+      </div>
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="14" height="11" rx="1.5"></rect>
+          <path d="M6 19h6"></path>
+          <rect x="17" y="8" width="5" height="11" rx="1"></rect>
+        </svg>
+        <h3 class="h3">Mọi thiết bị</h3>
+        <p>Điện thoại, máy tính bảng, máy tính. Không cần cài ứng dụng.</p>
+      </div>
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>
+        </svg>
+        <h3 class="h3">Chia sẻ &amp; nhúng</h3>
+        <p>Gửi link qua Zalo, nhúng vào website, landing page.</p>
+      </div>
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path>
+          <circle cx="7.5" cy="7.5" r="1.5"></circle>
+        </svg>
+        <h3 class="h3">Nhận diện dự án</h3>
+        <p>Logo, màu sắc, nhạc nền theo thương hiệu dự án.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 class="h2" style="margin-bottom:32px">Dùng ở đâu trong hành trình bán hàng</h2>
+  <ol class="steps">
+    <li><span class="n">TRƯỚC</span><span class="t">Khách xem trước ở nhà</span><span class="d">Hiểu dự án trước
+        khi đến showroom.</span></li>
+    <li><span class="n">TRONG</span><span class="t">Marketing online</span><span class="d">Gắn vào website, quảng
+        cáo, fanpage.</span></li>
+    <li><span class="n">SAU</span><span class="t">Gửi lại sau buổi tư vấn</span><span class="d">Khách xem lại cùng
+        gia đình.</span></li>
+  </ol>
+</section>
+
+<section class="band">
+  <div class="wrap sec">
+    <h2 class="h2" style="margin-bottom:32px">Vì sao làm Web 360 cùng REXON</h2>
+    <div class="grid g3">
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path>
+        </svg>
+        <h3 class="h3">Cùng đội ngũ với Experience Gallery</h3>
+        <p>Nội dung 360 và mô hình 3D dự án do cùng một đội thực hiện, dễ nâng cấp khi cần.</p>
+      </div>
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12h12M10 8l4 4-4 4M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path>
+        </svg>
+        <h3 class="h3">Dẫn khách từ online về showroom</h3>
+        <p>Tour 360 gợi mở, showroom trải nghiệm 3D động tương tác đầy đủ.</p>
+      </div>
+      <div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="4"></circle>
+        </svg>
+        <h3 class="h3">Một đầu mối, một nhận diện</h3>
+        <p>Một đơn vị lo cả online lẫn điểm bán, hình ảnh dự án thống nhất.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap sec">
+    <h2 class="h2" style="margin-bottom:28px">Web 360 hay Experience Gallery?</h2>
+    <div class="vs">
+      <div style="background:#FFFFFF;border:1px solid var(--paper-line)"><span class="eyebrow"
+          style="color:var(--ink-muted)">Web 360 · Bổ trợ</span><b style="font-size:24px">Xem online, từ xa</b>
+        <ul style="color:var(--ink-muted)">
+          <li>Ảnh 360° trên trình duyệt</li>
+          <li>Chia sẻ bằng một đường link</li>
+          <li>Hợp cho marketing và khách ở xa</li>
+        </ul>
+      </div>
+      <div style="background:var(--ink);color:var(--fg)"><span class="eyebrow"
+          style="color:var(--accent)">Experience Gallery · Chủ lực</span><b style="font-size:24px">Trải nghiệm đầy
+          đủ tại showroom</b>
+        <ul style="color:var(--soft)">
+          <li>3D động tương tác thời gian thực</li>
+          <li>Sa bàn IoT, LED Wall đồng bộ</li>
+          <li>Giỏ hàng, CRM, báo cáo heatmap</li>
+        </ul>
+        <a class="link-arrow" href="/giai-phap">Tìm hiểu Experience Gallery<svg width="18" height="18"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg></a>
+      </div>
+    </div>
+    <p style="margin-top:20px;color:var(--ink-muted)">Có thể dùng riêng Web 360, hoặc kết hợp cùng Experience
+      Gallery để khách xem trước online rồi trải nghiệm đầy đủ tại showroom.</p>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="cta-band card" style="flex-direction:row">
+    <h2 class="h2" style="font-size:clamp(24px,2.8vw,34px);max-width:22ch">Muốn có tour 360 cho dự án của bạn?
+    </h2><a class="btn btn-primary" href="/#demo">Nhận tư vấn</a>
+  </div>
+</section>
+    </div>

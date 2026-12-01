@@ -1,0 +1,25 @@
+{
+  "name": "REXON – Digital Twin cho Sales Gallery Bất động sản",
+  "short_name": "REXON",
+  "description": "Bản sao số 3D kết nối màn hình, sa bàn IoT và giỏ hàng thời gian thực cho Sales Gallery bất động sản.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0E14",
+  "theme_color": "#0A0E14",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/rexon-white.png",
+      "sizes": "789x137",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
+

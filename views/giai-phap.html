@@ -1,0 +1,151 @@
+<section class="wrap page-hero">
+  <div class="stack">
+    <span class="eyebrow" style="display:flex;gap:10px;align-items:center">REXON Experience Gallery <span
+        class="tag tag-accent">Chủ lực</span></span>
+    <h1 class="h1" style="font-size:clamp(36px,5.4vw,64px)">Cả Sales Gallery vận hành như một hệ thống.</h1>
+    <p class="lead">Bấm vào từng điểm trên ảnh để xem REXON làm gì ở mỗi vị trí.</p>
+  </div>
+</section>
+<section class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+  <div class="showroom" id="showroom">
+    <picture>
+      <source media="(max-width:640px)" srcset="/media/giai-phap/GP-01_showroom-toan-canh_4x3.jpg">
+      <img src="/media/giai-phap/GP-01_showroom-toan-canh_16x8.jpg" alt="Toàn cảnh Sales Gallery với LED Wall, sa bàn IoT, màn hình cảm ứng và tablet" width="2400" height="1200" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="spot-panel" id="spot-panel"></div>
+  <p class="note" style="margin-top:10px">Ảnh minh họa Sales Gallery.</p>
+</section>
+
+<section class="band" id="dong-bo">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div class="stack" style="gap:10px"><span class="eyebrow">IoT Interactive · Mô phỏng</span>
+        <h2 class="h2">Một thao tác, ba phản hồi.</h2>
+      </div>
+      <p class="lead">Chọn một căn còn trống trên tablet. Sa bàn, LED Wall và giỏ hàng phản hồi cùng lúc.</p>
+    </div>
+    <div class="sim">
+      <div class="panel">
+        <div class="panel-h"><b><span class="pn">1</span>Tablet sales · Tòa A</b>
+          <div class="legend"><span><i class="lg-free"></i>Còn</span><span><i class="lg-hold"></i>Giữ
+              chỗ</span><span><i class="lg-sold"></i>Đã bán</span></div>
+        </div>
+        <div class="units" id="units" role="group" aria-label="Chọn căn"></div>
+        <p class="sim-log" id="sim-log" aria-live="polite">Chọn một căn viền xanh để bắt đầu.</p>
+        <button class="btn btn-ghost btn-sm" type="button" id="sim-reset" style="align-self:flex-start">Đặt
+          lại</button>
+      </div>
+      <div class="outs">
+        <div class="panel">
+          <div class="panel-h"><b><span class="pn">2</span>Sa bàn IoT</b><span class="note" id="model-lbl">Đèn
+              tắt</span></div>
+          <div class="model" id="model" aria-hidden="true"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><b><span class="pn">3</span>LED Wall</b></div>
+          <div class="led" id="led"><img src="/media/trang-chu/TC-13_quy-hoach-tien-ich_16x10.jpg" alt="Màn hình LED Wall hiển thị tầm nhìn căn hộ từ hệ thống REXON" width="2400" height="1500" loading="lazy" decoding="async"><span
+              class="lbl" id="led-lbl">Chờ lệnh từ tablet</span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><b><span class="pn">4</span>Giỏ hàng · CRM</b><span class="note">Đồng bộ mọi
+              sàn</span></div>
+          <div class="cart-line" id="cart"><span>Chưa có căn được chọn</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Số liệu và trạng thái căn là minh họa. Hệ thống thật chạy cục bộ tại
+      showroom, đồng bộ khi có mạng.</p>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 class="h2" style="margin-bottom:36px">Tính năng theo từng lớp</h2>
+  <div class="layers3">
+    <div class="card"><span class="layer-n">01 · KHÔNG GIAN</span>
+      <ul class="layer-list">
+        <li><b>Tầm nhìn từng căn</b><span>View thật từ ban công, cửa sổ.</span></li>
+        <li><b>Ánh sáng theo giờ</b><span>Sáng, chiều, tối trong một chạm.</span></li>
+        <li><b>Đổi nội thất</b><span>So sánh phong cách, vật liệu bàn giao.</span></li>
+        <li><b>Quy hoạch &amp; tiện ích</b><span>Phân khu, tiện ích nội – ngoại khu, giao thông.</span></li>
+      </ul>
+    </div>
+    <div class="card"><span class="layer-n">02 · TƯƠNG TÁC</span>
+      <ul class="layer-list">
+        <li><b>Chạm để kích hoạt</b><span>Mỗi thao tác mở đúng nội dung.</span></li>
+        <li><b>Sa bàn sáng theo căn</b><span>Đèn, mô hình, thiết bị cùng phản hồi.</span></li>
+        <li><b>Kịch bản trình diễn</b><span>Luồng tư vấn chuẩn cho mọi sales.</span></li>
+        <li><b>Chạy cả khi mạng yếu</b><span>Vận hành cục bộ, đồng bộ khi có mạng.</span></li>
+      </ul>
+    </div>
+    <div class="card"><span class="layer-n">03 · DỮ LIỆU</span>
+      <ul class="layer-list">
+        <li><b>Giỏ hàng thời gian thực</b><span>Còn / giữ chỗ / đã bán, cập nhật tức thì.</span></li>
+        <li><b>Đồng bộ CRM</b><span>Kết nối hệ thống sẵn có qua API.</span></li>
+        <li><b>Một nguồn thông tin</b><span>Giá, trạng thái thống nhất giữa các sàn.</span></li>
+        <li><b>Phân tích dữ liệu, xuất báo cáo heatmap</b><span>Biết khu, căn nào được xem nhiều.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:32px">
+    <div class="media" style="aspect-ratio:16/9"><video muted loop playsinline preload="none" data-lazy-video
+        poster="/media/giai-phap/GP-02_video-khong-gian_16x9.jpg">
+        <source data-src="/media/giai-phap/GP-02_video-khong-gian_16x9.mp4" type="video/mp4">
+      </video>
+      <div class="cap">
+        <h3 class="h3">Không gian &amp; ánh sáng theo giờ</h3><span class="note">Chuyển cảnh mượt từ sáng sang tối
+          trên mô hình 3D.</span>
+      </div>
+    </div>
+    <div class="media" style="aspect-ratio:16/10"><img src="/media/giai-phap/GP-04_gio-hang-quan-tam_16x10.jpg"
+        alt="Giỏ hàng và biểu đồ mức quan tâm theo tầng" width="2400" height="1500" loading="lazy" decoding="async">
+      <div class="cap">
+        <h3 class="h3">Giỏ hàng &amp; mức quan tâm</h3><span class="note">Trạng thái căn và biểu đồ quan tâm theo
+          tầng.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <h2 class="h2">Phần cứng tại showroom · lõi 3D · dữ liệu</h2>
+      <p class="lead">Lõi Unreal Engine 5 và lớp IoT chạy cục bộ; dữ liệu đồng bộ CRM và phân tích.</p>
+    </div>
+    <div style="overflow-x:auto;border-radius:var(--r-lg)"><img class="svg-diagram"
+        src="/media/giai-phap/GP-05_so-do-kien-truc.svg"
+        alt="Kiến trúc nền tảng REXON: phần cứng tại showroom, lõi Unreal Engine 5 và IoT, dữ liệu đồng bộ CRM và phân tích" style="min-width:720px" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 class="h2" style="font-size:clamp(24px,2.6vw,32px);margin-bottom:24px">Chạy trên thiết bị bạn đang có</h2>
+  <div class="devices">
+    <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="14" rx="2"></rect>
+        <path d="M9 21h6M12 17v4"></path>
+      </svg><b>Màn hình cảm ứng</b></div>
+    <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="13" rx="1"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg><b>LED Wall</b></div>
+    <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+        <path d="M11 18h2"></path>
+      </svg><b>Tablet cho sales</b></div>
+    <div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"></path>
+      </svg><b>Web &amp; tư vấn online</b></div>
+  </div>
+  <div class="cta-band card" style="margin-top:48px;flex-direction:row">
+    <h2 class="h2" style="font-size:clamp(24px,2.8vw,34px);max-width:22ch">Muốn thấy dự án của bạn trong REXON?
+    </h2>
+    <a class="btn btn-primary" href="/#demo">Đặt lịch demo</a>
+  </div>
+</section>

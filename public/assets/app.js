@@ -1,0 +1,312 @@
+(function () {
+  // Backward-compatible redirect for legacy SPA hash URLs on "/"
+  if (location.pathname === '/' && location.hash) {
+    const LEGACY_REDIRECTS = {
+      '#trang-chu': '/',
+      '#giai-phap': '/giai-phap',
+      '#dong-bo': '/giai-phap#dong-bo',
+      '#tinh-nang': '/tinh-nang',
+      '#f-khong-gian': '/tinh-nang#f-khong-gian',
+      '#f-tuong-tac': '/tinh-nang#f-tuong-tac',
+      '#f-du-lieu': '/tinh-nang#f-du-lieu',
+      '#web-360': '/web-360',
+      '#doi-tac': '/doi-tac',
+      '#hop-tac': '/doi-tac#hop-tac',
+      '#ve-rexon': '/ve-rexon',
+      '#doi-ngu': '/ve-rexon#doi-ngu',
+      '#lien-he': '/ve-rexon#lien-he'
+    };
+    const rawHash = decodeURIComponent(location.hash);
+    if (LEGACY_REDIRECTS[rawHash]) {
+      location.replace(LEGACY_REDIRECTS[rawHash]);
+      return;
+    }
+  }
+
+  const ddBtn = document.getElementById('dd-btn');
+  const dd = document.getElementById('dd-menu');
+  const drawer = document.getElementById('drawer');
+  const burger = document.getElementById('burger');
+  const allVideos = [...document.querySelectorAll('video')];
+
+  function isDataSaver() {
+    const c = navigator.connection;
+    return !!(c && (c.saveData || /^(slow-2g|2g)$/.test(c.effectiveType || '')));
+  }
+
+  function isVideoVisible(v) {
+    return getComputedStyle(v).display !== 'none';
+  }
+
+  function hydrateVideo(v, preloadMode) {
+    if (v.dataset.loaded === '1') {
+      if (preloadMode === 'auto' && v.preload !== 'auto') v.preload = 'auto';
+      return;
+    }
+    v.querySelectorAll('source[data-src]').forEach(s => {
+      s.src = s.dataset.src;
+      s.removeAttribute('data-src');
+    });
+    v.preload = preloadMode || 'auto';
+    v.dataset.loaded = '1';
+    v.load();
+  }
+
+  function playSafe(v) {
+    const p = v.play();
+    if (p && p.catch) p.catch(() => { });
+  }
+
+  function warmVisibleLazyVideos(preloadMode) {
+    if (isDataSaver()) return;
+    document.querySelectorAll('video[data-lazy-video]').forEach(v => {
+      if (isVideoVisible(v)) hydrateVideo(v, preloadMode);
+    });
+  }
+
+  const preloadIO = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const v = entry.target;
+      if (!isVideoVisible(v)) return;
+      hydrateVideo(v, 'auto');
+      preloadIO.unobserve(v);
+    });
+  }, { rootMargin: '450px 0px', threshold: 0 }) : null;
+
+  const playIO = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const v = entry.target;
+      if (entry.isIntersecting && !document.hidden && isVideoVisible(v)) {
+        hydrateVideo(v, 'auto');
+        playSafe(v);
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.05 }) : null;
+
+  allVideos.forEach(v => {
+    if (playIO) playIO.observe(v);
+    if (preloadIO && v.hasAttribute('data-lazy-video')) preloadIO.observe(v);
+  });
+
+  // Warm visible lazy video metadata gently after hero starts or window loads
+  let idleWarmed = false;
+  function scheduleIdleWarmup() {
+    if (idleWarmed || isDataSaver()) return;
+    idleWarmed = true;
+    const run = () => warmVisibleLazyVideos('metadata');
+    if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 1500);
+  }
+  allVideos.filter(v => v.hasAttribute('data-hero-video')).forEach(v => {
+    v.addEventListener('playing', scheduleIdleWarmup, { once: true });
+  });
+  window.addEventListener('load', scheduleIdleWarmup, { once: true });
+
+  function syncVideos() {
+    if (document.hidden) {
+      allVideos.forEach(v => v.pause());
+      return;
+    }
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    allVideos.forEach(v => {
+      if (!isVideoVisible(v)) { v.pause(); return; }
+      if (v.hasAttribute('data-hero-video')) {
+        hydrateVideo(v, 'auto');
+        playSafe(v);
+        return;
+      }
+      const r = v.getBoundingClientRect();
+      if (r.top < vh + 450 && r.bottom > -450) hydrateVideo(v, 'auto');
+      if (r.top < vh && r.bottom > 0) playSafe(v);
+      else v.pause();
+    });
+  }
+
+  window.addEventListener('resize', syncVideos);
+  document.addEventListener('visibilitychange', syncVideos);
+  syncVideos();
+
+  // Desktop dropdown & mobile drawer
+  function closeMenus() {
+    if (dd) dd.hidden = true;
+    if (ddBtn) ddBtn.setAttribute('aria-expanded', 'false');
+    if (drawer) drawer.hidden = true;
+    if (burger) burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (ddBtn && dd) {
+    ddBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = dd.hidden;
+      dd.hidden = !open;
+      ddBtn.setAttribute('aria-expanded', String(open));
+    });
+    dd.addEventListener('click', e => {
+      if (e.target.closest('a')) closeMenus();
+    });
+    document.addEventListener('click', e => {
+      if (!dd.hidden && !e.target.closest('#dd-menu') && e.target !== ddBtn) {
+        dd.hidden = true;
+        ddBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
+  const acc = document.getElementById('acc');
+  if (acc) {
+    const groups = [
+      { label: 'Giải pháp', items: [['3D', 'REXON Experience Gallery', 'Sales Gallery 3D động tương tác.', '/giai-phap', 'Chủ lực'], ['IoT', 'IoT Interactive', 'Kết nối sa bàn, đèn, thiết bị với 3D.', '/giai-phap#dong-bo'], ['360', 'Web 360', 'Bổ trợ: tham quan 360° trên trình duyệt.', '/web-360'], ['SC', 'Smart Building · Campus · City', 'Cùng lõi Digital Twin.', '/#dinh-huong', 'Định hướng']] },
+      { label: 'Tính năng', items: [['01', 'Không gian', 'Tầm nhìn, ánh sáng, nội thất, quy hoạch.', '/tinh-nang#f-khong-gian'], ['02', 'Tương tác', 'Sa bàn, LED Wall, kịch bản trình diễn.', '/tinh-nang#f-tuong-tac'], ['03', 'Dữ liệu', 'Giỏ hàng, CRM, báo cáo heatmap.', '/tinh-nang#f-du-lieu']] },
+      { label: 'Đối tác', items: [['ĐT', 'Ba nhóm đối tác', 'Công nghệ, kinh doanh, sáng tạo.', '/doi-tac'], ['+', 'Trở thành đối tác', 'Đăng ký hợp tác.', '/doi-tac#hop-tac']] },
+      { label: 'Về REXON', items: [['R', 'Câu chuyện & tầm nhìn', 'Vì sao REXON ra đời.', '/ve-rexon'], ['ĐN', 'Đội ngũ', 'Những người xây REXON.', '/ve-rexon#doi-ngu'], ['LH', 'Liên hệ', 'Email, hotline, địa chỉ.', '/ve-rexon#lien-he']] }
+    ];
+    acc.innerHTML = groups.map((g, i) => `<div class="acc"><button type="button" aria-expanded="${i === 0}" aria-controls="acc-${i}">${g.label}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="acc-body" id="acc-${i}" ${i === 0 ? '' : 'hidden'}>${g.items.map(it => `<a href="${it[3]}"><span class="dd-mark">${it[0]}</span><span><span class="dd-t">${it[1]}${it[4] ? ` <span class="tag ${it[4] === 'Chủ lực' ? 'tag-accent' : ''}">${it[4]}</span>` : ''}</span><span class="dd-d">${it[2]}</span></span></a>`).join('')}</div></div>`).join('');
+    acc.addEventListener('click', e => {
+      if (e.target.closest('a')) { closeMenus(); return; }
+      const b = e.target.closest('.acc > button'); if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      acc.querySelectorAll('.acc > button').forEach(x => { x.setAttribute('aria-expanded', 'false'); document.getElementById(x.getAttribute('aria-controls')).hidden = true; });
+      if (open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; }
+    });
+  }
+
+  if (drawer && burger) {
+    const drawerClose = document.getElementById('drawer-close');
+    burger.addEventListener('click', () => {
+      drawer.hidden = false;
+      burger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      if (drawerClose) drawerClose.focus();
+    });
+    if (drawerClose) {
+      drawerClose.addEventListener('click', () => { closeMenus(); burger.focus(); });
+    }
+    drawer.addEventListener('click', e => {
+      if (e.target.closest('a')) closeMenus();
+    });
+  }
+
+  // Web 360 iframe & jump cards (/web-360)
+  const pano = document.getElementById('pano');
+  const web360Frame = document.getElementById('web360-frame');
+  const panoOpen = document.getElementById('pano-open');
+  function loadWeb360(url) {
+    if (!web360Frame || !url) return;
+    if (web360Frame.getAttribute('src') !== url) {
+      if (pano) pano.classList.remove('loaded');
+      web360Frame.setAttribute('src', url);
+    }
+    if (panoOpen) panoOpen.href = url;
+  }
+  if (web360Frame) {
+    web360Frame.addEventListener('load', () => {
+      if (web360Frame.getAttribute('src') && pano) pano.classList.add('loaded');
+    });
+    if (!web360Frame.getAttribute('src')) {
+      loadWeb360(web360Frame.dataset.src || 'https://rexon-web360.vercel.app/');
+    }
+    document.querySelectorAll('[data-web360-jump]').forEach(card => {
+      const go = () => {
+        loadWeb360(card.dataset.web360Jump);
+        if (pano) pano.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+  }
+
+  // Showroom hotspots calibrated to GP-01_showroom-toan-canh_16x8.jpg (/giai-phap)
+  const sr = document.getElementById('showroom');
+  const sp = document.getElementById('spot-panel');
+  if (sr && sp) {
+    const spots = [
+      { x: 28, y: 38, t: 'LED Wall', d: 'Mở view thật của căn khách đang xem.' },
+      { x: 46, y: 53, t: 'Sa bàn IoT', d: 'Đèn sáng đúng căn, tiện ích theo thao tác.' },
+      { x: 65, y: 47, t: 'Màn hình cảm ứng', d: 'Khách tự khám phá tầm nhìn, ánh sáng, nội thất.' },
+      { x: 87, y: 78, t: 'Tablet sales', d: 'Sales dẫn dắt theo kịch bản tư vấn chuẩn.' }
+    ];
+    spots.forEach((s, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'spot'; b.style.left = s.x + '%'; b.style.top = s.y + '%'; b.textContent = i + 1; b.setAttribute('aria-label', s.t); b.dataset.i = i; sr.appendChild(b);
+      const c = document.createElement('button'); c.type = 'button'; c.dataset.i = i; c.innerHTML = `<b>${i + 1}. ${s.t}</b><span>${s.d}</span>`; sp.appendChild(c);
+    });
+    function pick(i) { document.querySelectorAll('.spot,#spot-panel button').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.i == String(i)))); }
+    sr.addEventListener('click', e => { const b = e.target.closest('.spot'); if (b) pick(b.dataset.i); });
+    sp.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.i); });
+    pick(0);
+  }
+
+  // Sync simulator (/giai-phap)
+  const unitsEl = document.getElementById('units');
+  const model = document.getElementById('model');
+  const led = document.getElementById('led');
+  const ledLbl = document.getElementById('led-lbl');
+  const cart = document.getElementById('cart');
+  const log = document.getElementById('sim-log');
+  const mLbl = document.getElementById('model-lbl');
+  const simReset = document.getElementById('sim-reset');
+  if (unitsEl && model && led && ledLbl && cart && log && mLbl) {
+    const floors = [12, 11, 10, 9], cols = 6;
+    const init = { '12-1': 'sold', '12-4': 'sold', '11-2': 'sold', '11-3': 'hold', '10-1': 'sold', '10-6': 'sold', '9-3': 'sold', '9-5': 'hold', '12-2': 'hold' };
+    const views = ['hướng sông', 'hướng công viên', 'hướng nội khu', 'hướng thành phố'];
+    let state = {}, sel = null;
+    function code(f, c) { return `${f}A-${String(c).padStart(2, '0')}`; }
+    function render() {
+      unitsEl.innerHTML = ''; model.innerHTML = '';
+      floors.forEach(f => {
+        const fl = document.createElement('span'); fl.className = 'fl'; fl.textContent = 'T' + f; unitsEl.appendChild(fl);
+        for (let c = 1; c <= cols; c++) {
+          const k = f + '-' + c, st = state[k] || 'free';
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'u ' + (st === 'free' ? '' : st) + (sel === k ? ' sel' : '');
+          b.textContent = String(c).padStart(2, '0'); b.dataset.k = k;
+          b.setAttribute('aria-label', `Căn ${code(f, c)}: ${st === 'free' ? 'còn' : st === 'hold' ? 'giữ chỗ' : 'đã bán'}`);
+          if (st === 'sold') b.disabled = true;
+          unitsEl.appendChild(b);
+          const m = document.createElement('span'); if (sel === k) m.className = 'on'; model.appendChild(m);
+        }
+      });
+    }
+    function reset() { state = { ...init }; sel = null; led.classList.remove('on'); ledLbl.textContent = 'Chờ lệnh từ tablet'; cart.innerHTML = '<span>Chưa có căn được chọn</span>'; log.textContent = 'Chọn một căn viền xanh để bắt đầu.'; mLbl.textContent = 'Đèn tắt'; render(); }
+    unitsEl.addEventListener('click', e => {
+      const b = e.target.closest('.u'); if (!b || b.disabled) return;
+      const k = b.dataset.k, [f, c] = k.split('-').map(Number), id = code(f, c);
+      if (state[k] === 'hold' && sel !== k) { log.textContent = `Căn ${id} đang được sàn khác giữ chỗ.`; return; }
+      sel = k; render();
+      mLbl.textContent = `Đèn căn ${id} sáng`;
+      led.classList.add('on'); ledLbl.textContent = `View từ ${id} · ${views[(c - 1) % 4]} (minh họa)`;
+      cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-free">Còn</span>`;
+      log.textContent = `Đã chọn ${id}. Sa bàn và LED Wall phản hồi; đang giữ chỗ…`;
+      setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; log.textContent = `Căn ${id} chuyển sang Giữ chỗ – mọi sàn cùng thấy.`; }, 900);
+    });
+    if (simReset) simReset.addEventListener('click', reset);
+    reset();
+  }
+
+  // Forms (/ and /doi-tac)
+  document.querySelectorAll('form[data-form]').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault(); let ok = true, first = null;
+      form.querySelectorAll('.field').forEach(f => {
+        const inp = f.querySelector('input,select,textarea'), err = f.querySelector('.err'); if (!inp || !err) return;
+        let bad = false; const v = inp.value.trim();
+        if (inp.required && !v) bad = true;
+        if (!bad && inp.type === 'tel' && v && v.replace(/\D/g, '').length !== 10) bad = true;
+        if (!bad && inp.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) bad = true;
+        f.classList.toggle('invalid', bad); err.hidden = !bad; inp.setAttribute('aria-invalid', String(bad));
+        if (bad) { ok = false; first = first || inp; }
+      });
+      if (!ok) { first.focus(); return; }
+      const name = (form.querySelector('[name=name]').value.trim().split(/\s+/).pop()) || 'bạn';
+      const wrap = form.closest('[data-form-wrap]');
+      const isDemo = form.dataset.form === 'demo';
+      wrap.innerHTML = `<div class="success" role="status"><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h3 class="h3">Đã ghi nhận, ${name}.</h3><p class="muted">${isDemo ? 'REXON sẽ liên hệ trong 1 ngày làm việc để chốt lịch demo.' : 'REXON sẽ liên hệ trong 2 ngày làm việc.'}</p></div>`;
+    });
+  });
+})();
+
