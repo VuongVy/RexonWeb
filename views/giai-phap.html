@@ -10,7 +10,9 @@
   <div class="showroom" id="showroom">
     <picture>
       <source media="(max-width:640px)" srcset="/media/giai-phap/GP-01_showroom-toan-canh_4x3.jpg">
-      <img src="/media/giai-phap/GP-01_showroom-toan-canh_16x8.jpg" alt="Toàn cảnh Sales Gallery với LED Wall, sa bàn IoT, màn hình cảm ứng và tablet" width="2400" height="1200" loading="eager" fetchpriority="high" decoding="async">
+      <img src="/media/giai-phap/GP-01_showroom-toan-canh_16x8.jpg"
+        alt="Toàn cảnh Sales Gallery với LED Wall, sa bàn IoT, màn hình cảm ứng và tablet" width="2400" height="1200"
+        loading="eager" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="spot-panel" id="spot-panel"></div>
@@ -40,12 +42,44 @@
         <div class="panel">
           <div class="panel-h"><b><span class="pn">2</span>Sa bàn IoT</b><span class="note" id="model-lbl">Đèn
               tắt</span></div>
-          <div class="model" id="model" aria-hidden="true"></div>
+          <div class="model-stage" id="model-stage">
+            <img class="model-bg" src="/media/giai-phap/GP-06_sa-ban-iot_16x10.jpg"
+              alt="Sa bàn vật lý Tòa A đồng bộ đèn LED theo tầng và căn" width="1600" height="1000" loading="lazy"
+              decoding="async">
+            <div class="model-overlay" id="model" aria-hidden="true"></div>
+          </div>
         </div>
         <div class="panel">
-          <div class="panel-h"><b><span class="pn">3</span>LED Wall</b></div>
-          <div class="led" id="led"><img src="/media/trang-chu/TC-13_quy-hoach-tien-ich_16x10.jpg" alt="Màn hình LED Wall hiển thị tầm nhìn căn hộ từ hệ thống REXON" width="2400" height="1500" loading="lazy" decoding="async"><span
-              class="lbl" id="led-lbl">Chờ lệnh từ tablet</span></div>
+          <div class="panel-h"><b><span class="pn">3</span>LED Wall</b><span class="note" id="led-state">Chờ đồng
+              bộ</span></div>
+          <div class="led" id="led">
+            <img class="led-room" src="/media/giai-phap/GP-07_led-wall-showroom_16x9.jpg"
+              alt="Không gian thực tế Sales Gallery với màn hình LED Wall REXON" width="1600" height="900"
+              loading="lazy" decoding="async">
+            <div class="led-screen">
+              <div class="led-app-cam" id="led-app-cam">
+                <img class="led-app" id="led-app-img" src="/media/trang-chu/TC-01_hero-bay-qua-du-an_16x9.jpg"
+                  alt="Ứng dụng 3D REXON trình chiếu trực tiếp trên LED Wall Sales Gallery" width="1920" height="1080"
+                  loading="lazy" decoding="async">
+                <div class="led-3d-floor" id="led-3d-floor" hidden></div>
+                <div class="led-3d-unit" id="led-3d-unit" hidden></div>
+              </div>
+              <div class="led-app-ui" aria-hidden="true">
+                <div class="led-ui-card">
+                  <div class="led-ui-hd">REXON 3D · TÒA A</div>
+                  <div class="led-ui-row"><strong id="led-ui-code">Tổng quan</strong><span class="led-ui-st"
+                      id="led-ui-st">LIVE</span></div>
+                  <div class="led-ui-meta" id="led-ui-meta">Tầng 9–12 · 24 căn hộ</div>
+                  <div class="led-ui-strip" id="led-ui-strip"></div>
+                </div>
+                <div class="led-ui-dock">
+                  <span data-tab="overview" class="act">TỔNG QUAN</span><span>TIỆN ÍCH</span><span>MẶT BẰNG</span><span
+                    data-tab="cart">GIỎ HÀNG</span>
+                </div>
+              </div>
+              <div class="led-screen-glare" aria-hidden="true"></div>
+            </div>
+          </div>
         </div>
         <div class="panel">
           <div class="panel-h"><b><span class="pn">4</span>Giỏ hàng · CRM</b><span class="note">Đồng bộ mọi
@@ -115,7 +149,8 @@
     </div>
     <div style="overflow-x:auto;border-radius:var(--r-lg)"><img class="svg-diagram"
         src="/media/giai-phap/GP-05_so-do-kien-truc.svg"
-        alt="Kiến trúc nền tảng REXON: phần cứng tại showroom, lõi Unreal Engine 5 và IoT, dữ liệu đồng bộ CRM và phân tích" style="min-width:720px" width="1920" height="1080" loading="lazy" decoding="async"></div>
+        alt="Kiến trúc nền tảng REXON: phần cứng tại showroom, lõi Unreal Engine 5 và IoT, dữ liệu đồng bộ CRM và phân tích"
+        style="min-width:720px" width="1920" height="1080" loading="lazy" decoding="async"></div>
   </div>
 </section>
 

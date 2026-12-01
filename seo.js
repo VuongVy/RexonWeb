@@ -214,8 +214,8 @@ function buildJsonLd(page) {
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/img/rexon-white.png`,
-        width: 789,
-        height: 137
+        width: 1208,
+        height: 200
       },
       email: 'rexondigitaltwin.tech@gmail.com',
       telephone: '+84934697600',
@@ -311,7 +311,7 @@ function renderHeader(navKey) {
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="logo" href="/" aria-label="REXON – Trang chủ"${cur('trang-chu')}><img src="/img/rexon-white.png" alt="REXON" width="789" height="137" decoding="async"></a>
+      <a class="logo" href="/" aria-label="REXON – Trang chủ"${cur('trang-chu')}><img src="/img/rexon-white.png" alt="REXON" width="1208" height="200" decoding="async"></a>
       <ul class="nav-links">
         <li>
           <button type="button" id="dd-btn" aria-expanded="false" aria-controls="dd-menu"
@@ -351,7 +351,7 @@ function renderHeader(navKey) {
 
   <div class="drawer" id="drawer" hidden="" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="wrap drawer-top">
-      <a class="logo" href="/"><img src="/img/rexon-white.png" alt="REXON" width="789" height="137" decoding="async"></a>
+      <a class="logo" href="/"><img src="/img/rexon-white.png" alt="REXON" width="1208" height="200" decoding="async"></a>
       <button class="burger" type="button" id="drawer-close" aria-label="Đóng menu" style="display:inline-flex">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" aria-hidden="true">
@@ -371,7 +371,7 @@ function renderFooter() {
     <div class="wrap">
       <div class="foot">
         <div style="display:flex;flex-direction:column;gap:12px"><img src="/img/rexon-white.png" alt="REXON"
-            width="789" height="137" loading="lazy" decoding="async"
+            width="1208" height="200" loading="lazy" decoding="async"
             style="height:20px;width:auto;align-self:flex-start"><span class="muted" style="font-size:15px">Nhìn thấy
             trước khi xây – Bán hàng bằng dữ liệu.</span></div>
         <div class="foot-cols">

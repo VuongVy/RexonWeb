@@ -245,22 +245,109 @@
   // Sync simulator (/giai-phap)
   const unitsEl = document.getElementById('units');
   const model = document.getElementById('model');
+  const modelStage = document.getElementById('model-stage');
   const led = document.getElementById('led');
-  const ledLbl = document.getElementById('led-lbl');
+  const ledState = document.getElementById('led-state');
+  const led3dFloor = document.getElementById('led-3d-floor');
+  const led3dUnit = document.getElementById('led-3d-unit');
+  const ledUiCode = document.getElementById('led-ui-code');
+  const ledUiSt = document.getElementById('led-ui-st');
+  const ledUiMeta = document.getElementById('led-ui-meta');
+  const ledUiStrip = document.getElementById('led-ui-strip');
+  const ledDockTabs = document.querySelectorAll('.led-ui-dock [data-tab]');
   const cart = document.getElementById('cart');
   const log = document.getElementById('sim-log');
   const mLbl = document.getElementById('model-lbl');
   const simReset = document.getElementById('sim-reset');
-  if (unitsEl && model && led && ledLbl && cart && log && mLbl) {
+  if (unitsEl && model && led && cart && log && mLbl) {
     const floors = [12, 11, 10, 9], cols = 6;
     const init = { '12-1': 'sold', '12-4': 'sold', '11-2': 'sold', '11-3': 'hold', '10-1': 'sold', '10-6': 'sold', '9-3': 'sold', '9-5': 'hold', '12-2': 'hold' };
     const views = ['hướng sông', 'hướng công viên', 'hướng nội khu', 'hướng thành phố'];
+    const areas = ['68 m² · 2PN', '72 m² · 2PN', '78 m² · 2PN+', '86 m² · 3PN', '72 m² · 2PN', '68 m² · 2PN'];
+    const floorBands = {
+      12: { top: '57.50%', height: '1.35%' },
+      11: { top: '59.05%', height: '1.35%' },
+      10: { top: '60.60%', height: '1.35%' },
+      9: { top: '62.15%', height: '1.35%' }
+    };
+    const bayCols = {
+      1: { left: '26.20%', width: '3.80%' },
+      2: { left: '32.35%', width: '3.15%' },
+      3: { left: '35.80%', width: '3.15%' },
+      4: { left: '39.25%', width: '3.05%' },
+      5: { left: '44.65%', width: '2.25%' },
+      6: { left: '47.15%', width: '2.10%' }
+    };
+    const ledFloorBands = {
+      12: { top: '53.95%', height: '1.20%' },
+      11: { top: '55.25%', height: '1.20%' },
+      10: { top: '56.55%', height: '1.20%' },
+      9: { top: '57.85%', height: '1.20%' }
+    };
+    const ledBayCols = {
+      1: { left: '38.90%', width: '3.40%' },
+      2: { left: '43.60%', width: '2.15%' },
+      3: { left: '45.95%', width: '2.15%' },
+      4: { left: '48.30%', width: '2.05%' },
+      5: { left: '51.85%', width: '1.65%' },
+      6: { left: '53.65%', width: '1.55%' }
+    };
     let state = {}, sel = null;
     function code(f, c) { return `${f}A-${String(c).padStart(2, '0')}`; }
+    function syncLedApp() {
+      const counts = { free: 0, hold: 0, sold: 0 };
+      floors.forEach(f => { for (let c = 1; c <= cols; c++) counts[state[f + '-' + c] || 'free']++; });
+      if (!sel) {
+        if (led3dFloor) led3dFloor.hidden = true;
+        if (led3dUnit) { led3dUnit.hidden = true; led3dUnit.classList.remove('hold'); }
+        if (ledUiCode) ledUiCode.textContent = 'Tổng quan';
+        if (ledUiSt) { ledUiSt.textContent = 'LIVE'; ledUiSt.className = 'led-ui-st'; }
+        if (ledUiMeta) ledUiMeta.textContent = `Còn ${counts.free} · Giữ ${counts.hold} · Bán ${counts.sold}`;
+        if (ledUiStrip) ledUiStrip.innerHTML = '';
+        ledDockTabs.forEach(t => t.classList.toggle('act', t.dataset.tab === 'overview'));
+        return;
+      }
+      const [f, c] = sel.split('-').map(Number);
+      const id = code(f, c);
+      const st = state[sel] || 'free';
+      const fBand = ledFloorBands[f];
+      const uBay = ledBayCols[c];
+      if (led3dFloor && fBand) {
+        led3dFloor.hidden = false;
+        led3dFloor.style.top = fBand.top;
+        led3dFloor.style.height = fBand.height;
+      }
+      if (led3dUnit && fBand && uBay) {
+        led3dUnit.hidden = false;
+        led3dUnit.style.left = uBay.left;
+        led3dUnit.style.top = fBand.top;
+        led3dUnit.style.width = uBay.width;
+        led3dUnit.style.height = fBand.height;
+        led3dUnit.classList.toggle('hold', st === 'hold');
+      }
+      if (ledUiCode) ledUiCode.textContent = id;
+      if (ledUiSt) {
+        ledUiSt.textContent = st === 'hold' ? 'Giữ chỗ' : 'Còn';
+        ledUiSt.className = 'led-ui-st ' + (st === 'hold' ? 'st-hold' : 'st-free');
+      }
+      if (ledUiMeta) ledUiMeta.textContent = `Tầng ${f} · ${areas[c - 1]}`;
+      if (ledUiStrip) {
+        ledUiStrip.innerHTML = '';
+        for (let i = 1; i <= cols; i++) {
+          const slot = document.createElement('span');
+          const ist = state[f + '-' + i] || 'free';
+          slot.className = 'led-ui-slot ' + ist + (i === c ? ' sel' : '');
+          ledUiStrip.appendChild(slot);
+        }
+      }
+      ledDockTabs.forEach(t => t.classList.toggle('act', t.dataset.tab === 'cart'));
+    }
     function render() {
       unitsEl.innerHTML = ''; model.innerHTML = '';
+      const selFloor = sel ? Number(sel.split('-')[0]) : null;
       floors.forEach(f => {
         const fl = document.createElement('span'); fl.className = 'fl'; fl.textContent = 'T' + f; unitsEl.appendChild(fl);
+        const band = floorBands[f];
         for (let c = 1; c <= cols; c++) {
           const k = f + '-' + c, st = state[k] || 'free';
           const b = document.createElement('button'); b.type = 'button'; b.className = 'u ' + (st === 'free' ? '' : st) + (sel === k ? ' sel' : '');
@@ -268,18 +355,38 @@
           b.setAttribute('aria-label', `Căn ${code(f, c)}: ${st === 'free' ? 'còn' : st === 'hold' ? 'giữ chỗ' : 'đã bán'}`);
           if (st === 'sold') b.disabled = true;
           unitsEl.appendChild(b);
-          const m = document.createElement('span'); if (sel === k) m.className = 'on'; model.appendChild(m);
+
+          const bay = bayCols[c];
+          const m = document.createElement('span');
+          m.className = 'm-led' + (sel === k ? ' on' : (selFloor === f ? ' floor-lit' : ''));
+          m.style.left = bay.left;
+          m.style.top = band.top;
+          m.style.width = bay.width;
+          m.style.height = band.height;
+          model.appendChild(m);
         }
       });
+      syncLedApp();
     }
-    function reset() { state = { ...init }; sel = null; led.classList.remove('on'); ledLbl.textContent = 'Chờ lệnh từ tablet'; cart.innerHTML = '<span>Chưa có căn được chọn</span>'; log.textContent = 'Chọn một căn viền xanh để bắt đầu.'; mLbl.textContent = 'Đèn tắt'; render(); }
+    function reset() {
+      state = { ...init }; sel = null;
+      if (modelStage) modelStage.classList.remove('active');
+      led.classList.remove('on');
+      if (ledState) ledState.textContent = 'Chờ đồng bộ';
+      cart.innerHTML = '<span>Chưa có căn được chọn</span>';
+      log.textContent = 'Chọn một căn viền xanh để bắt đầu.';
+      mLbl.textContent = 'Đèn tắt';
+      render();
+    }
     unitsEl.addEventListener('click', e => {
       const b = e.target.closest('.u'); if (!b || b.disabled) return;
       const k = b.dataset.k, [f, c] = k.split('-').map(Number), id = code(f, c);
       if (state[k] === 'hold' && sel !== k) { log.textContent = `Căn ${id} đang được sàn khác giữ chỗ.`; return; }
       sel = k; render();
-      mLbl.textContent = `Đèn căn ${id} sáng`;
-      led.classList.add('on'); ledLbl.textContent = `View từ ${id} · ${views[(c - 1) % 4]} (minh họa)`;
+      if (modelStage) modelStage.classList.add('active');
+      mLbl.textContent = `Tầng ${f} · Đèn căn ${id} sáng`;
+      led.classList.add('on');
+      if (ledState) ledState.textContent = `Đang chiếu 3D · ${id} · ${views[(c - 1) % 4]}`;
       cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-free">Còn</span>`;
       log.textContent = `Đã chọn ${id}. Sa bàn và LED Wall phản hồi; đang giữ chỗ…`;
       setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; log.textContent = `Căn ${id} chuyển sang Giữ chỗ – mọi sàn cùng thấy.`; }, 900);
