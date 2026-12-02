@@ -283,18 +283,18 @@
     const areas = ['Deluxe · 68 m²', 'Suite · 72 m²', 'G.Suite · 78 m²', 'G.Suite · 86 m²', 'Suite · 72 m²', 'Deluxe · 68 m²'];
     const prices = ['3,45 tỷ', '3,68 tỷ', '4,12 tỷ', '4,85 tỷ', '3,72 tỷ', '3,48 tỷ'];
     const floorBands = {
-      12: { top: '57.50%', height: '1.35%' },
-      11: { top: '59.05%', height: '1.35%' },
-      10: { top: '60.60%', height: '1.35%' },
-      9: { top: '62.15%', height: '1.35%' }
+      12: { top: '57.50%', height: '1.30%' },
+      11: { top: '59.05%', height: '1.30%' },
+      10: { top: '60.60%', height: '1.30%' },
+      9: { top: '62.15%', height: '1.30%' }
     };
     const bayCols = {
-      1: { left: '26.20%', width: '3.80%' },
-      2: { left: '32.35%', width: '3.15%' },
-      3: { left: '35.80%', width: '3.15%' },
-      4: { left: '39.25%', width: '3.05%' },
-      5: { left: '44.65%', width: '2.25%' },
-      6: { left: '47.15%', width: '2.10%' }
+      1: { left: '26.63%', width: '2.25%' },
+      2: { left: '33.44%', width: '1.88%' },
+      3: { left: '35.94%', width: '1.94%' },
+      4: { left: '38.50%', width: '2.06%' },
+      5: { left: '44.50%', width: '1.88%' },
+      6: { left: '46.56%', width: '1.94%' }
     };
     const ledFloorBands = {
       12: { top: '53.95%', height: '1.20%' },
@@ -462,7 +462,7 @@
 
   // Forms (/ and /doi-tac)
   document.querySelectorAll('form[data-form]').forEach(form => {
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault(); let ok = true, first = null;
       form.querySelectorAll('.field').forEach(f => {
         const inp = f.querySelector('input,select,textarea'), err = f.querySelector('.err'); if (!inp || !err) return;
@@ -474,10 +474,47 @@
         if (bad) { ok = false; first = first || inp; }
       });
       if (!ok) { first.focus(); return; }
-      const name = (form.querySelector('[name=name]').value.trim().split(/\s+/).pop()) || 'bạn';
+      const prevErr = form.querySelector('.form-submit-err');
+      if (prevErr) prevErr.remove();
+      const btn = form.querySelector('button[type="submit"]');
+      const origLabel = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang gửi...'; }
+      const val = sel => {
+        const el = form.querySelector(`[name="${sel}"]`);
+        return el ? el.value.trim() : '';
+      };
+      const fullName = val('name');
+      const name = (fullName.split(/\s+/).pop()) || 'bạn';
       const wrap = form.closest('[data-form-wrap]');
       const isDemo = form.dataset.form === 'demo';
-      wrap.innerHTML = `<div class="success" role="status"><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h3 class="h3">Đã ghi nhận, ${name}.</h3><p class="muted">${isDemo ? 'REXON sẽ liên hệ trong 1 ngày làm việc để chốt lịch demo.' : 'REXON sẽ liên hệ trong 2 ngày làm việc.'}</p></div>`;
+      const payload = {
+        formType: form.dataset.form || 'demo',
+        name: fullName,
+        company: val('company'),
+        phone: val('phone'),
+        email: val('email'),
+        type: val('type'),
+        solution: val('solution'),
+        message: val('message'),
+        pageUrl: location.href
+      };
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Request failed');
+        wrap.innerHTML = `<div class="success" role="status"><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h3 class="h3">Đã ghi nhận, ${name}.</h3><p class="muted">${isDemo ? 'REXON sẽ liên hệ trong 1 ngày làm việc để chốt lịch demo.' : 'REXON sẽ liên hệ trong 2 ngày làm việc.'}</p></div>`;
+      } catch {
+        if (btn) { btn.disabled = false; btn.textContent = origLabel; }
+        const errEl = document.createElement('p');
+        errEl.className = 'err form-submit-err';
+        errEl.setAttribute('role', 'alert');
+        errEl.textContent = 'Chưa gửi được yêu cầu lúc này. Vui lòng thử lại hoặc gọi hotline 0934 697 600.';
+        form.appendChild(errEl);
+      }
     });
   });
 })();

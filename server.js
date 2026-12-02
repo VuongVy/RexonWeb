@@ -364,6 +364,96 @@ app.post('/api/login', (req, res) => {
   }
 });
 
+// API: Contact / Demo / Partner Telegram Notification
+const TELEGRAM_BOT_TOKEN =
+  process.env.TELEGRAM_BOT_TOKEN ||
+  process.env.VITE_TELEGRAM_TOKEN ||
+  '8720241884:AAGRHB2vIeoCmAnolFOwBmbQH6igZ5jMVuo';
+const TELEGRAM_CHAT_ID =
+  process.env.TELEGRAM_CHAT_ID ||
+  process.env.VITE_TELEGRAM_CHAT_ID ||
+  '1420783300';
+
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+app.post('/api/contact', async (req, res) => {
+  const body = req.body || {};
+  const formType = String(body.formType || 'demo').trim();
+  const name = String(body.name || '').trim();
+  const company = String(body.company || '').trim();
+  const phone = String(body.phone || '').trim();
+  const email = String(body.email || '').trim();
+  const type = String(body.type || '').trim();
+  const solution = String(body.solution || '').trim();
+  const message = String(body.message || '').trim();
+  const pageUrl = String(body.pageUrl || '').trim();
+
+  if (!name || !company || !phone) {
+    return res.status(400).json({ ok: false, error: 'Thiếu thông tin bắt buộc.' });
+  }
+
+  const now = new Intl.DateTimeFormat('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    dateStyle: 'short',
+    timeStyle: 'medium'
+  }).format(new Date());
+
+  const lines =
+    formType === 'partner'
+      ? [
+          '🤝 <b>ĐĂNG KÝ HỢP TÁC MỚI — REXON</b>',
+          '',
+          `👤 <b>Họ tên:</b> ${escapeHtml(name)}`,
+          `🏢 <b>Công ty:</b> ${escapeHtml(company)}`,
+          `🧩 <b>Nhóm đối tác:</b> ${escapeHtml(type || 'Chưa chọn')}`,
+          `📞 <b>SĐT:</b> ${escapeHtml(phone)}`,
+          `📧 <b>Email:</b> ${escapeHtml(email || 'Không có')}`,
+          `💬 <b>Nội dung:</b> ${escapeHtml(message || 'Không có')}`,
+          `🌐 <b>Nguồn:</b> ${escapeHtml(pageUrl || 'https://rexon-tech.com/#hop-tac')}`,
+          `🕒 <b>Thời gian:</b> ${escapeHtml(now)}`
+        ]
+      : [
+          '🔔 <b>ĐĂNG KÝ DEMO MỚI — REXON</b>',
+          '',
+          `👤 <b>Họ tên:</b> ${escapeHtml(name)}`,
+          `🏢 <b>Công ty / Dự án:</b> ${escapeHtml(company)}`,
+          `📞 <b>SĐT:</b> ${escapeHtml(phone)}`,
+          `📧 <b>Email:</b> ${escapeHtml(email || 'Không có')}`,
+          `🏗 <b>Loại hình dự án:</b> ${escapeHtml(type || 'Chưa chọn')}`,
+          `✨ <b>Quan tâm:</b> ${escapeHtml(solution || 'Chưa chọn')}`,
+          `🌐 <b>Nguồn:</b> ${escapeHtml(pageUrl || 'https://rexon-tech.com/#demo')}`,
+          `🕒 <b>Thời gian:</b> ${escapeHtml(now)}`
+        ];
+
+  try {
+    const tgRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: lines.join('\n'),
+        parse_mode: 'HTML'
+      })
+    });
+    const tgData = await tgRes.json().catch(() => ({}));
+    if (!tgRes.ok || !tgData.ok) {
+      console.error('Telegram API error:', tgData);
+      return res
+        .status(502)
+        .json({ ok: false, error: tgData.description || 'Không gửi được thông báo Telegram.' });
+    }
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('Telegram send failed:', err);
+    return res.status(500).json({ ok: false, error: 'Lỗi kết nối máy chủ thông báo.' });
+  }
+});
+
 // 404 fallback
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) {
