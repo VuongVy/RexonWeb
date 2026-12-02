@@ -250,11 +250,27 @@
   const ledState = document.getElementById('led-state');
   const led3dFloor = document.getElementById('led-3d-floor');
   const led3dUnit = document.getElementById('led-3d-unit');
-  const ledUiCode = document.getElementById('led-ui-code');
-  const ledUiSt = document.getElementById('led-ui-st');
-  const ledUiMeta = document.getElementById('led-ui-meta');
-  const ledUiStrip = document.getElementById('led-ui-strip');
-  const ledDockTabs = document.querySelectorAll('.led-ui-dock [data-tab]');
+  const ueFloorDots = document.querySelectorAll('[data-ue-fl]');
+  const ueTypePills = document.querySelectorAll('[data-ue-type]');
+  const ueUnitInfo = document.getElementById('ue-unit-info');
+  const ueInfoType = document.getElementById('ue-info-type');
+  const ueInfoSt = document.getElementById('ue-info-st');
+  const ueInfoPrice = document.getElementById('ue-info-price');
+  const ueInfoFloor = document.getElementById('ue-info-floor');
+  const ueInfoCode = document.getElementById('ue-info-code');
+  const ueBack = document.getElementById('ue-back');
+  const ueDockTabs = document.querySelectorAll('.ue-dock [data-tab]');
+  const tabCFree = document.getElementById('tab-c-free');
+  const tabCHold = document.getElementById('tab-c-hold');
+  const tabCSold = document.getElementById('tab-c-sold');
+  const tabUCode = document.getElementById('tab-u-code');
+  const tabUSt = document.getElementById('tab-u-st');
+  const tabUSub = document.getElementById('tab-u-sub');
+  const tabSpArea = document.getElementById('tab-sp-area');
+  const tabSpView = document.getElementById('tab-sp-view');
+  const tabSpPrice = document.getElementById('tab-sp-price');
+  const tabSyncIot = document.getElementById('tab-sync-iot');
+  const tabSyncLed = document.getElementById('tab-sync-led');
   const cart = document.getElementById('cart');
   const log = document.getElementById('sim-log');
   const mLbl = document.getElementById('model-lbl');
@@ -263,7 +279,9 @@
     const floors = [12, 11, 10, 9], cols = 6;
     const init = { '12-1': 'sold', '12-4': 'sold', '11-2': 'sold', '11-3': 'hold', '10-1': 'sold', '10-6': 'sold', '9-3': 'sold', '9-5': 'hold', '12-2': 'hold' };
     const views = ['hướng sông', 'hướng công viên', 'hướng nội khu', 'hướng thành phố'];
-    const areas = ['68 m² · 2PN', '72 m² · 2PN', '78 m² · 2PN+', '86 m² · 3PN', '72 m² · 2PN', '68 m² · 2PN'];
+    const unitTypes = ['Deluxe', 'Suite', 'G.Suite', 'G.Suite', 'Suite', 'Deluxe'];
+    const areas = ['Deluxe · 68 m²', 'Suite · 72 m²', 'G.Suite · 78 m²', 'G.Suite · 86 m²', 'Suite · 72 m²', 'Deluxe · 68 m²'];
+    const prices = ['3,45 tỷ', '3,68 tỷ', '4,12 tỷ', '4,85 tỷ', '3,72 tỷ', '3,48 tỷ'];
     const floorBands = {
       12: { top: '57.50%', height: '1.35%' },
       11: { top: '59.05%', height: '1.35%' },
@@ -294,22 +312,72 @@
     };
     let state = {}, sel = null;
     function code(f, c) { return `${f}A-${String(c).padStart(2, '0')}`; }
-    function syncLedApp() {
-      const counts = { free: 0, hold: 0, sold: 0 };
-      floors.forEach(f => { for (let c = 1; c <= cols; c++) counts[state[f + '-' + c] || 'free']++; });
+    function syncTabletApp(counts) {
+      if (tabCFree) tabCFree.textContent = counts.free;
+      if (tabCHold) tabCHold.textContent = counts.hold;
+      if (tabCSold) tabCSold.textContent = counts.sold;
       if (!sel) {
-        if (led3dFloor) led3dFloor.hidden = true;
-        if (led3dUnit) { led3dUnit.hidden = true; led3dUnit.classList.remove('hold'); }
-        if (ledUiCode) ledUiCode.textContent = 'Tổng quan';
-        if (ledUiSt) { ledUiSt.textContent = 'LIVE'; ledUiSt.className = 'led-ui-st'; }
-        if (ledUiMeta) ledUiMeta.textContent = `Còn ${counts.free} · Giữ ${counts.hold} · Bán ${counts.sold}`;
-        if (ledUiStrip) ledUiStrip.innerHTML = '';
-        ledDockTabs.forEach(t => t.classList.toggle('act', t.dataset.tab === 'overview'));
+        if (tabUCode) tabUCode.textContent = 'Chưa chọn căn';
+        if (tabUSt) { tabUSt.hidden = true; tabUSt.textContent = ''; tabUSt.className = 'status'; }
+        if (tabUSub) tabUSub.textContent = 'Chạm một căn viền xanh phía trên để đồng bộ Sa bàn & LED Wall.';
+        if (tabSpArea) tabSpArea.textContent = '—';
+        if (tabSpView) tabSpView.textContent = '—';
+        if (tabSpPrice) tabSpPrice.textContent = '—';
+        if (tabSyncIot) {
+          tabSyncIot.classList.remove('is-on');
+          const lbl = tabSyncIot.querySelector('span');
+          if (lbl) lbl.textContent = 'Sa bàn IoT: Đèn tắt';
+        }
+        if (tabSyncLed) {
+          tabSyncLed.classList.remove('is-on');
+          const lbl = tabSyncLed.querySelector('span');
+          if (lbl) lbl.textContent = 'LED Wall: Tổng quan';
+        }
         return;
       }
       const [f, c] = sel.split('-').map(Number);
       const id = code(f, c);
       const st = state[sel] || 'free';
+      const v = views[(c - 1) % 4];
+      if (tabUCode) tabUCode.textContent = `Căn ${id} · Tầng ${f}`;
+      if (tabUSt) {
+        tabUSt.hidden = false;
+        tabUSt.textContent = st === 'hold' ? 'Giữ chỗ' : 'Còn';
+        tabUSt.className = 'status ' + (st === 'hold' ? 'st-hold' : 'st-free');
+      }
+      if (tabUSub) tabUSub.textContent = 'Đang đồng bộ thời gian thực tới Sa bàn vật lý, LED Wall & CRM';
+      if (tabSpArea) tabSpArea.textContent = areas[c - 1];
+      if (tabSpView) tabSpView.textContent = v.charAt(0).toUpperCase() + v.slice(1);
+      if (tabSpPrice) tabSpPrice.textContent = prices[c - 1];
+      if (tabSyncIot) {
+        tabSyncIot.classList.add('is-on');
+        const lbl = tabSyncIot.querySelector('span');
+        if (lbl) lbl.textContent = `Sa bàn IoT: LED ${id} ON`;
+      }
+      if (tabSyncLed) {
+        tabSyncLed.classList.add('is-on');
+        const lbl = tabSyncLed.querySelector('span');
+        if (lbl) lbl.textContent = `LED Wall: 3D ${id}`;
+      }
+    }
+    function syncLedApp() {
+      const counts = { free: 0, hold: 0, sold: 0 };
+      floors.forEach(f => { for (let c = 1; c <= cols; c++) counts[state[f + '-' + c] || 'free']++; });
+      syncTabletApp(counts);
+      if (!sel) {
+        if (led3dFloor) led3dFloor.hidden = true;
+        if (led3dUnit) { led3dUnit.hidden = true; led3dUnit.classList.remove('hold'); }
+        ueFloorDots.forEach(d => d.classList.remove('act'));
+        ueTypePills.forEach(p => p.classList.remove('act'));
+        if (ueUnitInfo) ueUnitInfo.hidden = true;
+        if (ueBack) ueBack.hidden = true;
+        ueDockTabs.forEach(t => t.classList.toggle('act', t.dataset.tab === 'overview'));
+        return;
+      }
+      const [f, c] = sel.split('-').map(Number);
+      const id = code(f, c);
+      const st = state[sel] || 'free';
+      const uType = unitTypes[c - 1];
       const fBand = ledFloorBands[f];
       const uBay = ledBayCols[c];
       if (led3dFloor && fBand) {
@@ -325,22 +393,19 @@
         led3dUnit.style.height = fBand.height;
         led3dUnit.classList.toggle('hold', st === 'hold');
       }
-      if (ledUiCode) ledUiCode.textContent = id;
-      if (ledUiSt) {
-        ledUiSt.textContent = st === 'hold' ? 'Giữ chỗ' : 'Còn';
-        ledUiSt.className = 'led-ui-st ' + (st === 'hold' ? 'st-hold' : 'st-free');
+      ueFloorDots.forEach(d => d.classList.toggle('act', Number(d.dataset.ueFl) === f));
+      ueTypePills.forEach(p => p.classList.toggle('act', p.dataset.ueType === uType));
+      if (ueUnitInfo) ueUnitInfo.hidden = false;
+      if (ueBack) ueBack.hidden = false;
+      if (ueInfoType) ueInfoType.textContent = uType;
+      if (ueInfoSt) {
+        ueInfoSt.textContent = st === 'hold' ? 'Đang giữ chỗ' : 'Còn hàng';
+        ueInfoSt.className = st === 'hold' ? 'ue-st-hold' : 'ue-st-free';
       }
-      if (ledUiMeta) ledUiMeta.textContent = `Tầng ${f} · ${areas[c - 1]}`;
-      if (ledUiStrip) {
-        ledUiStrip.innerHTML = '';
-        for (let i = 1; i <= cols; i++) {
-          const slot = document.createElement('span');
-          const ist = state[f + '-' + i] || 'free';
-          slot.className = 'led-ui-slot ' + ist + (i === c ? ' sel' : '');
-          ledUiStrip.appendChild(slot);
-        }
-      }
-      ledDockTabs.forEach(t => t.classList.toggle('act', t.dataset.tab === 'cart'));
+      if (ueInfoPrice) ueInfoPrice.textContent = prices[c - 1];
+      if (ueInfoFloor) ueInfoFloor.textContent = String(f);
+      if (ueInfoCode) ueInfoCode.textContent = id;
+      ueDockTabs.forEach(t => t.classList.toggle('act', t.dataset.tab === 'product'));
     }
     function render() {
       unitsEl.innerHTML = ''; model.innerHTML = '';
