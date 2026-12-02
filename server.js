@@ -364,7 +364,7 @@ app.post('/api/login', (req, res) => {
   }
 });
 
-// API: Contact / Demo / Partner Telegram Notification
+// API: Contact / Demo / Partner Notification (Telegram + Zalo)
 const TELEGRAM_BOT_TOKEN =
   process.env.TELEGRAM_BOT_TOKEN ||
   process.env.VITE_TELEGRAM_TOKEN ||
@@ -374,12 +374,104 @@ const TELEGRAM_CHAT_ID =
   process.env.VITE_TELEGRAM_CHAT_ID ||
   '1420783300';
 
+const ZALO_BOT_TOKEN =
+  process.env.ZALO_BOT_TOKEN ||
+  '818355175262600680:aLymKeVvwmLIKGgEUQjZhDmHqPfdJGxlSTkJhqYFAnaJGuoaUKvsROUYKDQfvNzx';
+const ZALO_WEBHOOK_SECRET = process.env.ZALO_WEBHOOK_SECRET || 'rexon_zalo_wh_2026';
+const ZALO_CHATS_FILE = path.join(__dirname, 'zalo-chats.json');
+
+const zaloChatIds = new Set(
+  String(process.env.ZALO_CHAT_IDS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+);
+
+try {
+  if (fs.existsSync(ZALO_CHATS_FILE)) {
+    const saved = JSON.parse(fs.readFileSync(ZALO_CHATS_FILE, 'utf8'));
+    if (Array.isArray(saved)) {
+      saved.forEach((id) => {
+        const clean = String(id || '').trim();
+        if (clean) zaloChatIds.add(clean);
+      });
+    }
+  }
+} catch (err) {
+  console.error('Failed to load zalo-chats.json:', err);
+}
+
+function saveZaloChats() {
+  try {
+    fs.writeFileSync(ZALO_CHATS_FILE, JSON.stringify([...zaloChatIds], null, 2));
+  } catch (err) {
+    console.error('Failed to save zalo-chats.json:', err);
+  }
+}
+
+async function sendZaloMessage(chatId, text) {
+  const r = await fetch(`https://bot-api.zaloplatforms.com/bot${ZALO_BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: String(chatId), text })
+  });
+  const data = await r.json().catch(() => ({}));
+  return { ok: Boolean(r.ok && data.ok), data };
+}
+
 function escapeHtml(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
+
+app.post('/api/zalo-webhook', (req, res) => {
+  if (ZALO_WEBHOOK_SECRET && req.headers['x-bot-api-secret-token'] !== ZALO_WEBHOOK_SECRET) {
+    return res.status(403).json({ ok: false });
+  }
+  res.status(200).json({ ok: true });
+
+  const body = req.body || {};
+  const chatId =
+    body?.message?.chat?.id ||
+    body?.result?.message?.chat?.id ||
+    body?.chat?.id ||
+    body?.sender?.id;
+  if (!chatId) return;
+
+  const idStr = String(chatId).trim();
+  const text = String(body?.message?.text || body?.result?.message?.text || '').trim();
+
+  (async () => {
+    try {
+      if (/^\/(stop|huy)\b/i.test(text)) {
+        zaloChatIds.delete(idStr);
+        saveZaloChats();
+        await sendZaloMessage(
+          idStr,
+          '🔕 Đã tắt nhận thông báo form REXON cho đoạn chat này.\nNhắn /start bất cứ lúc nào để bật lại.'
+        );
+      } else {
+        zaloChatIds.add(idStr);
+        saveZaloChats();
+        await sendZaloMessage(
+          idStr,
+          `✅ Đã kết nối Bot REXON!\n📌 Chat ID: ${idStr}\nTừ giờ mọi yêu cầu Đặt lịch demo & Đăng ký đối tác trên rexon-tech.com sẽ tự động báo về đây.\n(Nhắn /stop nếu muốn tắt thông báo)`
+        );
+      }
+    } catch (err) {
+      console.error('Zalo webhook reply failed:', err);
+    }
+  })();
+});
+
+app.get('/api/zalo-status', (req, res) => {
+  if (req.query.secret !== ZALO_WEBHOOK_SECRET) {
+    return res.status(403).json({ ok: false });
+  }
+  return res.json({ ok: true, count: zaloChatIds.size, chatIds: [...zaloChatIds] });
+});
 
 app.post('/api/contact', async (req, res) => {
   const body = req.body || {};
@@ -403,53 +495,73 @@ app.post('/api/contact', async (req, res) => {
     timeStyle: 'medium'
   }).format(new Date());
 
-  const lines =
+  const title =
+    formType === 'partner'
+      ? '🤝 ĐĂNG KÝ HỢP TÁC MỚI — REXON'
+      : '🔔 ĐĂNG KÝ DEMO MỚI — REXON';
+
+  const fields =
     formType === 'partner'
       ? [
-          '🤝 <b>ĐĂNG KÝ HỢP TÁC MỚI — REXON</b>',
-          '',
-          `👤 <b>Họ tên:</b> ${escapeHtml(name)}`,
-          `🏢 <b>Công ty:</b> ${escapeHtml(company)}`,
-          `🧩 <b>Nhóm đối tác:</b> ${escapeHtml(type || 'Chưa chọn')}`,
-          `📞 <b>SĐT:</b> ${escapeHtml(phone)}`,
-          `📧 <b>Email:</b> ${escapeHtml(email || 'Không có')}`,
-          `💬 <b>Nội dung:</b> ${escapeHtml(message || 'Không có')}`,
-          `🌐 <b>Nguồn:</b> ${escapeHtml(pageUrl || 'https://rexon-tech.com/#hop-tac')}`,
-          `🕒 <b>Thời gian:</b> ${escapeHtml(now)}`
+          ['👤 Họ tên:', name],
+          ['🏢 Công ty:', company],
+          ['🧩 Nhóm đối tác:', type || 'Chưa chọn'],
+          ['📞 SĐT:', phone],
+          ['📧 Email:', email || 'Không có'],
+          ['💬 Nội dung:', message || 'Không có'],
+          ['🌐 Nguồn:', pageUrl || 'https://rexon-tech.com/#hop-tac'],
+          ['🕒 Thời gian:', now]
         ]
       : [
-          '🔔 <b>ĐĂNG KÝ DEMO MỚI — REXON</b>',
-          '',
-          `👤 <b>Họ tên:</b> ${escapeHtml(name)}`,
-          `🏢 <b>Công ty / Dự án:</b> ${escapeHtml(company)}`,
-          `📞 <b>SĐT:</b> ${escapeHtml(phone)}`,
-          `📧 <b>Email:</b> ${escapeHtml(email || 'Không có')}`,
-          `🏗 <b>Loại hình dự án:</b> ${escapeHtml(type || 'Chưa chọn')}`,
-          `✨ <b>Quan tâm:</b> ${escapeHtml(solution || 'Chưa chọn')}`,
-          `🌐 <b>Nguồn:</b> ${escapeHtml(pageUrl || 'https://rexon-tech.com/#demo')}`,
-          `🕒 <b>Thời gian:</b> ${escapeHtml(now)}`
+          ['👤 Họ tên:', name],
+          ['🏢 Công ty / Dự án:', company],
+          ['📞 SĐT:', phone],
+          ['📧 Email:', email || 'Không có'],
+          ['🏗 Loại hình dự án:', type || 'Chưa chọn'],
+          ['✨ Quan tâm:', solution || 'Chưa chọn'],
+          ['🌐 Nguồn:', pageUrl || 'https://rexon-tech.com/#demo'],
+          ['🕒 Thời gian:', now]
         ];
 
+  const tgText = [
+    `<b>${escapeHtml(title)}</b>`,
+    '',
+    ...fields.map(([k, v]) => `<b>${escapeHtml(k)}</b> ${escapeHtml(v)}`)
+  ].join('\n');
+
+  const zaloText = [title, '', ...fields.map(([k, v]) => `${k} ${v}`)].join('\n');
+
   try {
-    const tgRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    const tgPromise = fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: TELEGRAM_CHAT_ID,
-        text: lines.join('\n'),
+        text: tgText,
         parse_mode: 'HTML'
       })
+    }).then(async (r) => {
+      const data = await r.json().catch(() => ({}));
+      return { ok: Boolean(r.ok && data.ok), data };
     });
-    const tgData = await tgRes.json().catch(() => ({}));
-    if (!tgRes.ok || !tgData.ok) {
-      console.error('Telegram API error:', tgData);
-      return res
-        .status(502)
-        .json({ ok: false, error: tgData.description || 'Không gửi được thông báo Telegram.' });
+
+    const zaloPromises = [...zaloChatIds].map((id) => sendZaloMessage(id, zaloText));
+    const [tgOutcome, ...zaloOutcomes] = await Promise.allSettled([tgPromise, ...zaloPromises]);
+
+    const tgOk = tgOutcome.status === 'fulfilled' && tgOutcome.value.ok;
+    const zaloOkCount = zaloOutcomes.filter(
+      (o) => o.status === 'fulfilled' && o.value.ok
+    ).length;
+
+    if (!tgOk) {
+      console.error('Telegram API error:', tgOutcome);
     }
-    return res.json({ ok: true });
+    if (tgOk || zaloOkCount > 0) {
+      return res.json({ ok: true, telegram: tgOk, zalo: zaloOkCount });
+    }
+    return res.status(502).json({ ok: false, error: 'Không gửi được thông báo Telegram/Zalo.' });
   } catch (err) {
-    console.error('Telegram send failed:', err);
+    console.error('Notification send failed:', err);
     return res.status(500).json({ ok: false, error: 'Lỗi kết nối máy chủ thông báo.' });
   }
 });
