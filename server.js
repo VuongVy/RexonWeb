@@ -233,6 +233,10 @@ app.get('/cmo-report-dec2026.html', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'cmo-report-dec2026.html'));
 });
 
+app.get('/privacy.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'privacy.html'));
+});
+
 app.get('/expenses', (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
