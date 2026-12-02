@@ -386,7 +386,7 @@ const ZALO_WEBHOOK_SECRET = process.env.ZALO_WEBHOOK_SECRET || 'rexon_zalo_wh_20
 const ZALO_CHATS_FILE = path.join(__dirname, 'zalo-chats.json');
 
 const zaloChatIds = new Set(
-  String(process.env.ZALO_CHAT_IDS || '28e820cd3c86d5d88c97')
+  String(process.env.ZALO_CHAT_IDS || '28e820cd3c86d5d88c97,82162504f2471b194256')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean)
