@@ -2564,6 +2564,40 @@ textarea {
   font-weight: 700
 }
 
+.foot-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px
+}
+
+.foot-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .15s, color .15s, background .15s
+}
+
+.foot-social a:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+  background: rgba(77, 141, 255, .10)
+}
+
+.foot-social svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0
+}
+
 .copy {
   margin-top: 32px;
   color: #7B879C;
