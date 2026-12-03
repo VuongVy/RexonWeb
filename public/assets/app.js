@@ -275,7 +275,7 @@
   const log = document.getElementById('sim-log');
   const mLbl = document.getElementById('model-lbl');
   const simReset = document.getElementById('sim-reset');
-  if (unitsEl && model && led && cart && log && mLbl) {
+  if (unitsEl && model && led && cart && mLbl) {
     const floors = [12, 11, 10, 9], cols = 6;
     const init = { '12-1': 'sold', '12-4': 'sold', '11-2': 'sold', '11-3': 'hold', '10-1': 'sold', '10-6': 'sold', '9-3': 'sold', '9-5': 'hold', '12-2': 'hold' };
     const views = ['hướng sông', 'hướng công viên', 'hướng nội khu', 'hướng thành phố'];
@@ -317,22 +317,11 @@
       if (tabCHold) tabCHold.textContent = counts.hold;
       if (tabCSold) tabCSold.textContent = counts.sold;
       if (!sel) {
-        if (tabUCode) tabUCode.textContent = 'Chưa chọn căn';
+        if (tabUCode) tabUCode.textContent = 'Chọn căn';
         if (tabUSt) { tabUSt.hidden = true; tabUSt.textContent = ''; tabUSt.className = 'status'; }
-        if (tabUSub) tabUSub.textContent = 'Chạm một căn viền xanh phía trên để đồng bộ Sa bàn & LED Wall.';
         if (tabSpArea) tabSpArea.textContent = '—';
         if (tabSpView) tabSpView.textContent = '—';
         if (tabSpPrice) tabSpPrice.textContent = '—';
-        if (tabSyncIot) {
-          tabSyncIot.classList.remove('is-on');
-          const lbl = tabSyncIot.querySelector('span');
-          if (lbl) lbl.textContent = 'Sa bàn IoT: Đèn tắt';
-        }
-        if (tabSyncLed) {
-          tabSyncLed.classList.remove('is-on');
-          const lbl = tabSyncLed.querySelector('span');
-          if (lbl) lbl.textContent = 'LED Wall: Tổng quan';
-        }
         return;
       }
       const [f, c] = sel.split('-').map(Number);
@@ -345,20 +334,9 @@
         tabUSt.textContent = st === 'hold' ? 'Giữ chỗ' : 'Còn';
         tabUSt.className = 'status ' + (st === 'hold' ? 'st-hold' : 'st-free');
       }
-      if (tabUSub) tabUSub.textContent = 'Đang đồng bộ thời gian thực tới Sa bàn vật lý, LED Wall & CRM';
       if (tabSpArea) tabSpArea.textContent = areas[c - 1];
       if (tabSpView) tabSpView.textContent = v.charAt(0).toUpperCase() + v.slice(1);
       if (tabSpPrice) tabSpPrice.textContent = prices[c - 1];
-      if (tabSyncIot) {
-        tabSyncIot.classList.add('is-on');
-        const lbl = tabSyncIot.querySelector('span');
-        if (lbl) lbl.textContent = `Sa bàn IoT: LED ${id} ON`;
-      }
-      if (tabSyncLed) {
-        tabSyncLed.classList.add('is-on');
-        const lbl = tabSyncLed.querySelector('span');
-        if (lbl) lbl.textContent = `LED Wall: 3D ${id}`;
-      }
     }
     function syncLedApp() {
       const counts = { free: 0, hold: 0, sold: 0 };
@@ -437,24 +415,24 @@
       state = { ...init }; sel = null;
       if (modelStage) modelStage.classList.remove('active');
       led.classList.remove('on');
-      if (ledState) ledState.textContent = 'Chờ đồng bộ';
-      cart.innerHTML = '<span>Chưa có căn được chọn</span>';
-      log.textContent = 'Chọn một căn viền xanh để bắt đầu.';
-      mLbl.textContent = 'Đèn tắt';
+      if (ledState) ledState.textContent = 'Tổng quan';
+      cart.innerHTML = '<span>Chưa chọn căn</span>';
+      if (log) log.textContent = 'Chọn căn để bắt đầu.';
+      mLbl.textContent = 'Tắt';
       render();
     }
     unitsEl.addEventListener('click', e => {
       const b = e.target.closest('.u'); if (!b || b.disabled) return;
       const k = b.dataset.k, [f, c] = k.split('-').map(Number), id = code(f, c);
-      if (state[k] === 'hold' && sel !== k) { log.textContent = `Căn ${id} đang được sàn khác giữ chỗ.`; return; }
+      if (state[k] === 'hold' && sel !== k) { if (log) log.textContent = `Căn ${id} đang được sàn khác giữ chỗ.`; return; }
       sel = k; render();
       if (modelStage) modelStage.classList.add('active');
-      mLbl.textContent = `Tầng ${f} · Đèn căn ${id} sáng`;
+      mLbl.textContent = `Tầng ${f} · ${id}`;
       led.classList.add('on');
-      if (ledState) ledState.textContent = `Đang chiếu 3D · ${id} · ${views[(c - 1) % 4]}`;
+      if (ledState) ledState.textContent = `3D · ${id}`;
       cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-free">Còn</span>`;
-      log.textContent = `Đã chọn ${id}. Sa bàn và LED Wall phản hồi; đang giữ chỗ…`;
-      setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; log.textContent = `Căn ${id} chuyển sang Giữ chỗ – mọi sàn cùng thấy.`; }, 900);
+      if (log) log.textContent = `Đã chọn ${id}.`;
+      setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; if (log) log.textContent = `Căn ${id} giữ chỗ.`; }, 900);
     });
     if (simReset) simReset.addEventListener('click', reset);
     reset();
