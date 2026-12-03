@@ -482,6 +482,16 @@ app.get('/api/zalo-status', (req, res) => {
   return res.json({ ok: true, count: zaloChatIds.size, chatIds: [...zaloChatIds] });
 });
 
+app.get('/api/tiktok-callback', (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-store');
+  const qs = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+  const code = escapeHtml(req.query.code || '');
+  const err = escapeHtml(req.query.error_description || req.query.error || '');
+  const localUrl = `http://127.0.0.1:8765/callback${qs}`;
+  res.status(200).type('html').send(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>REXON TikTok OAuth</title></head><body style="font-family:system-ui,sans-serif;background:#0a0e14;color:#f2f5fa;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px"><div style="max-width:520px;background:#121826;border:1px solid #243049;border-radius:16px;padding:24px"><h2 style="margin:0 0 10px">${err ? 'Lỗi ủy quyền TikTok' : 'Đang hoàn tất kết nối TikTok…'}</h2><p style="color:#9aa6bc;margin:0 0 12px">${err ? err : 'Trình duyệt đang tự chuyển mã xác thực về công cụ REXON trên máy cục bộ.'}</p>${code ? `<pre style="background:#080d18;padding:10px;border-radius:8px;overflow:auto;font-size:12px">${code}</pre>` : ''}</div>${qs ? `<script>setTimeout(function(){window.location.replace(${JSON.stringify(localUrl)});},150);</script>` : ''}</body></html>`);
+});
+
 app.post('/api/contact', async (req, res) => {
   const body = req.body || {};
   const formType = String(body.formType || 'demo').trim();
