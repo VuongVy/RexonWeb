@@ -623,11 +623,10 @@ app.put(
       return res.status(400).json({ error: 'Invalid upload URL' });
     }
     if (
-      !uploadUrl.startsWith('https://open-upload.tiktokapis.com/') ||
       parsed.protocol !== 'https:' ||
-      parsed.hostname !== 'open-upload.tiktokapis.com'
+      !/(^|\.)(tiktokapis\.com|tiktokv\.com)$/i.test(parsed.hostname)
     ) {
-      return res.status(403).json({ error: 'Blocked upload URL host' });
+      return res.status(403).json({ error: `Blocked upload URL host: ${parsed.hostname}` });
     }
     if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
       return res.status(400).json({ error: 'Empty video chunk body' });
