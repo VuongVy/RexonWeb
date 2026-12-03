@@ -233,8 +233,23 @@ app.get('/cmo-report-dec2026.html', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'cmo-report-dec2026.html'));
 });
 
+app.get('/tiktokJl078YODYlr4FGumgO9MQBIbWiVeEzwt.txt', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.type('text/plain; charset=utf-8').send('tiktok-developers-site-verification=Jl078YODYlr4FGumgO9MQBIbWiVeEzwt');
+});
+
 app.get('/privacy.html', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'privacy.html'));
+});
+
+app.get('/terms.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'terms.html'));
+});
+
+app.get('/tiktok-publisher', (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-store');
+  res.sendFile(path.join(__dirname, 'public', 'tiktok-publisher.html'));
 });
 
 app.get('/expenses', (req, res) => {
@@ -486,10 +501,176 @@ app.get('/api/tiktok-callback', (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.setHeader('Cache-Control', 'no-store');
   const qs = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+  const state = String(req.query.state || '');
+  if (state.startsWith('web_')) {
+    return res.redirect(302, `/tiktok-publisher${qs}`);
+  }
   const code = escapeHtml(req.query.code || '');
   const err = escapeHtml(req.query.error_description || req.query.error || '');
   const localUrl = `http://127.0.0.1:8765/callback${qs}`;
   res.status(200).type('html').send(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>REXON TikTok OAuth</title></head><body style="font-family:system-ui,sans-serif;background:#0a0e14;color:#f2f5fa;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px"><div style="max-width:520px;background:#121826;border:1px solid #243049;border-radius:16px;padding:24px"><h2 style="margin:0 0 10px">${err ? 'Lỗi ủy quyền TikTok' : 'Đang hoàn tất kết nối TikTok…'}</h2><p style="color:#9aa6bc;margin:0 0 12px">${err ? err : 'Trình duyệt đang tự chuyển mã xác thực về công cụ REXON trên máy cục bộ.'}</p>${code ? `<pre style="background:#080d18;padding:10px;border-radius:8px;overflow:auto;font-size:12px">${code}</pre>` : ''}</div>${qs ? `<script>setTimeout(function(){window.location.replace(${JSON.stringify(localUrl)});},150);</script>` : ''}</body></html>`);
+});
+
+app.post('/api/tiktok/token', async (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  const body = req.body || {};
+  const clientKey = String(body.clientKey || process.env.TIKTOK_CLIENT_KEY || '').trim();
+  const clientSecret = String(body.clientSecret || process.env.TIKTOK_CLIENT_SECRET || '').trim();
+  const code = String(body.code || '').trim();
+  const redirectUri = String(body.redirectUri || 'https://rexon-tech.com/api/tiktok-callback').trim();
+  const codeVerifier = String(body.codeVerifier || '').trim();
+
+  if (!clientKey || !clientSecret || !code || !codeVerifier) {
+    return res.status(400).json({ error: 'Thiếu clientKey, clientSecret, code hoặc codeVerifier.' });
+  }
+
+  try {
+    const form = new URLSearchParams({
+      client_key: clientKey,
+      client_secret: clientSecret,
+      code,
+      grant_type: 'authorization_code',
+      redirect_uri: redirectUri,
+      code_verifier: codeVerifier
+    });
+    const upstream = await fetch('https://open.tiktokapis.com/v2/oauth/token/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString()
+    });
+    const data = await upstream.json().catch(() => ({}));
+    return res.status(upstream.status).json(data);
+  } catch (err) {
+    return res.status(502).json({ error: String(err.message || err) });
+  }
+});
+
+app.post('/api/tiktok/user-info', async (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  const accessToken = String((req.body && req.body.accessToken) || '').trim();
+  if (!accessToken) return res.status(400).json({ error: 'Missing accessToken' });
+
+  try {
+    const headers = {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json; charset=UTF-8'
+    };
+    const [uResp, cResp] = await Promise.all([
+      fetch('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name,avatar_url', {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${accessToken}` }
+      }),
+      fetch('https://open.tiktokapis.com/v2/post/publish/creator_info/query/', {
+        method: 'POST',
+        headers,
+        body: '{}'
+      })
+    ]);
+    const uJson = await uResp.json().catch(() => ({}));
+    const cJson = await cResp.json().catch(() => ({}));
+    if (!uResp.ok) {
+      return res.status(uResp.status).json({ error: uJson?.error?.message || `HTTP ${uResp.status}`, detail: uJson });
+    }
+    return res.json({
+      user: uJson?.data?.user || {},
+      creatorInfo: cJson?.data || {},
+      creatorInfoError: cResp.ok ? null : cJson?.error || null
+    });
+  } catch (err) {
+    return res.status(502).json({ error: String(err.message || err) });
+  }
+});
+
+app.post('/api/tiktok/publish-init', async (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  const { accessToken, mode, postInfo, sourceInfo } = req.body || {};
+  if (!accessToken || !sourceInfo) {
+    return res.status(400).json({ error: 'Missing accessToken or sourceInfo' });
+  }
+  const isInbox = mode === 'inbox';
+  const endpoint = isInbox
+    ? 'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/'
+    : 'https://open.tiktokapis.com/v2/post/publish/video/init/';
+  const payload = isInbox ? { source_info: sourceInfo } : { post_info: postInfo || {}, source_info: sourceInfo };
+
+  try {
+    const upstream = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${String(accessToken).trim()}`,
+        'Content-Type': 'application/json; charset=UTF-8'
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await upstream.json().catch(() => ({}));
+    return res.status(upstream.status).json(data);
+  } catch (err) {
+    return res.status(502).json({ error: String(err.message || err) });
+  }
+});
+
+app.put(
+  '/api/tiktok/upload-chunk',
+  express.raw({ type: ['video/mp4', 'application/octet-stream'], limit: '72mb' }),
+  async (req, res) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    const uploadUrl = String(req.headers['x-upload-url'] || '').trim();
+    const contentRange = String(req.headers['content-range'] || '').trim();
+    let parsed;
+    try {
+      parsed = new URL(uploadUrl);
+    } catch {
+      return res.status(400).json({ error: 'Invalid upload URL' });
+    }
+    if (
+      !uploadUrl.startsWith('https://open-upload.tiktokapis.com/') ||
+      parsed.protocol !== 'https:' ||
+      parsed.hostname !== 'open-upload.tiktokapis.com'
+    ) {
+      return res.status(403).json({ error: 'Blocked upload URL host' });
+    }
+    if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
+      return res.status(400).json({ error: 'Empty video chunk body' });
+    }
+
+    try {
+      const upstream = await fetch(uploadUrl, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'video/mp4',
+          'Content-Range': contentRange,
+          'Content-Length': String(req.body.length)
+        },
+        body: req.body
+      });
+      const text = await upstream.text();
+      return res.status(upstream.status).send(text);
+    } catch (err) {
+      return res.status(502).json({ error: String(err.message || err) });
+    }
+  }
+);
+
+app.post('/api/tiktok/status', async (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  const { accessToken, publishId } = req.body || {};
+  if (!accessToken || !publishId) {
+    return res.status(400).json({ error: 'Missing accessToken or publishId' });
+  }
+  try {
+    const upstream = await fetch('https://open.tiktokapis.com/v2/post/publish/status/fetch/', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${String(accessToken).trim()}`,
+        'Content-Type': 'application/json; charset=UTF-8'
+      },
+      body: JSON.stringify({ publish_id: publishId })
+    });
+    const data = await upstream.json().catch(() => ({}));
+    return res.status(upstream.status).json(data);
+  } catch (err) {
+    return res.status(502).json({ error: String(err.message || err) });
+  }
 });
 
 app.post('/api/contact', async (req, res) => {

@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>REXON AutoPost – TikTok Publisher</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --bg: #0A0E14;
+      --surface: #121826;
+      --surface-2: #0D1320;
+      --line: #243049;
+      --fg: #F2F5FA;
+      --soft: #C9D2E1;
+      --muted: #9AA6BC;
+      --accent: #4D8DFF;
+      --ok: #34D399;
+      --warn: #FBBF24;
+      --err: #F87171;
+      --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hdr {
+      border-bottom: 1px solid var(--line);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 14px; }
+    .hdr img { height: 22px; width: auto; display: block; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(77, 141, 255, .12);
+      border: 1px solid rgba(77, 141, 255, .3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: grid;
+      gap: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+    h2 { margin: 0 0 14px; font-size: 17px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 13px; margin: 0; }
+    .row { display: grid; gap: 12px; margin-bottom: 14px; }
+    .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .cols-2 { grid-template-columns: 1fr; } }
+    label.lbl {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--soft);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 108px; resize: vertical; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-tiktok {
+      background: #FE2C55;
+      border-color: #FE2C55;
+      color: #fff;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .creator-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .creator-info { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #1A2334;
+    }
+    .checks { display: flex; flex-wrap: wrap; gap: 16px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--soft);
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--accent); }
+    .subbox {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+    .hint { font-size: 12px; color: var(--muted); }
+    .hint.warn { color: var(--warn); }
+    .hint.err { color: var(--err); }
+    .hint.ok { color: var(--ok); }
+    .video-box {
+      background: #06090F;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+    .video-box video {
+      max-width: 100%;
+      max-height: 480px;
+      border-radius: 10px;
+      display: none;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width .2s ease;
+    }
+    .status-log {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      background: #070B12;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--soft);
+      max-height: 190px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    details summary { cursor: pointer; font-weight: 600; color: var(--soft); font-size: 14px; }
+    .legal-note {
+      font-size: 13px;
+      color: var(--soft);
+      background: rgba(77, 141, 255, .08);
+      border: 1px solid rgba(77, 141, 255, .25);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hdr">
+    <div class="hdr-left">
+      <a href="https://rexon-tech.com/" aria-label="REXON"><img src="/img/rexon-white.png" alt="REXON"></a>
+      <span class="badge">TikTok Content Posting API v2</span>
+    </div>
+    <div style="display:flex;gap:14px;font-size:13px">
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/">rexon-tech.com</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="creator-bar">
+        <div>
+          <h1>REXON AutoPost — TikTok Web Publisher</h1>
+          <p class="muted">Cổng xuất bản video chính thức từ <strong>rexon-tech.com</strong> lên kênh TikTok đã ủy quyền (Login Kit + Content Posting API).</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button id="btnConnect" class="btn btn-tiktok" type="button">Continue with TikTok</button>
+          <button id="btnDisconnect" class="btn" type="button" style="display:none">Ngắt kết nối</button>
+        </div>
+      </div>
+
+      <div id="creatorPanel" class="subbox" style="display:none;margin-top:16px">
+        <div class="creator-bar">
+          <div class="creator-info">
+            <img id="creatorAvatar" class="avatar" src="/img/rexon-white.png" alt="Creator avatar">
+            <div>
+              <div id="creatorName" style="font-weight:700;font-size:15px">—</div>
+              <div id="creatorMeta" class="hint">—</div>
+            </div>
+          </div>
+          <span class="badge" style="color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.1)">OAuth Connected</span>
+        </div>
+      </div>
+
+      <details id="cfgDetails" style="margin-top:14px" open>
+        <summary>Cấu hình App TikTok (OAuth2 PKCE · lưu tạm trong sessionStorage)</summary>
+        <div class="subbox">
+          <div class="cols-2">
+            <div>
+              <label class="lbl" for="clientKey">Client Key (Sandbox hoặc Production)</label>
+              <input id="clientKey" type="text" placeholder="Nhập Client Key (vd: sbaw...)">
+            </div>
+            <div>
+              <label class="lbl" for="clientSecret">Client Secret (chỉ dùng phía server khi đổi token)</label>
+              <input id="clientSecret" type="password" placeholder="Để trống nếu đã cài trên server env">
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="redirectUri">Redirect URI (khớp Developer Portal)</label>
+            <input id="redirectUri" type="url" value="https://rexon-tech.com/api/tiktok-callback">
+          </div>
+          <div class="hint">Scopes yêu cầu: <code>user.info.basic,video.upload,video.publish</code> · Callback URL an toàn cho phiên web dùng tiền tố <code>state=web_...</code>.</div>
+        </div>
+      </details>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Thiết lập bài đăng TikTok</h2>
+
+        <div class="row">
+          <label class="lbl" for="postMode">Phương thức gửi (Publishing Mode)</label>
+          <select id="postMode">
+            <option value="direct">Direct Post — Đăng trực tiếp lên TikTok (/v2/post/publish/video/init/)</option>
+            <option value="inbox">Draft Inbox — Gửi vào Hộp thư bản nháp (/v2/post/publish/inbox/video/init/)</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label class="lbl" for="videoTitle">Mô tả / Caption &amp; Hashtags <span id="titleCount" class="hint">(0 / 2200)</span></label>
+          <textarea id="videoTitle" maxlength="2200" placeholder="Nhập mô tả video, #hashtags..."></textarea>
+        </div>
+
+        <div id="directFields">
+          <div class="row">
+            <label class="lbl" for="privacyLevel">Ai có thể xem video này (Who can watch this video) <span style="color:var(--err)">*</span></label>
+            <select id="privacyLevel">
+              <option value="">-- Vui lòng chọn quyền riêng tư (chưa mặc định) --</option>
+            </select>
+            <div id="privacyHint" class="hint">Danh sách quyền riêng tư được tải trực tiếp từ <code>creator_info/query</code> sau khi đăng nhập TikTok.</div>
+          </div>
+
+          <div class="row">
+            <label class="lbl">Cho phép người xem tương tác (Tất cả mặc định tắt — người tạo tự bật)</label>
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" id="allowComment"> <span>Bình luận (Allow Comment)</span></label>
+              <label class="check-item"><input type="checkbox" id="allowDuet"> <span>Duet (Allow Duet)</span></label>
+              <label class="check-item"><input type="checkbox" id="allowStitch"> <span>Stitch (Allow Stitch)</span></label>
+            </div>
+            <div id="interactionHint" class="hint"></div>
+          </div>
+
+          <div class="row">
+            <label class="check-item">
+              <input type="checkbox" id="discloseCommercial">
+              <span><strong>Công bố nội dung thương mại (Disclose video content)</strong><br><span class="hint">Bật nếu video quảng bá thương hiệu của bạn hoặc hợp tác tài trợ từ bên thứ ba.</span></span>
+            </label>
+
+            <div id="commercialOptions" class="subbox" style="display:none">
+              <label class="check-item">
+                <input type="checkbox" id="brandOrganic">
+                <span><strong>Thương hiệu của bạn (Your Brand)</strong><br><span class="hint">Bạn đang quảng bá chính mình hoặc doanh nghiệp của bạn (ví dụ REXON Technology).</span></span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="brandContent">
+                <span><strong>Nội dung được tài trợ (Branded Content)</strong><br><span class="hint">Bạn đang quảng bá cho thương hiệu khác hoặc bên thứ ba. Không thể đặt Private (Chỉ mình tôi).</span></span>
+              </label>
+              <div id="commercialHint" class="hint"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div id="musicConsent" class="legal-note">
+            Bằng việc bấm đăng, bạn xác nhận đồng ý với <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a> của TikTok.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button id="btnPublish" class="btn btn-primary" type="button" disabled>Đăng lên TikTok</button>
+          <span id="publishValidation" class="hint warn"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Chọn video &amp; Xem trước</h2>
+        <div class="row">
+          <label class="lbl" for="videoFile">File video MP4 / MOV / WebM</label>
+          <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm">
+          <div id="fileMeta" class="hint">Chưa chọn video.</div>
+        </div>
+
+        <div class="row">
+          <div class="video-box">
+            <div id="videoPlaceholder" class="muted">Xem trước video sẽ hiển thị tại đây trước khi đăng.</div>
+            <video id="videoPreview" controls playsinline></video>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="progress-wrap"><div id="progressBar" class="progress-fill"></div></div>
+          <div id="progressText" class="hint">Sẵn sàng.</div>
+        </div>
+
+        <div class="row" style="margin-bottom:0">
+          <label class="lbl">Nhật ký trạng thái API</label>
+          <div id="statusLog" class="status-log">Chờ kết nối tài khoản TikTok...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_CFG = 'rexon_tt_cfg_v1';
+      const STORAGE_AUTH = 'rexon_tt_auth_v1';
+      const STORAGE_PKCE = 'rexon_tt_pkce_v1';
+
+      const PRIVACY_LABELS = {
+        PUBLIC_TO_EVERYONE: 'Công khai — Mọi người (Everyone)',
+        MUTUAL_FOLLOW_FRIENDS: 'Bạn bè follow chéo (Friends)',
+        FOLLOWER_OF_CREATOR: 'Người theo dõi (Followers)',
+        SELF_ONLY: 'Chỉ mình tôi (Private / Self Only)'
+      };
+
+      const el = (id) => document.getElementById(id);
+      const clientKeyEl = el('clientKey');
+      const clientSecretEl = el('clientSecret');
+      const redirectUriEl = el('redirectUri');
+      const cfgDetails = el('cfgDetails');
+      const btnConnect = el('btnConnect');
+      const btnDisconnect = el('btnDisconnect');
+      const creatorPanel = el('creatorPanel');
+      const creatorAvatar = el('creatorAvatar');
+      const creatorName = el('creatorName');
+      const creatorMeta = el('creatorMeta');
+      const postModeEl = el('postMode');
+      const directFieldsEl = el('directFields');
+      const videoTitleEl = el('videoTitle');
+      const titleCountEl = el('titleCount');
+      const privacyEl = el('privacyLevel');
+      const privacyHintEl = el('privacyHint');
+      const allowCommentEl = el('allowComment');
+      const allowDuetEl = el('allowDuet');
+      const allowStitchEl = el('allowStitch');
+      const interactionHintEl = el('interactionHint');
+      const discloseEl = el('discloseCommercial');
+      const commercialBoxEl = el('commercialOptions');
+      const brandOrganicEl = el('brandOrganic');
+      const brandContentEl = el('brandContent');
+      const commercialHintEl = el('commercialHint');
+      const musicConsentEl = el('musicConsent');
+      const videoFileEl = el('videoFile');
+      const fileMetaEl = el('fileMeta');
+      const videoPreviewEl = el('videoPreview');
+      const videoPlaceholderEl = el('videoPlaceholder');
+      const btnPublish = el('btnPublish');
+      const publishValidationEl = el('publishValidation');
+      const progressBarEl = el('progressBar');
+      const progressTextEl = el('progressText');
+      const statusLogEl = el('statusLog');
+
+      let creatorInfo = null;
+      let selectedFile = null;
+      let selectedDuration = 0;
+
+      function logLine(msg) {
+        const ts = new Date().toLocaleTimeString('vi-VN');
+        statusLogEl.textContent = `[${ts}] ${msg}\n` + statusLogEl.textContent;
+      }
+
+      function saveCfg() {
+        sessionStorage.setItem(STORAGE_CFG, JSON.stringify({
+          clientKey: clientKeyEl.value.trim(),
+          clientSecret: clientSecretEl.value.trim(),
+          redirectUri: redirectUriEl.value.trim()
+        }));
+      }
+
+      function loadCfg() {
+        try {
+          const raw = JSON.parse(sessionStorage.getItem(STORAGE_CFG) || '{}');
+          if (raw.clientKey) clientKeyEl.value = raw.clientKey;
+          if (raw.clientSecret) clientSecretEl.value = raw.clientSecret;
+          if (raw.redirectUri) redirectUriEl.value = raw.redirectUri;
+        } catch {}
+      }
+
+      function getAuth() {
+        try {
+          return JSON.parse(sessionStorage.getItem(STORAGE_AUTH) || 'null');
+        } catch { return null; }
+      }
+
+      function setAuth(auth) {
+        if (!auth) {
+          sessionStorage.removeItem(STORAGE_AUTH);
+        } else {
+          sessionStorage.setItem(STORAGE_AUTH, JSON.stringify(auth));
+        }
+      }
+
+      function base64Url(bytes) {
+        let str = '';
+        for (let i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
+        return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      async function createPkce() {
+        const raw = new Uint8Array(48);
+        crypto.getRandomValues(raw);
+        const verifier = base64Url(raw);
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+        const challenge = base64Url(new Uint8Array(digest));
+        const stateBytes = new Uint8Array(12);
+        crypto.getRandomValues(stateBytes);
+        const state = 'web_' + base64Url(stateBytes);
+        return { verifier, challenge, state };
+      }
+
+      function populateCreatorUi(user, cInfo) {
+        creatorInfo = cInfo || {};
+        creatorPanel.style.display = 'block';
+        btnDisconnect.style.display = 'inline-flex';
+        btnConnect.textContent = 'Đổi tài khoản TikTok';
+        cfgDetails.open = false;
+
+        if (user?.avatar_url || creatorInfo.creator_avatar_url) {
+          creatorAvatar.src = user?.avatar_url || creatorInfo.creator_avatar_url;
+        }
+        const nick = creatorInfo.creator_nickname || user?.display_name || 'TikTok Creator';
+        const uname = creatorInfo.creator_username ? `@${creatorInfo.creator_username}` : `open_id: ${user?.open_id || ''}`;
+        const maxDur = creatorInfo.max_video_post_duration_sec ? ` · Tối đa ${creatorInfo.max_video_post_duration_sec}s/video` : '';
+        creatorName.textContent = nick;
+        creatorMeta.textContent = `${uname}${maxDur}`;
+
+        const options = Array.isArray(creatorInfo.privacy_level_options) && creatorInfo.privacy_level_options.length
+          ? creatorInfo.privacy_level_options
+          : ['PUBLIC_TO_EVERYONE', 'MUTUAL_FOLLOW_FRIENDS', 'SELF_ONLY'];
+
+        privacyEl.innerHTML = '<option value="">-- Vui lòng chọn quyền riêng tư (chưa mặc định) --</option>';
+        options.forEach((opt) => {
+          const optionEl = document.createElement('option');
+          optionEl.value = opt;
+          optionEl.textContent = PRIVACY_LABELS[opt] || opt;
+          privacyEl.appendChild(optionEl);
+        });
+        privacyEl.value = '';
+
+        allowCommentEl.checked = false;
+        allowDuetEl.checked = false;
+        allowStitchEl.checked = false;
+        allowCommentEl.disabled = Boolean(creatorInfo.comment_disabled);
+        allowDuetEl.disabled = Boolean(creatorInfo.duet_disabled);
+        allowStitchEl.disabled = Boolean(creatorInfo.stitch_disabled);
+
+        const disabledNotes = [];
+        if (creatorInfo.comment_disabled) disabledNotes.push('Comment đang bị tắt trên tài khoản TikTok');
+        if (creatorInfo.duet_disabled) disabledNotes.push('Duet đang bị tắt trên tài khoản TikTok');
+        if (creatorInfo.stitch_disabled) disabledNotes.push('Stitch đang bị tắt trên tài khoản TikTok');
+        interactionHintEl.textContent = disabledNotes.join(' · ');
+
+        updateRulesAndValidation();
+      }
+
+      async function loadConnectedCreator(auth) {
+        logLine('Đang tải thông tin creator & creator_info/query...');
+        const resp = await fetch('/api/tiktok/user-info', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accessToken: auth.access_token })
+        });
+        const data = await resp.json();
+        if (!resp.ok || data.error) {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+        populateCreatorUi(data.user, data.creatorInfo);
+        logLine(`Đã kết nối thành công: ${data.user?.display_name || data.creatorInfo?.creator_nickname || 'Creator'}`);
+      }
+
+      function updateConsentText() {
+        const isDirect = postModeEl.value === 'direct';
+        const isBranded = isDirect && discloseEl.checked && brandContentEl.checked;
+        if (isBranded) {
+          musicConsentEl.innerHTML = 'Bằng việc bấm đăng, bạn xác nhận đồng ý với <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a> và <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a> của TikTok.';
+        } else {
+          musicConsentEl.innerHTML = 'Bằng việc bấm đăng, bạn xác nhận đồng ý với <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a> của TikTok.';
+        }
+      }
+
+      function updateRulesAndValidation() {
+        const auth = getAuth();
+        const isDirect = postModeEl.value === 'direct';
+        directFieldsEl.style.display = isDirect ? 'block' : 'none';
+
+        commercialBoxEl.style.display = discloseEl.checked ? 'grid' : 'none';
+        if (!discloseEl.checked) {
+          brandOrganicEl.checked = false;
+          brandContentEl.checked = false;
+        }
+
+        const selfOpt = Array.from(privacyEl.options).find((o) => o.value === 'SELF_ONLY');
+        if (selfOpt) {
+          const blockPrivate = isDirect && discloseEl.checked && brandContentEl.checked;
+          selfOpt.disabled = blockPrivate;
+          if (blockPrivate && privacyEl.value === 'SELF_ONLY') {
+            privacyEl.value = '';
+            commercialHintEl.textContent = 'Branded content visibility cannot be set to private.';
+            commercialHintEl.className = 'hint warn';
+          } else if (discloseEl.checked && !brandOrganicEl.checked && !brandContentEl.checked) {
+            commercialHintEl.textContent = 'Vui lòng chọn ít nhất 1 mục: Your Brand hoặc Branded Content.';
+            commercialHintEl.className = 'hint warn';
+          } else {
+            commercialHintEl.textContent = '';
+          }
+        }
+
+        updateConsentText();
+
+        let reason = '';
+        const maxDur = Number(creatorInfo?.max_video_post_duration_sec || 0);
+        if (!auth?.access_token) {
+          reason = 'Vui lòng bấm "Continue with TikTok" để đăng nhập trước.';
+        } else if (!selectedFile) {
+          reason = 'Vui lòng chọn file video cần đăng.';
+        } else if (maxDur > 0 && selectedDuration > maxDur) {
+          reason = `Thời lượng video (${Math.round(selectedDuration)}s) vượt quá giới hạn creator (${maxDur}s).`;
+        } else if (isDirect) {
+          if (!privacyEl.value) {
+            reason = 'Vui lòng chọn quyền riêng tư (Ai có thể xem video này).';
+          } else if (discloseEl.checked && !brandOrganicEl.checked && !brandContentEl.checked) {
+            reason = 'Đã bật Công bố nội dung thương mại — cần chọn Your Brand hoặc Branded Content.';
+          }
+        }
+
+        publishValidationEl.textContent = reason;
+        btnPublish.disabled = Boolean(reason);
+      }
+
+      btnConnect.addEventListener('click', async () => {
+        saveCfg();
+        const clientKey = clientKeyEl.value.trim();
+        const redirectUri = redirectUriEl.value.trim();
+        if (!clientKey) {
+          cfgDetails.open = true;
+          clientKeyEl.focus();
+          logLine('Thiếu Client Key trong Cấu hình App TikTok.');
+          return;
+        }
+        const pkce = await createPkce();
+        sessionStorage.setItem(STORAGE_PKCE, JSON.stringify({
+          verifier: pkce.verifier,
+          state: pkce.state
+        }));
+        const authUrl = new URL('https://www.tiktok.com/v2/auth/authorize/');
+        authUrl.searchParams.set('client_key', clientKey);
+        authUrl.searchParams.set('scope', 'user.info.basic,video.upload,video.publish');
+        authUrl.searchParams.set('response_type', 'code');
+        authUrl.searchParams.set('redirect_uri', redirectUri);
+        authUrl.searchParams.set('state', pkce.state);
+        authUrl.searchParams.set('code_challenge', pkce.challenge);
+        authUrl.searchParams.set('code_challenge_method', 'S256');
+        window.location.href = authUrl.toString();
+      });
+
+      btnDisconnect.addEventListener('click', () => {
+        setAuth(null);
+        creatorInfo = null;
+        creatorPanel.style.display = 'none';
+        btnDisconnect.style.display = 'none';
+        btnConnect.textContent = 'Continue with TikTok';
+        privacyEl.innerHTML = '<option value="">-- Vui lòng chọn quyền riêng tư (chưa mặc định) --</option>';
+        updateRulesAndValidation();
+        logLine('Đã ngắt kết nối phiên TikTok trên trình duyệt.');
+      });
+
+      videoTitleEl.addEventListener('input', () => {
+        titleCountEl.textContent = `(${videoTitleEl.value.length} / 2200)`;
+      });
+
+      [postModeEl, privacyEl, allowCommentEl, allowDuetEl, allowStitchEl, discloseEl, brandOrganicEl, brandContentEl]
+        .forEach((node) => node.addEventListener('change', updateRulesAndValidation));
+
+      videoFileEl.addEventListener('change', () => {
+        const f = videoFileEl.files?.[0] || null;
+        selectedFile = f;
+        selectedDuration = 0;
+        if (!f) {
+          fileMetaEl.textContent = 'Chưa chọn video.';
+          videoPreviewEl.style.display = 'none';
+          videoPlaceholderEl.style.display = 'block';
+          updateRulesAndValidation();
+          return;
+        }
+        const mb = (f.size / (1024 * 1024)).toFixed(2);
+        fileMetaEl.textContent = `${f.name} · ${mb} MB`;
+        const objUrl = URL.createObjectURL(f);
+        videoPreviewEl.src = objUrl;
+        videoPreviewEl.style.display = 'block';
+        videoPlaceholderEl.style.display = 'none';
+        videoPreviewEl.onloadedmetadata = () => {
+          selectedDuration = Number(videoPreviewEl.duration || 0);
+          fileMetaEl.textContent = `${f.name} · ${mb} MB · ${Math.round(selectedDuration)}s`;
+          updateRulesAndValidation();
+        };
+        updateRulesAndValidation();
+      });
+
+      function computeChunks(fileSize) {
+        const singleLimit = 12 * 1024 * 1024;
+        const multiChunk = 8 * 1024 * 1024;
+        if (fileSize <= singleLimit) {
+          return { chunkSize: fileSize, totalChunks: 1, ranges: [[0, fileSize - 1]] };
+        }
+        const totalChunks = Math.floor(fileSize / multiChunk);
+        const ranges = [];
+        for (let i = 0; i < totalChunks; i++) {
+          const start = i * multiChunk;
+          const end = i === totalChunks - 1 ? fileSize - 1 : (i + 1) * multiChunk - 1;
+          ranges.push([start, end]);
+        }
+        return { chunkSize: multiChunk, totalChunks, ranges };
+      }
+
+      btnPublish.addEventListener('click', async () => {
+        const auth = getAuth();
+        if (!auth?.access_token || !selectedFile) return;
+
+        btnPublish.disabled = true;
+        progressBarEl.style.width = '5%';
+        const isDirect = postModeEl.value === 'direct';
+        const mode = isDirect ? 'direct' : 'inbox';
+        const { chunkSize, totalChunks, ranges } = computeChunks(selectedFile.size);
+
+        try {
+          progressTextEl.textContent = 'Đang khởi tạo phiên tải video lên TikTok...';
+          logLine(`Init ${mode} (${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB, ${totalChunks} chunk)...`);
+
+          const postInfo = isDirect ? {
+            title: videoTitleEl.value.trim(),
+            privacy_level: privacyEl.value,
+            disable_comment: !allowCommentEl.checked,
+            disable_duet: !allowDuetEl.checked,
+            disable_stitch: !allowStitchEl.checked,
+            brand_organic_toggle: Boolean(discloseEl.checked && brandOrganicEl.checked),
+            brand_content_toggle: Boolean(discloseEl.checked && brandContentEl.checked)
+          } : undefined;
+
+          const initResp = await fetch('/api/tiktok/publish-init', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              accessToken: auth.access_token,
+              mode,
+              postInfo,
+              sourceInfo: {
+                source: 'FILE_UPLOAD',
+                video_size: selectedFile.size,
+                chunk_size: chunkSize,
+                total_chunk_count: totalChunks
+              }
+            })
+          });
+          const initData = await initResp.json();
+          if (!initResp.ok || initData.error?.code && initData.error.code !== 'ok') {
+            throw new Error(initData.error?.message || initData.message || JSON.stringify(initData));
+          }
+
+          const publishId = initData.data?.publish_id;
+          const uploadUrl = initData.data?.upload_url;
+          if (!publishId || !uploadUrl) {
+            throw new Error(`Thiếu publish_id / upload_url: ${JSON.stringify(initData)}`);
+          }
+
+          for (let i = 0; i < ranges.length; i++) {
+            const [start, end] = ranges[i];
+            const blob = selectedFile.slice(start, end + 1);
+            progressTextEl.textContent = `Đang tải lên phần ${i + 1}/${totalChunks}...`;
+            const putResp = await fetch('/api/tiktok/upload-chunk', {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'video/mp4',
+                'x-upload-url': uploadUrl,
+                'Content-Range': `bytes ${start}-${end}/${selectedFile.size}`
+              },
+              body: blob
+            });
+            if (!putResp.ok) {
+              const txt = await putResp.text();
+              throw new Error(`Upload chunk ${i + 1} lỗi (HTTP ${putResp.status}): ${txt.slice(0, 200)}`);
+            }
+            const pct = Math.round(((i + 1) / totalChunks) * 85);
+            progressBarEl.style.width = `${pct}%`;
+          }
+
+          logLine(`Upload bytes hoàn tất (publish_id=${publishId}). Đang kiểm tra trạng thái xử lý...`);
+          let finalStatus = 'PROCESSING_UPLOAD';
+          for (let poll = 0; poll < 15; poll++) {
+            await new Promise((r) => setTimeout(r, 3000));
+            const stResp = await fetch('/api/tiktok/status', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ accessToken: auth.access_token, publishId })
+            });
+            const stJson = await stResp.json();
+            finalStatus = stJson.data?.status || finalStatus;
+            progressTextEl.textContent = `Trạng thái TikTok: ${finalStatus}`;
+            if (finalStatus === 'PUBLISH_COMPLETE' || finalStatus === 'SEND_TO_USER_INBOX') {
+              progressBarEl.style.width = '100%';
+              logLine(`THÀNH CÔNG: ${finalStatus} (publish_id=${publishId})`);
+              break;
+            }
+            if (finalStatus === 'FAILED') {
+              throw new Error(`TikTok xử lý thất bại: ${stJson.data?.fail_reason || JSON.stringify(stJson)}`);
+            }
+          }
+        } catch (err) {
+          progressBarEl.style.width = '0%';
+          progressTextEl.textContent = `Lỗi: ${err.message}`;
+          logLine(`LỖI: ${err.message}`);
+        } finally {
+          updateRulesAndValidation();
+        }
+      });
+
+      (async function init() {
+        loadCfg();
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const state = params.get('state');
+        const oauthErr = params.get('error_description') || params.get('error');
+
+        if (oauthErr) {
+          logLine(`Lỗi OAuth TikTok: ${oauthErr}`);
+          history.replaceState({}, '', '/tiktok-publisher');
+        } else if (code && state) {
+          try {
+            const pkceRaw = JSON.parse(sessionStorage.getItem(STORAGE_PKCE) || 'null');
+            if (!pkceRaw || pkceRaw.state !== state) {
+              throw new Error('OAuth state không khớp (sessionStorage).');
+            }
+            logLine('Đang đổi mã OAuth code lấy access_token...');
+            const tokResp = await fetch('/api/tiktok/token', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                clientKey: clientKeyEl.value.trim(),
+                clientSecret: clientSecretEl.value.trim(),
+                code,
+                redirectUri: redirectUriEl.value.trim(),
+                codeVerifier: pkceRaw.verifier
+              })
+            });
+            const tokData = await tokResp.json();
+            if (!tokResp.ok || !tokData.access_token) {
+              throw new Error(tokData.error_description || tokData.error || JSON.stringify(tokData));
+            }
+            setAuth(tokData);
+            sessionStorage.removeItem(STORAGE_PKCE);
+            history.replaceState({}, '', '/tiktok-publisher');
+            await loadConnectedCreator(tokData);
+          } catch (err) {
+            logLine(`Lỗi xác thực TikTok: ${err.message}`);
+          }
+        } else {
+          const savedAuth = getAuth();
+          if (savedAuth?.access_token) {
+            try {
+              await loadConnectedCreator(savedAuth);
+            } catch (err) {
+              logLine(`Phiên cũ hết hạn (${err.message}); vui lòng Continue with TikTok lại.`);
+              setAuth(null);
+            }
+          }
+        }
+        updateRulesAndValidation();
+      })();
+    })();
+  </script>
+</body>
+
+</html>
