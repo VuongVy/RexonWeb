@@ -155,7 +155,13 @@
       }
     });
   }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      const wasDrawerOpen = Boolean(drawer && !drawer.hidden);
+      closeMenus();
+      if (wasDrawerOpen && burger) burger.focus();
+    }
+  });
 
   const acc = document.getElementById('acc');
   if (acc) {
@@ -222,20 +228,32 @@
     });
   }
 
-  // Showroom hotspots calibrated to GP-01_showroom-toan-canh_16x8.jpg (/giai-phap)
+  // Showroom hotspots calibrated to 16:8 desktop & 4:3 mobile GP-01 (/giai-phap)
   const sr = document.getElementById('showroom');
   const sp = document.getElementById('spot-panel');
   if (sr && sp) {
     const spots = [
-      { x: 28, y: 38, t: 'LED Wall', d: 'Mở view thật của căn khách đang xem.' },
-      { x: 46, y: 53, t: 'Sa bàn IoT', d: 'Đèn sáng đúng căn, tiện ích theo thao tác.' },
-      { x: 65, y: 47, t: 'Màn hình cảm ứng', d: 'Khách tự khám phá tầm nhìn, ánh sáng, nội thất.' },
-      { x: 87, y: 78, t: 'Tablet sales', d: 'Sales dẫn dắt theo kịch bản tư vấn chuẩn.' }
+      { x: 28, y: 38, mx: 24, my: 42, t: 'LED Wall', d: 'Mở view thật của căn khách đang xem.' },
+      { x: 46, y: 53, mx: 46, my: 54, t: 'Sa bàn IoT', d: 'Đèn sáng đúng căn, tiện ích theo thao tác.' },
+      { x: 65, y: 47, mx: 69, my: 49, t: 'Màn hình cảm ứng', d: 'Khách tự khám phá tầm nhìn, ánh sáng, nội thất.' },
+      { x: 87, y: 78, mx: 91.5, my: 76, t: 'Tablet sales', d: 'Sales dẫn dắt theo kịch bản tư vấn chuẩn.' }
     ];
+    const mqShowroom = window.matchMedia('(max-width: 640px)');
+    const spotBtns = [];
     spots.forEach((s, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'spot'; b.style.left = s.x + '%'; b.style.top = s.y + '%'; b.textContent = i + 1; b.setAttribute('aria-label', s.t); b.dataset.i = i; sr.appendChild(b);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'spot'; b.textContent = i + 1; b.setAttribute('aria-label', s.t); b.dataset.i = i; sr.appendChild(b); spotBtns.push(b);
       const c = document.createElement('button'); c.type = 'button'; c.dataset.i = i; c.innerHTML = `<b>${i + 1}. ${s.t}</b><span>${s.d}</span>`; sp.appendChild(c);
     });
+    function positionSpots() {
+      const mob = mqShowroom.matches;
+      spotBtns.forEach((b, i) => {
+        b.style.left = (mob ? spots[i].mx : spots[i].x) + '%';
+        b.style.top = (mob ? spots[i].my : spots[i].y) + '%';
+      });
+    }
+    positionSpots();
+    if (mqShowroom.addEventListener) mqShowroom.addEventListener('change', positionSpots);
+    else mqShowroom.addListener(positionSpots);
     function pick(i) { document.querySelectorAll('.spot,#spot-panel button').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.i == String(i)))); }
     sr.addEventListener('click', e => { const b = e.target.closest('.spot'); if (b) pick(b.dataset.i); });
     sp.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.i); });
@@ -417,22 +435,22 @@
       led.classList.remove('on');
       if (ledState) ledState.textContent = 'Tổng quan';
       cart.innerHTML = '<span>Chưa chọn căn</span>';
-      if (log) log.textContent = 'Chọn căn để bắt đầu.';
+      if (log) { log.classList.remove('warn'); log.textContent = 'Chọn một căn trống để xem sa bàn, LED Wall và giỏ hàng đồng bộ.'; }
       mLbl.textContent = 'Tắt';
       render();
     }
     unitsEl.addEventListener('click', e => {
       const b = e.target.closest('.u'); if (!b || b.disabled) return;
       const k = b.dataset.k, [f, c] = k.split('-').map(Number), id = code(f, c);
-      if (state[k] === 'hold' && sel !== k) { if (log) log.textContent = `Căn ${id} đang được sàn khác giữ chỗ.`; return; }
+      if (state[k] === 'hold' && sel !== k) { if (log) { log.classList.add('warn'); log.textContent = `Căn ${id} đang được sàn khác giữ chỗ. Hãy chọn căn viền xanh đang còn trống.`; } return; }
       sel = k; render();
       if (modelStage) modelStage.classList.add('active');
       mLbl.textContent = `Tầng ${f} · ${id}`;
       led.classList.add('on');
       if (ledState) ledState.textContent = `3D · ${id}`;
       cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-free">Còn</span>`;
-      if (log) log.textContent = `Đã chọn ${id}.`;
-      setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; if (log) log.textContent = `Căn ${id} giữ chỗ.`; }, 900);
+      if (log) { log.classList.remove('warn'); log.textContent = `Đã chọn ${id}.`; }
+      setTimeout(() => { if (sel !== k) return; state[k] = 'hold'; render(); cart.innerHTML = `<span><b>${id}</b> · Tòa A · Tầng ${f}</span><span class="status st-hold">Giữ chỗ</span>`; if (log) { log.classList.remove('warn'); log.textContent = `Căn ${id} đã chuyển sang giữ chỗ.`; } }, 900);
     });
     if (simReset) simReset.addEventListener('click', reset);
     reset();

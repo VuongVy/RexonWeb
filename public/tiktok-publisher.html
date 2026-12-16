@@ -41,16 +41,17 @@
       border-bottom: 1px solid var(--line);
       padding: 16px 24px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px 16px;
       max-width: 1080px;
       margin: 0 auto;
     }
-    .hdr-left { display: flex; align-items: center; gap: 14px; }
+    .hdr-left { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
     .hdr img { height: 22px; width: auto; display: block; }
     .badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: .06em;
       text-transform: uppercase;
@@ -59,6 +60,7 @@
       border: 1px solid rgba(77, 141, 255, .3);
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     main {
       max-width: 1080px;
@@ -87,7 +89,13 @@
     .muted { color: var(--muted); font-size: 13px; margin: 0; }
     .row { display: grid; gap: 12px; margin-bottom: 14px; }
     .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 640px) { .cols-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .cols-2 { grid-template-columns: 1fr; }
+      .hdr { padding: 14px 16px; }
+      main { padding: 20px 16px 56px; }
+      .card { padding: 18px 16px; }
+      input[type="text"], input[type="password"], input[type="url"], select { min-height: 44px; }
+    }
     label.lbl {
       display: block;
       font-size: 13px;
@@ -237,7 +245,7 @@
       <a href="https://rexon-tech.com/" aria-label="REXON"><img src="/img/rexon-white.png" alt="REXON"></a>
       <span class="badge">TikTok Content Posting API v2</span>
     </div>
-    <div style="display:flex;gap:14px;font-size:13px">
+    <div style="display:flex;gap:14px;font-size:13px;flex-wrap:wrap;align-items:center">
       <a href="/terms.html">Terms</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/">rexon-tech.com</a>
@@ -858,3 +866,4 @@
 </body>
 
 </html>
+

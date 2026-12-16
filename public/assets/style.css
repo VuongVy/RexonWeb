@@ -109,6 +109,7 @@ textarea {
 }
 
 .wrap {
+  width: 100%;
   max-width: 1248px;
   margin: 0 auto;
   padding-left: max(24px, env(safe-area-inset-left, 0px));
@@ -272,14 +273,16 @@ textarea {
 .tag {
   display: inline-flex;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .06em;
   padding: 3px 8px;
   border-radius: 6px;
   background: var(--surface-2);
   color: var(--soft);
-  text-transform: uppercase
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0
 }
 
 .tag-accent {
@@ -373,6 +376,62 @@ textarea {
 
 .media .cap {
   z-index: 1
+}
+
+.media.cap-solid {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto !important;
+  border: 1px solid var(--line)
+}
+
+.media.cap-solid::after {
+  display: none
+}
+
+.media.cap-solid>video,
+.media.cap-solid>img {
+  aspect-ratio: 16/9;
+  height: auto
+}
+
+.media.cap-solid.ratio-16-10>img {
+  aspect-ratio: 16/10
+}
+
+.media.cap-solid .cap {
+  position: static;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line)
+}
+
+.scroll-hint {
+  display: none;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent)
+}
+
+.svg-scroll {
+  overflow-x: auto;
+  border-radius: var(--r-lg);
+  -webkit-overflow-scrolling: touch
+}
+
+@media (max-width:760px) {
+  .scroll-hint {
+    display: block
+  }
+}
+
+@media (max-width:640px) {
+  .svg-scroll .svg-crm {
+    min-width: 560px;
+    width: 560px;
+    height: auto
+  }
 }
 
 .note {
@@ -491,6 +550,7 @@ textarea {
 .dd-t {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   color: var(--fg);
   font-weight: 700;
@@ -761,12 +821,30 @@ textarea {
 }
 
 @media (max-width:640px) {
+  .hero {
+    min-height: min(600px, calc(100svh - 73px))
+  }
+
+  .hero.hero-compact {
+    min-height: min(360px, 52vh) !important
+  }
+
   .hero::after {
-    background: linear-gradient(0deg, rgba(10, 14, 20, 1) 25%, rgba(10, 14, 20, .55) 70%, rgba(10, 14, 20, .7) 100%)
+    background: linear-gradient(0deg, rgba(10, 14, 20, 1) 24%, rgba(10, 14, 20, .78) 62%, rgba(10, 14, 20, .58) 100%)
   }
 
   .hero .wrap {
-    padding-top: 220px
+    padding-top: clamp(96px, 16vh, 148px);
+    padding-bottom: 28px
+  }
+
+  .hero.hero-compact .wrap {
+    padding-top: clamp(72px, 12vh, 110px)
+  }
+
+  .hero .eyebrow {
+    color: #8DB4FF;
+    text-shadow: 0 1px 10px rgba(10, 14, 20, .85)
   }
 }
 
@@ -1218,10 +1296,10 @@ textarea {
   }
 
   .spot {
-    width: 36px;
-    height: 36px;
-    margin: -18px 0 0 -18px;
-    font-size: 14px
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    font-size: 15px
   }
 }
 
@@ -1236,6 +1314,12 @@ textarea {
 @media (max-width:900px) {
   .sim {
     grid-template-columns: minmax(0, 1fr)
+  }
+
+  .tab-reset-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12px
   }
 }
 
@@ -1644,6 +1728,24 @@ textarea {
   min-height: 3px;
   border-radius: 999px;
   background: rgba(255, 255, 255, .32)
+}
+
+.sim-log {
+  margin: 2px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--soft);
+  transition: border-color .2s, background .2s, color .2s
+}
+
+.sim-log.warn {
+  border-color: var(--hold);
+  background: rgba(255, 181, 71, .12);
+  color: #FFE4A3
 }
 
 .outs {
@@ -2130,6 +2232,178 @@ textarea {
   z-index: 3
 }
 
+@media (max-width:640px) {
+  .ipad-hand-stage {
+    border: 1.5px solid var(--line-2);
+    border-radius: 20px;
+    background: #070C16
+  }
+
+  .ipad-stage-img,
+  .ipad-glass-glare,
+  .tab-osbar,
+  .tab-homebar {
+    display: none
+  }
+
+  .ipad-live-screen {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 12px 10px;
+    gap: 12px;
+    border-radius: 18px
+  }
+
+  .tab-appbar {
+    padding: 8px 10px;
+    gap: 8px;
+    border-radius: 12px
+  }
+
+  .tab-brand img {
+    height: 15px
+  }
+
+  .tab-towers {
+    font-size: 12px;
+    padding: 3px;
+    border-radius: 8px
+  }
+
+  .tab-towers span {
+    padding: 4px 10px;
+    border-radius: 6px
+  }
+
+  .tab-reset-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+    border-radius: 10px
+  }
+
+  .tab-grid-box {
+    padding: 8px 0 4px;
+    border: 0;
+    background: transparent;
+    gap: 10px
+  }
+
+  .tab-grid-hd {
+    font-size: 13px;
+    padding: 0 2px
+  }
+
+  .legend {
+    font-size: 12px;
+    gap: 10px
+  }
+
+  .units {
+    grid-template-columns: 24px repeat(6, minmax(0, 1fr));
+    gap: 4px
+  }
+
+  .units .fl {
+    font-size: 12px
+  }
+
+  .u {
+    height: 44px;
+    min-height: 44px;
+    font-size: 13px;
+    border-radius: 10px
+  }
+
+  .tab-detail {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 14px
+  }
+
+  .tab-detail-top strong {
+    font-size: 15px
+  }
+
+  .tab-detail-top .status {
+    font-size: 12px;
+    padding: 4px 10px
+  }
+
+  .tab-specs {
+    gap: 8px
+  }
+
+  .tab-specs div {
+    padding: 8px 9px;
+    border-radius: 10px;
+    gap: 4px
+  }
+
+  .tab-specs span {
+    font-size: 12px
+  }
+
+  .tab-specs b {
+    font-size: 13px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.25
+  }
+
+  .led-room {
+    display: none
+  }
+
+  .led-screen {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px
+  }
+
+  .ue-filter,
+  .ue-dock {
+    display: none
+  }
+
+  .ue-unit-info {
+    right: 2.5%;
+    top: 10%;
+    width: 44%;
+    max-width: 156px;
+    padding: 8px 10px;
+    border-radius: 10px
+  }
+
+  .ue-info-hd {
+    font-size: 11px;
+    margin-bottom: 4px;
+    padding-bottom: 4px
+  }
+
+  .ue-info-list {
+    font-size: 10.5px;
+    gap: 3px;
+    line-height: 1.3
+  }
+
+  .ue-btn-sample {
+    margin-top: 6px;
+    padding: 4px 6px;
+    font-size: 10px
+  }
+
+  .ue-back {
+    bottom: 6%;
+    padding: 4px 12px;
+    font-size: 10.5px
+  }
+}
+
 .cart-line {
   display: flex;
   justify-content: space-between;
@@ -2221,6 +2495,7 @@ textarea {
 
 .cta-band {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
@@ -2373,9 +2648,36 @@ textarea {
   align-items: center
 }
 
+.contact-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere
+}
+
+@media (max-width:640px) {
+  #doi-ngu .grid.g4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px
+  }
+
+  .avatar {
+    aspect-ratio: 1/1;
+    font-size: 30px;
+    border-radius: 16px
+  }
+
+  .person b {
+    font-size: 15px !important;
+    line-height: 1.3
+  }
+}
+
 /* WEB360 */
 .pano {
   position: relative;
+  width: 100%;
+  max-width: 100%;
   border-radius: var(--r-lg);
   overflow: hidden;
   aspect-ratio: 16/9;
@@ -2422,16 +2724,24 @@ textarea {
 }
 
 .pano-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
   font-size: 13px;
   font-weight: 600;
   color: var(--soft);
   white-space: nowrap;
   text-decoration: none;
-  transition: color .2s
+  transition: color .2s, border-color .2s
 }
 
 .pano-open:hover {
-  color: var(--fg)
+  color: var(--fg);
+  border-color: var(--accent)
 }
 
 .featured .pics .media[data-web360-jump] {
@@ -2447,7 +2757,8 @@ textarea {
 @media (max-width:640px) {
   .pano {
     aspect-ratio: 4/5;
-    min-height: 460px
+    min-height: min(440px, 60vh);
+    max-height: 68vh
   }
 }
 
@@ -2477,6 +2788,22 @@ textarea {
   aspect-ratio: 4/3
 }
 
+.featured .media::after {
+  background: linear-gradient(0deg, rgba(10, 14, 20, .95) 0%, rgba(10, 14, 20, .48) 52%, rgba(10, 14, 20, 0) 82%)
+}
+
+@media (max-width:640px) {
+  .featured {
+    padding: 20px;
+    gap: 20px
+  }
+
+  .featured .pics {
+    grid-template-columns: 1fr;
+    gap: 14px
+  }
+}
+
 /* FOOTER */
 .site-footer {
   border-top: 1px solid var(--surface-2);
@@ -2501,10 +2828,14 @@ textarea {
 .foot-cols div {
   display: flex;
   flex-direction: column;
-  gap: 10px
+  gap: 2px
 }
 
 .foot-cols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 4px;
   color: var(--soft);
   text-decoration: none
 }
@@ -2517,7 +2848,8 @@ textarea {
   color: var(--muted);
   font-size: 12px;
   letter-spacing: .08em;
-  font-weight: 700
+  font-weight: 700;
+  margin-bottom: 6px
 }
 
 .foot-social {
@@ -2531,7 +2863,8 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 12px;
+  min-height: 44px;
+  padding: 10px 16px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--line);

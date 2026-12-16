@@ -50,7 +50,7 @@
                 <img src="/img/rexon-white.png" alt="REXON" width="1208" height="200">
               </div>
               <div class="tab-actions">
-                <div class="tab-towers" aria-hidden="true"><span class="act">Tòa A</span><span>Tòa B</span></div>
+                <div class="tab-towers" aria-hidden="true"><span class="act">Tòa A</span></div>
                 <button class="tab-reset-btn" type="button" id="sim-reset">Đặt lại</button>
               </div>
             </div>
@@ -80,6 +80,7 @@
             <div class="ipad-glass-glare" aria-hidden="true"></div>
           </div>
         </div>
+        <p class="sim-log" id="sim-log" role="status" aria-live="polite">Chọn một căn trống để xem sa bàn, LED Wall và giỏ hàng đồng bộ.</p>
       </div>
       <div class="outs">
         <div class="panel">
@@ -217,7 +218,7 @@
     </div>
   </div>
   <div class="grid g2" style="margin-top:32px">
-    <div class="media" style="aspect-ratio:16/9"><video muted loop playsinline preload="none" data-lazy-video
+    <div class="media cap-solid"><video muted loop playsinline preload="none" data-lazy-video
         poster="/media/giai-phap/GP-02_video-khong-gian_16x9.jpg">
         <source data-src="/media/giai-phap/GP-02_video-khong-gian_16x9.mp4" type="video/mp4">
       </video>
@@ -226,7 +227,7 @@
           trên mô hình 3D.</span>
       </div>
     </div>
-    <div class="media" style="aspect-ratio:16/10"><img src="/media/giai-phap/GP-04_gio-hang-quan-tam_16x10.jpg"
+    <div class="media cap-solid ratio-16-10"><img src="/media/giai-phap/GP-04_gio-hang-quan-tam_16x10.jpg"
         alt="Giỏ hàng và biểu đồ mức quan tâm theo tầng" width="2400" height="1500" loading="lazy" decoding="async">
       <div class="cap">
         <h3 class="h3">Giỏ hàng &amp; mức quan tâm</h3><span class="note">Trạng thái căn và biểu đồ quan tâm theo
@@ -242,7 +243,8 @@
       <h2 class="h2">Phần cứng tại showroom · lõi 3D · dữ liệu</h2>
       <p class="lead">Lõi Unreal Engine 5 và lớp IoT chạy cục bộ; dữ liệu đồng bộ CRM và phân tích.</p>
     </div>
-    <div style="overflow-x:auto;border-radius:var(--r-lg)"><img class="svg-diagram"
+    <p class="scroll-hint" aria-hidden="true">← Vuốt ngang để xem toàn bộ sơ đồ kiến trúc →</p>
+    <div class="svg-scroll"><img class="svg-diagram"
         src="/media/giai-phap/GP-05_so-do-kien-truc.svg"
         alt="Kiến trúc nền tảng REXON: phần cứng tại showroom, lõi Unreal Engine 5 và IoT, dữ liệu đồng bộ CRM và phân tích"
         style="min-width:720px" width="1920" height="1080" loading="lazy" decoding="async"></div>
@@ -273,7 +275,7 @@
         <path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"></path>
       </svg><b>Web &amp; tư vấn online</b></div>
   </div>
-  <div class="cta-band card" style="margin-top:48px;flex-direction:row">
+  <div class="cta-band card" style="margin-top:48px">
     <h2 class="h2" style="font-size:clamp(24px,2.8vw,34px);max-width:22ch">Muốn thấy dự án của bạn trong REXON?
     </h2>
     <a class="btn btn-primary" href="/#demo">Đặt lịch demo</a>
