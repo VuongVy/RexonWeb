@@ -217,7 +217,7 @@ function buildJsonLd(page) {
         width: 1208,
         height: 200
       },
-      email: 'rexondigitaltwin.tech@gmail.com',
+      email: 'contact@rexon-tech.com',
       telephone: '+84934697600',
       foundingDate: '2025-09',
       address: {
@@ -233,7 +233,7 @@ function buildJsonLd(page) {
         '@type': 'ContactPoint',
         contactType: 'sales',
         telephone: '+84934697600',
-        email: 'rexondigitaltwin.tech@gmail.com',
+        email: 'contact@rexon-tech.com',
         availableLanguage: ['Vietnamese', 'English']
       },
       sameAs: [
@@ -395,7 +395,7 @@ function renderFooter() {
           <div><span class="foot-label">CÔNG TY</span><a href="/tinh-nang">Tính năng</a><a href="/doi-tac">Đối tác</a><a
               href="/ve-rexon">Về REXON</a></div>
           <div><span class="foot-label">LIÊN HỆ</span><a class="contact-link"
-              href="mailto:rexondigitaltwin.tech@gmail.com">rexondigitaltwin.tech@gmail.com</a><a class="contact-link"
+              href="mailto:contact@rexon-tech.com">contact@rexon-tech.com</a><a class="contact-link"
               href="tel:+84934697600">0934 697 600</a><span style="color:var(--soft)">TP. Hồ Chí Minh</span></div>
         </div>
       </div>
